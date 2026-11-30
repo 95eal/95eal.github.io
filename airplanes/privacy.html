@@ -58,7 +58,7 @@
 <main>
 
 <h1>Airplanes Multiplayer: privacy policy</h1>
-<p class="meta"><strong>Effective date:</strong> 22 November 2026</p>
+<p class="meta"><strong>Effective date:</strong> 30 November 2026</p>
 <p class="meta">This policy is published at https://95eal.com/airplanes/privacy.html</p>
 
 <h2 id="who">Who we are</h2>
@@ -145,7 +145,7 @@
     </tr>
     <tr>
       <td><strong>Unity Analytics</strong> (see <a href="#analytics">Analytics</a>)</td>
-      <td>Nine game events (below) and Unity's automatic events (a new player, a session starting, running and ending, and the device, with its platform and language). Unity attaches its own pseudonymous installation and player ids.</td>
+      <td>Nine game events (below), Unity's automatic events (a new player, a session starting, running and ending, and the device, with its platform and language), and two purchase events that Unity In-App Purchasing sends (below). Unity attaches its own pseudonymous installation and player ids.</td>
       <td>Seeing how the game is played and where it fails, so it can be improved.</td>
     </tr>
     <tr>
@@ -160,7 +160,7 @@
     </tr>
     <tr>
       <td><strong>Unity In-App Purchasing</strong> and <strong>Google Play Billing</strong> (see <a href="#purchases">Purchases</a>)</td>
-      <td>Which items you buy and own, passed between the game and Google Play.</td>
+      <td>Which items you buy and own, passed between the game and Google Play. While analytics is on, it also reports each purchase to Unity Analytics (see <a href="#analytics">Analytics</a>).</td>
       <td>Selling optional items and restoring them on your phone.</td>
     </tr>
     <tr>
@@ -208,6 +208,12 @@
   <li><strong>a difficulty tier opened</strong>: which tier, which rule opened it, and how many matches you had finished;</li>
   <li><strong>a rating asked</strong>: that the game asked Google Play to show its rating card, or that you opened the game's store page from Support us or Settings to rate it, which of the three it was, and how many matches you had finished.</li>
 </ul>
+<p>Unity In-App Purchasing, the Unity component that connects the game to Google Play, adds two events of its own, sent only while analytics is on:</p>
+<ul>
+  <li><strong>a purchase completed</strong>: the item and its product id, its price and currency, the purchase's transaction id, and Google Play's receipt for the purchase with its signature;</li>
+  <li><strong>a purchase failed</strong> (one you cancelled included): the item and its product id, its price and currency, and why it failed.</li>
+</ul>
+<p>Neither carries your card or other payment details, or your Google account.</p>
 <p>No event carries your name, your country, your platform, free text, or a device identifier chosen by the game. Unity's software adds its own pseudonymous installation and player ids.</p>
 
 <h2 id="ads">Ads</h2>
@@ -227,7 +233,7 @@
 
 <h2 id="purchases">Purchases</h2>
 <p>The game sells six optional one-time items (Remove ads, Custom games, a Supporter pack, and three upgrades to the Supporter pack for players who already own Remove ads, Custom games or both) through <strong>Google Play Billing</strong>, with Unity In-App Purchasing connecting the game to Google Play. Google takes the payment: the game never sees or stores your card or other payment details. If you bought the full game in an earlier version of Airplanes (2017–2018), the game restores it from your Google Play account, and it removes ads as Remove ads does.</p>
-<p>What the game stores is the list of product ids you own, which it reads from Google Play each time it starts and caches in your profile so that your items work offline. If a purchase is refunded, the next start that can reach Google Play removes it from the cache. A purchase still pending with Google grants nothing until Google reports it bought. Your purchase history is kept by Google under its own policy.</p>
+<p>What the game stores is the list of product ids you own, which it reads from Google Play each time it starts and caches in your profile so that your items work offline. If a purchase is refunded, the next start that can reach Google Play removes it from the cache. A purchase still pending with Google grants nothing until Google reports it bought. Your purchase history is kept by Google under its own policy. While analytics is on, Unity In-App Purchasing also reports each purchase, and each one that fails, to Unity Analytics (see <a href="#analytics">Analytics</a>).</p>
 
 <h2 id="boards">The leaderboards</h2>
 <p>The leaderboards are public: anyone playing the game can read them. After each ranked match that counts, the game writes:</p>
