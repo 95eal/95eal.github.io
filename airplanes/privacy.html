@@ -58,7 +58,7 @@
 <main>
 
 <h1>Airplanes Multiplayer: privacy policy</h1>
-<p class="meta"><strong>Effective date:</strong> 30 November 2026</p>
+<p class="meta"><strong>Effective date:</strong> 1 December 2026</p>
 <p class="meta">This policy is published at https://95eal.com/airplanes/privacy.html</p>
 
 <h2 id="who">Who we are</h2>
@@ -76,7 +76,7 @@
 </ul>
 
 <h2 id="device">What the game keeps on your phone</h2>
-<p>The game keeps three files in its own storage area on the phone. The main one is your <strong>profile</strong> (<code>profile.json</code>), with a backup copy of it if the file is ever found damaged. It holds:</p>
+<p>The game keeps four files in its own storage area on the phone. The main one is your <strong>profile</strong> (<code>profile.json</code>), with a backup copy of it if the file is ever found damaged. It holds:</p>
 <ul>
   <li>your drawn name (stored as two numbers that pick words from the game's lists), and the country you chose, if you chose one;</li>
   <li>whether <em>Show my flag</em> and <em>Show my platform</em> are on (both off until you switch them on);</li>
@@ -91,12 +91,13 @@
   <li>a list of the achievements already sent to Google Play Games, so each is sent once; it is emptied if a different Play Games player is linked.</li>
 </ul>
 <p>The profile holds no free text, no device model or name, and no Unity player id; the one id it can hold is the Play Games player id above. It is not encrypted and can be edited by someone with access to the phone's files, so your rating is a local display value.</p>
-<p>Beside the profile are two small files:</p>
+<p>Beside the profile are three small files:</p>
 <ul>
   <li><code>resume.json</code>, only while a friend match (<em>Play with a friend</em>) is on: the match's session and match ids, your seat and the host's, your opponent's drawn name (as two numbers), the time of your last contact with your opponent and how long the match waits for a player to come back, so that the game can take you back to the match if Android closes it. It is deleted when the match ends, and expires by itself soon after.</li>
   <li><code>device.json</code>: what belongs to the phone rather than to you: the graphics level, whether you or the game chose it, and how many times the game has measured the phone; and two flags, that the automatic save to Google Play Games is off on this phone and, on Android, that Google's privacy form is owed after Delete my data. It names no device.</li>
+  <li><code>prices.json</code>: each item's normal price as Google Play last showed it, so that during a sale the game can show the old price beside the new one. It holds nothing about you.</li>
 </ul>
-<p>Neither of the two is included in Android's backup.</p>
+<p>None of the three is included in Android's backup.</p>
 <p>The Unity services below and Google's consent component also keep small items of their own on the phone, such as your sign-in session, the last settings the game fetched, and your ad-consent choices.</p>
 <p>Uninstalling the game removes what it keeps on the phone. On Android, the system's backup feature (on by default, and not something the game controls) can restore the profile together with the sign-in if you reinstall, so that your profile and your player come back as a pair.</p>
 
@@ -255,7 +256,7 @@
   <li>deletes your <strong>progress saved with Google Play Games</strong> from Unity Cloud Save, after waiting for a save already on its way;</li>
   <li>deletes your <strong>Unity Authentication account</strong>, with its link to Google Play Games if it has one (signing in first if it has to, unless you never had one);</li>
   <li>switches analytics off and asks <strong>Unity Analytics to delete</strong> the data sent from your device;</li>
-  <li>wipes your <strong>profile on the phone</strong> (rating, achievements, name, settings and the other items listed under <a href="#device">What the game keeps on your phone</a>), with <code>resume.json</code> and <code>device.json</code>, and records your analytics choice as unanswered, so you may be asked again. It then writes <code>device.json</code> again, holding only the flags that the automatic save to Google Play Games is off and, on Android, that Google's form is owed. Where Google's consent form applies (the EEA, the UK and Switzerland), it then opens it again so you choose afresh, and the answer you give there decides analytics.</li>
+  <li>wipes your <strong>profile on the phone</strong> (rating, achievements, name, settings and the other items listed under <a href="#device">What the game keeps on your phone</a>), with <code>resume.json</code>, <code>prices.json</code> and <code>device.json</code>, and records your analytics choice as unanswered, so you may be asked again. It then writes <code>device.json</code> again, holding only the flags that the automatic save to Google Play Games is off and, on Android, that Google's form is owed. Where Google's consent form applies (the EEA, the UK and Switzerland), it then opens it again so you choose afresh, and the answer you give there decides analytics.</li>
 </ol>
 <p>Each step runs only once the one before it has finished, and each has a time limit, so it can take up to about a minute and a half. If a step fails (for example, when you are offline), the steps after it do not run and your profile on the phone is not wiped, but the steps already done are not undone. The game then says <em>“Your data could not be deleted. Nothing was deleted. Check your connection and try again.”</em>, or, if a step went through, <em>“Your data could not be fully deleted. Try again to finish.”</em>, and you can try again. The automatic save to Google Play Games is turned off on this phone as the deletion starts, and stays off whether or not it finishes. Afterwards the game starts as it did the first time, with a new drawn name and a new anonymous account, and it saves to Google Play Games again only when you press <em>Save my progress</em>.</p>
 <p>What it does not do:</p>
