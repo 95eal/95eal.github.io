@@ -58,21 +58,21 @@
 <main>
 
 <h1>Airplanes Multiplayer: privacy policy</h1>
-<p class="meta"><strong>Effective date:</strong> 30 November 2026</p>
+<p class="meta"><strong>Effective date:</strong> [DRAFT: the date the owner approves]</p>
 <p class="meta">This policy is published at https://95eal.com/airplanes/privacy.html</p>
 
 <h2 id="who">Who we are</h2>
-<p>Airplanes Multiplayer is a Battleship-style game for Android in which you find and hit the head of an opponent's plane. The game is made and published by <strong>95eal studio</strong>, the trading name of an individual developer, Silviu Buligan. That developer decides what data the game handles and why, and is the controller of the data described here, except the data other companies control themselves (see <a href="#others">Data other companies control</a>). For anything in this policy, write to <strong><a href="mailto:contact@airplanesmultiplayer.com">contact@airplanesmultiplayer.com</a></strong>.</p>
+<p>Airplanes Multiplayer is a Battleship-style game for Android and iPhone in which you find and hit the head of an opponent's plane. The game is made and published by <strong>95eal studio</strong>, the trading name of an individual developer, Silviu Buligan. That developer decides what data the game handles and why, and is the controller of the data described here, except the data other companies control themselves (see <a href="#others">Data other companies control</a>). For anything in this policy, write to <strong><a href="mailto:contact@airplanesmultiplayer.com">contact@airplanesmultiplayer.com</a></strong>.</p>
 <p>The game is for people aged 13 and over. See <a href="#children">Children</a>.</p>
 
 <h2 id="short">The short version</h2>
 <ul>
-  <li>There is no sign-up and you type nothing about yourself. The game signs you in to Unity anonymously. On Android, if Google Play Games has signed you in, the game links your Play Games profile to that account and saves your progress to Unity Cloud Save (see <a href="#playgames">Google Play Games and cloud save</a>). Your name in the game is drawn for you from fixed lists. You cannot type a name.</li>
+  <li>There is no sign-up and you type nothing about yourself. The game signs you in to Unity anonymously. On Android, if Google Play Games has signed you in, the game links your Play Games profile to that account and saves your progress to Unity Cloud Save (see <a href="#playgames">Google Play Games and cloud save</a>). On iPhone, Apple's Game Center does the same (see <a href="#gamecenter">Game Center and cloud save on iPhone</a>). Your name in the game is drawn for you from fixed lists. You cannot type a name.</li>
   <li>Your country flag and your platform are shown to other players only if you switch them on in Settings. Both start off.</li>
-  <li>The game shows ads (through Unity LevelPlay, with Google AdMob and Unity Ads) and sells optional items through Google Play. Ads use your phone's advertising ID.</li>
-  <li>Where the law requires it (the European Economic Area, the United Kingdom and Switzerland) you are asked for your choices first. On Android, one message from Google asks for both your ad choices and your analytics choice; on Windows, the game asks its own analytics question.</li>
-  <li>The game never sees your payment card or other payment details. Google handles payment.</li>
-  <li><strong>Settings &gt; Delete my data</strong> removes your entries from the live leaderboards, deletes your progress saved with Google Play Games, deletes your Unity account, asks Unity to delete your analytics data and wipes your game profile from your phone. Where Google's consent form applies (the EEA, the UK and Switzerland), it then opens it again so you choose afresh.</li>
+  <li>The game shows ads (through Unity LevelPlay, with Google AdMob and Unity Ads) and sells optional items through Google Play, and on iPhone through the App Store. Ads use your phone's advertising ID. On iPhone they get it only if you allow it when Apple's tracking prompt asks.</li>
+  <li>Where the law requires it (the European Economic Area, the United Kingdom and Switzerland) you are asked for your choices first. On Android and iPhone, one message from Google asks for both your ad choices and your analytics choice; on Windows, the game asks its own analytics question.</li>
+  <li>The game never sees your payment card or other payment details. Google handles payment, and Apple does on iPhone.</li>
+  <li><strong>Settings &gt; Delete my data</strong> removes your entries from the live leaderboards, deletes your progress saved with Google Play Games (with Game Center on iPhone), deletes your Unity account, asks Unity to delete your analytics data and wipes your game profile from your phone. Where Google's consent form applies (the EEA, the UK and Switzerland), it then opens it again so you choose afresh.</li>
 </ul>
 
 <h2 id="device">What the game keeps on your phone</h2>
@@ -84,27 +84,28 @@
   <li>your settings: sound and music volume, vibration, language, reduced motion, default difficulty, aeroplane model and colour;</li>
   <li>which hints you have seen;</li>
   <li>your analytics choice: whether it is on, and whether you have answered the question;</li>
-  <li>the ids of the items you have bought, copied from Google Play so the game works offline (for example, <code>airplanes.remove_ads</code>), and how many rewarded ads you have watched toward each item;</li>
+  <li>the ids of the items you have bought, copied from Google Play (from the App Store on iPhone) so the game works offline (for example, <code>airplanes.remove_ads</code>), and how many rewarded ads you have watched toward each item;</li>
   <li>an ad-timing clock: how long the game has been in the foreground, when the last ad was shown on that clock, and how many ads you have watched in total;</li>
   <li>your daily streak, the items you have seen marked as new, and your bonus experience points;</li>
   <li>Google Play Games saving: whether this phone saves your progress, whether the automatic save is turned off, whether you have answered the offer to save, and, while it saves, your Play Games player id, which the game uses only to check that Play Games is still signed in to the same player and sends nowhere (Android's own backup holds it with the rest of the profile);</li>
   <li>a list of the achievements already sent to Google Play Games, so each is sent once; it is emptied if a different Play Games player is linked.</li>
+  <li>on iPhone, the same Game Center saving items in place of the Play Games ones: whether this phone saves your progress with Game Center, whether the automatic save is turned off, whether you have answered the offer to save, and, while it saves, your Game Center player id, which the game uses only to check that Game Center is still signed in to the same player and sends nowhere.</li>
 </ul>
-<p>The profile holds no free text, no device model or name, and no Unity player id; the one id it can hold is the Play Games player id above. It is not encrypted and can be edited by someone with access to the phone's files, so your rating is a local display value.</p>
+<p>The profile holds no free text, no device model or name, and no Unity player id; the one id it can hold is the Play Games player id above, or on iPhone the Game Center player id. It is not encrypted and can be edited by someone with access to the phone's files, so your rating is a local display value.</p>
 <p>Beside the profile are two small files:</p>
 <ul>
   <li><code>resume.json</code>, only while a friend match (<em>Play with a friend</em>) is on: the match's session and match ids, your seat and the host's, your opponent's drawn name (as two numbers), the time of your last contact with your opponent and how long the match waits for a player to come back, so that the game can take you back to the match if Android closes it. It is deleted when the match ends, and expires by itself soon after.</li>
-  <li><code>device.json</code>: what belongs to the phone rather than to you: the graphics level, whether you or the game chose it, and how many times the game has measured the phone; and two flags, that the automatic save to Google Play Games is off on this phone and, on Android, that Google's privacy form is owed after Delete my data. It names no device.</li>
+  <li><code>device.json</code>: what belongs to the phone rather than to you: the graphics level, whether you or the game chose it, and how many times the game has measured the phone; and two flags, that the automatic save to Google Play Games (to Game Center on iPhone) is off on this phone and, on Android and iPhone, that Google's privacy form is owed after Delete my data. It names no device.</li>
 </ul>
 <p>Neither of the two is included in Android's backup.</p>
 <p>The Unity services below and Google's consent component also keep small items of their own on the phone, such as your sign-in session, the last settings the game fetched, and your ad-consent choices.</p>
-<p>Uninstalling the game removes what it keeps on the phone. On Android, the system's backup feature (on by default, and not something the game controls) can restore the profile together with the sign-in if you reinstall, so that your profile and your player come back as a pair.</p>
+<p>Uninstalling the game removes what it keeps on the phone. On Android, the system's backup feature (on by default, and not something the game controls) can restore the profile together with the sign-in if you reinstall, so that your profile and your player come back as a pair. On iPhone, the game leaves none of its files out of the iPhone's own backup (iCloud Backup, or a backup to a computer, if you use one), which the game does not control; restoring such a backup brings them back.</p>
 
 <h2 id="sent">What the game sends, and to whom</h2>
 <h3>To other players</h3>
 <ul>
   <li><strong>To your opponent</strong>, once per online or LAN match: your drawn name, your displayed rating, and your real rating (which their game uses to work out the expected result and shows nowhere); and how your plane looks (its model, colours, finish, intro and aiming mark) with your level, division, best league and Top x % standing. Your country is sent only while <em>Show my flag</em> is on, and your platform only while <em>Show my platform</em> is on.</li>
-  <li><strong>To your local network</strong>, while you host a LAN game: your drawn name, so nearby players can find your game. This travels unencrypted on your local network.</li>
+  <li><strong>To your local network</strong>, while you host a LAN game: your drawn name, so nearby players can find your game. This travels unencrypted on your local network. LAN games (<em>Play on this network</em>) are not available on iPhone yet.</li>
   <li><strong>While you search for a ranked match</strong>: the game you host or look for on Unity's matchmaking service carries your real rating, the range of ratings it accepts and a short matching word, with no name or id, so that you are paired with a player of similar skill. Other searching players' games read it; it is removed when the search ends.</li>
   <li><strong>To the leaderboards</strong>, after each ranked match that counts. See <a href="#boards">The leaderboards</a>.</li>
 </ul>
@@ -120,7 +121,7 @@
   <tbody>
     <tr>
       <td><strong>Unity Authentication</strong> (sign-in)</td>
-      <td>An anonymous player id that Unity creates, and the text of your drawn name (through Unity's Player Names feature). If Google Play Games has signed you in, also a one-time code from Google, with which Unity links your Play Games identity to this account and keeps it there (see <a href="#playgames">Google Play Games and cloud save</a>).</td>
+      <td>An anonymous player id that Unity creates, and the text of your drawn name (through Unity's Player Names feature). If Google Play Games has signed you in, also a one-time code from Google, with which Unity links your Play Games identity to this account and keeps it there (see <a href="#playgames">Google Play Games and cloud save</a>). On iPhone, if Game Center has signed you in, also Game Center's proof of that sign-in, with your Game Center player id, with which Unity links your Game Center identity to this account and keeps it there (see <a href="#gamecenter">Game Center and cloud save on iPhone</a>).</td>
       <td>Identifies you to Unity's other services so online play, the leaderboards and the cloud save work; the name is what your leaderboard entries show.</td>
     </tr>
     <tr>
@@ -134,9 +135,9 @@
       <td>The public rating and win-streak leaderboards.</td>
     </tr>
     <tr>
-      <td><strong>Unity Cloud Save</strong> (see <a href="#playgames">Google Play Games and cloud save</a>)</td>
-      <td>Only while the game saves your progress with Google Play Games: a copy of your profile, stored under your Unity account, without your Play Games player id.</td>
-      <td>Keeping your progress on any device signed in to the same Google account.</td>
+      <td><strong>Unity Cloud Save</strong> (see <a href="#playgames">Google Play Games and cloud save</a> and <a href="#gamecenter">Game Center and cloud save on iPhone</a>)</td>
+      <td>Only while the game saves your progress with Google Play Games, or with Game Center on iPhone: a copy of your profile, stored under your Unity account, without your Play Games or Game Center player id.</td>
+      <td>Keeping your progress on any device signed in to the same Google account, or the same Game Center account on iPhone.</td>
     </tr>
     <tr>
       <td><strong>Unity Remote Config</strong></td>
@@ -145,7 +146,7 @@
     </tr>
     <tr>
       <td><strong>Unity Analytics</strong> (see <a href="#analytics">Analytics</a>)</td>
-      <td>Nine game events (below), Unity's automatic events (a new player, a session starting, running and ending, and the device, with its platform and language), and two purchase events that Unity In-App Purchasing sends (below). Unity attaches its own pseudonymous installation and player ids.</td>
+      <td>Nine game events (below), Unity's automatic events (a new player, a session starting, running and ending, and the device, with its platform and language), and two purchase events that Unity In-App Purchasing sends (below). Unity attaches its own pseudonymous installation and player ids, and on iPhone the identifier for vendor (IDFV) that iOS gives the game.</td>
       <td>Seeing how the game is played and where it fails, so it can be improved.</td>
     </tr>
     <tr>
@@ -155,18 +156,23 @@
     </tr>
     <tr>
       <td><strong>Unity LevelPlay</strong> and its ad networks (see <a href="#ads">Ads</a>)</td>
-      <td>Your advertising ID, device details and how you interact with ads.</td>
+      <td>Your advertising ID (on iPhone, only if you allow tracking when Apple's prompt asks), device details and how you interact with ads.</td>
       <td>Showing ads.</td>
     </tr>
     <tr>
-      <td><strong>Unity In-App Purchasing</strong> and <strong>Google Play Billing</strong> (see <a href="#purchases">Purchases</a>)</td>
-      <td>Which items you buy and own, passed between the game and Google Play. While analytics is on, it also reports each purchase to Unity Analytics (see <a href="#analytics">Analytics</a>).</td>
+      <td><strong>Unity In-App Purchasing</strong> and <strong>Google Play Billing</strong>, or on iPhone the <strong>App Store</strong> (see <a href="#purchases">Purchases</a>)</td>
+      <td>Which items you buy and own, passed between the game and Google Play, or the App Store on iPhone. While analytics is on, it also reports each purchase to Unity Analytics (see <a href="#analytics">Analytics</a>).</td>
       <td>Selling optional items and restoring them on your phone.</td>
     </tr>
     <tr>
       <td><strong>Google Play</strong></td>
       <td>For in-app updates, which version of the game you have. Separately, Android and Google Play collect crash and freeze reports (Android vitals) from installs from Google Play, as your device's settings allow; the game adds nothing to them.</td>
       <td>Telling you when an update is ready, and finding crashes.</td>
+    </tr>
+    <tr>
+      <td><strong>Apple</strong>, on iPhone: the App Store and Game Center</td>
+      <td>Through the App Store's purchase system (StoreKit, which Unity In-App Purchasing uses), which items you buy and own, and, when you press <em>Restore purchases</em>, a request to the App Store to sync them. Game Center, Apple's own part of iOS, signs you in; the game reads from it your Game Center player id and nickname, and asks it for the proof of your sign-in that Unity checks (see <a href="#gamecenter">Game Center and cloud save on iPhone</a>).</td>
+      <td>Selling optional items and restoring them; saving your progress with Game Center.</td>
     </tr>
   </tbody>
 </table>
@@ -183,12 +189,23 @@
 </ul>
 <p><strong>Delete my data</strong> deletes the copy in Cloud Save and your Unity account with its link (see <a href="#delete">Deleting your data</a>); your Play Games profile is Google's to delete.</p>
 
+<h2 id="gamecenter">Game Center and cloud save on iPhone</h2>
+<p>On iPhone, the game saves your progress with Apple's <strong>Game Center</strong> in the same way, so that any device signed in to the same Game Center account gets it back. Google Play Games is not on iPhone, and progress does not move between Android and iPhone: each keeps its own player.</p>
+<p>Game Center is part of iOS: if your iPhone is signed in to Game Center, Apple signs you in to it when the game starts. Once Apple has signed you in, the game links your Game Center account to your Unity account and starts saving your progress by itself, with no press, under the same rules as on Android: if your Game Center account already holds progress and this phone has not played a ranked match, the game takes that progress; if both hold progress, it asks you which to keep, and never overwrites either without asking. If Game Center has not signed you in, nothing is saved until you press <em>Save my progress</em> under <em>Game Center</em> in Settings, which shows Apple's own sign-in.</p>
+<ul>
+  <li><strong>To Apple</strong>: what Game Center itself collects when it signs you in, under Apple's policy. The game reads from Game Center only your Game Center player id and your nickname, and asks it for a proof of your sign-in, which Apple signs, for Unity. This version of the game sends no achievements to Game Center.</li>
+  <li><strong>To Unity Authentication</strong>: that proof (Apple's signature, its salt, the address of Apple's public key, a timestamp, and your Game Center player id). With it, Unity links your Game Center identity to your Unity account and keeps it on the account. On a fresh install the proof is first used only to look for an earlier link; if there is none, Unity keeps nothing.</li>
+  <li><strong>To Unity Cloud Save</strong>: a copy of your profile (the items listed under <a href="#device">What the game keeps on your phone</a>), without your Game Center player id, updated as you play.</li>
+  <li><strong>To other players</strong>: nothing new. Your Game Center nickname is shown only to you, in Settings. Your name in the game stays the one drawn for you, on your plate, on the leaderboards, in analytics and in logs. Nothing from Game Center goes to the ad networks or to analytics.</li>
+</ul>
+<p><strong>Delete my data</strong> deletes the copy in Cloud Save and your Unity account with its link to Game Center (see <a href="#delete">Deleting your data</a>); your Game Center account is Apple's.</p>
+
 <h2 id="analytics">Analytics</h2>
 <p>Analytics is optional, and the game plays exactly the same with it off.</p>
 <ul>
   <li><strong>In the European Economic Area, the United Kingdom and Switzerland</strong> (Austria, Belgium, Bulgaria, Croatia, Cyprus, the Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, the Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden, Switzerland and the United Kingdom), you are asked first, and where you are asked, nothing is collected for analytics until you agree:
     <ul>
-      <li><strong>On Android</strong>, the question is part of Google's consent message (below). Its <em>App</em> purposes (storing and reading information on your device, measuring content performance, understanding audiences through statistics, and developing and improving the game) are the studio's own use of your data for analytics. Analytics is on only if you consent to all four: <em>Consent</em> on the message's first page does, and so does switching all four on under <em>Manage options</em>. <em>Do not consent</em> leaves analytics off. On Android, Google's consent component, not the game, decides whether you are asked. If Google does not ask you, analytics is on by default, as everywhere else, and you can switch it off in Settings. If Google's component cannot answer (for example, when you are offline), analytics stays off unless you have already chosen.</li>
+      <li><strong>On Android and iPhone</strong>, the question is part of Google's consent message (below). Its <em>App</em> purposes (storing and reading information on your device, measuring content performance, understanding audiences through statistics, and developing and improving the game) are the studio's own use of your data for analytics. Analytics is on only if you consent to all four: <em>Consent</em> on the message's first page does, and so does switching all four on under <em>Manage options</em>. <em>Do not consent</em> leaves analytics off. On Android and iPhone, Google's consent component, not the game, decides whether you are asked. If Google does not ask you, analytics is on by default, as everywhere else, and you can switch it off in Settings. If Google's component cannot answer (for example, when you are offline), analytics stays off unless you have already chosen.</li>
       <li><strong>On Windows</strong>, the game asks its own question. <em>Allow</em> and <em>No thanks</em> are equal in size and weight, and Back counts as <em>No thanks</em>. If the game cannot tell where you are, it asks.</li>
     </ul>
   </li>
@@ -206,27 +223,29 @@
   <li><strong>an error shown</strong>: which error and on which screen;</li>
   <li><strong>an achievement earned</strong>: which achievement, how many matches you had finished, and the mode, opponent kind and difficulty of the match that earned it;</li>
   <li><strong>a difficulty tier opened</strong>: which tier, which rule opened it, and how many matches you had finished;</li>
-  <li><strong>a rating asked</strong>: that the game asked Google Play to show its rating card, or that you opened the game's store page from Support us or Settings to rate it, which of the three it was, and how many matches you had finished.</li>
+  <li><strong>a rating asked</strong>: that the game asked Google Play (Apple, on iPhone) to show its rating card, or that you opened the game's store page from Support us or Settings to rate it, which of the three it was, and how many matches you had finished.</li>
 </ul>
-<p>Unity In-App Purchasing, the Unity component that connects the game to Google Play, adds two events of its own, sent only while analytics is on:</p>
+<p>Unity In-App Purchasing, the Unity component that connects the game to Google Play (to the App Store on iPhone), adds two events of its own, sent only while analytics is on:</p>
 <ul>
-  <li><strong>a purchase completed</strong>: the item and its product id, its price and currency, the purchase's transaction id, and Google Play's receipt for the purchase with its signature;</li>
+  <li><strong>a purchase completed</strong>: the item and its product id, its price and currency, the purchase's transaction id, and Google Play's receipt for the purchase with its signature (on iPhone, the App Store's receipt for the purchase);</li>
   <li><strong>a purchase failed</strong> (one you cancelled included): the item and its product id, its price and currency, and why it failed.</li>
 </ul>
-<p>Neither carries your card or other payment details, or your Google account.</p>
-<p>No event carries your name, your country, your platform, free text, or a device identifier chosen by the game. Unity's software adds its own pseudonymous installation and player ids.</p>
+<p>Neither carries your card or other payment details, or your Google account or Apple Account.</p>
+<p>No event carries your name, your country, your platform, free text, or a device identifier chosen by the game. Unity's software adds its own pseudonymous installation and player ids, and on iPhone the identifier for vendor (IDFV), an id that iOS gives the apps of one developer on one device.</p>
 
 <h2 id="ads">Ads</h2>
 <p>The game shows a banner on the menus and the result screen, full-screen ads between matches (only when you tap to start a new match, never during a match, and not in your first 15 minutes of play), and rewarded ads that you choose to watch for a bonus.</p>
 <p>Ads are served through <strong>Unity LevelPlay</strong> (the ad mediation service that was ironSource's), which asks ad networks to bid to show an ad. The networks the game uses are <strong>Google AdMob</strong>, through Google Bidding, and <strong>Unity Ads</strong>. To show and measure ads they receive your phone's <strong>advertising ID</strong>, device details and how you interact with ads, and may use them under their own policies, which are linked below. The game declares Android's advertising-ID permission for this. You can reset or delete the advertising ID, or opt out of ad personalisation, in your phone's settings.</p>
+<p><strong>On iPhone</strong> the same networks show the ads, through LevelPlay's iOS software. Your iPhone's advertising identifier (IDFA) reaches them only if you allow it when Apple's App Tracking Transparency prompt asks (see <a href="#consent">Your consent choices</a>). If you do not, they receive no advertising identifier, and you see the same number of ads at the same moments. The game lists the ad networks' SKAdNetwork identifiers, Apple's way of measuring ads: with it Apple can tell a network that an ad it showed in this game led to an install of the app it advertised, without telling it who you are or which device you use. You can change your answer at any time in your iPhone's Settings, under Privacy &amp; Security &gt; Tracking, where you can also stop every app from asking.</p>
 <p>No purchase or ad changes how a match is played, your rating or fairness. Buying <em>Remove ads</em> (or the Supporter pack) stops the banner and the ads between matches; the rewarded ads you choose to watch stay available.</p>
 
 <h2 id="consent">Your consent choices</h2>
 <ul>
   <li><strong>Google's consent message (Google User Messaging Platform, UMP).</strong> Each time the game starts, Google's component checks whether a consent message is required where you are, which Google decides (for the European Economic Area, the United Kingdom and Switzerland). If it is, the game shows Google's message before it loads any ad, and no ad loads until it has been answered and ads are allowed. Your choices are stored by Google's component on your phone.</li>
-  <li><strong>The analytics question</strong>: on Android it is part of Google's message, as described above; on Windows the game asks its own question.</li>
+  <li><strong>Apple's tracking prompt (App Tracking Transparency), on iPhone.</strong> Once Google's step is over, and only while Google's answer allows ads, the game shows Apple's question whether it may track you, with the game's own line under it: <em>“Lets Airplanes show ads that suit your interests; you'll see the same number of ads either way.”</em> It is asked only while you have not answered it on this install, and no ad loads until you answer. iOS keeps your answer; you change it in your iPhone's Settings, under Privacy &amp; Security &gt; Tracking, and the game has no switch of its own for it. If tracking is restricted on the phone, or you have turned off <em>Allow Apps to Request to Track</em>, you are not asked and the game is not allowed to track.</li>
+  <li><strong>The analytics question</strong>: on Android and iPhone it is part of Google's message, as described above; on Windows the game asks its own question.</li>
   <li><strong>Settings &gt; Privacy settings.</strong> Where Google says you must be able to change your ad choice, Settings shows a <em>Privacy settings</em> button that opens Google's form again, where you can change or withdraw consent. A withdrawal takes effect at once.</li>
-  <li><strong>Settings &gt; Analytics</strong> switches analytics on or off at any time. On Android, while <em>Privacy settings</em> is shown and holds your answer, you change analytics there instead, and this switch is hidden.</li>
+  <li><strong>Settings &gt; Analytics</strong> switches analytics on or off at any time. On Android and iPhone, while <em>Privacy settings</em> is shown and holds your answer, you change analytics there instead, and this switch is hidden.</li>
   <li><strong>Settings &gt; Show my flag</strong> and <strong>Show my platform</strong> decide whether your chosen country and your platform are shown to opponents and on the leaderboards. Both are off until you switch them on.</li>
 </ul>
 <p>Nothing in the game's play is gated on consent. Declined or unanswered, every mode plays the same; only the ads differ.</p>
@@ -234,6 +253,7 @@
 <h2 id="purchases">Purchases</h2>
 <p>The game sells six optional one-time items (Remove ads, Custom games, a Supporter pack, and three upgrades to the Supporter pack for players who already own Remove ads, Custom games or both) through <strong>Google Play Billing</strong>, with Unity In-App Purchasing connecting the game to Google Play. Google takes the payment: the game never sees or stores your card or other payment details. If you bought the full game in an earlier version of Airplanes (2017–2018), the game restores it from your Google Play account, and it removes ads as Remove ads does.</p>
 <p>What the game stores is the list of product ids you own, which it reads from Google Play each time it starts and caches in your profile so that your items work offline. If a purchase is refunded, the next start that can reach Google Play removes it from the cache. A purchase still pending with Google grants nothing until Google reports it bought. Your purchase history is kept by Google under its own policy. While analytics is on, Unity In-App Purchasing also reports each purchase, and each one that fails, to Unity Analytics (see <a href="#analytics">Analytics</a>).</p>
+<p><strong>On iPhone</strong> the same six items are sold through the <strong>App Store</strong>, with Unity In-App Purchasing connecting the game to Apple's purchase system (StoreKit). Apple takes the payment: the game never sees or stores your card or other payment details. The full game of 2017–2018 was never sold on iPhone, so there is nothing of it to restore there. The game reads the items you own from the App Store when it starts and caches them in your profile, as on Android. Settings also has a <em>Restore purchases</em> button, which asks the App Store to sync your purchases (Apple may ask you to sign in to your Apple Account) and then reads them again. Your purchase history is kept by Apple under its own policy.</p>
 
 <h2 id="boards">The leaderboards</h2>
 <p>The leaderboards are public: anyone playing the game can read them. After each ranked match that counts, the game writes:</p>
@@ -255,16 +275,19 @@
   <li>deletes your <strong>progress saved with Google Play Games</strong> from Unity Cloud Save, after waiting for a save already on its way;</li>
   <li>deletes your <strong>Unity Authentication account</strong>, with its link to Google Play Games if it has one (signing in first if it has to, unless you never had one);</li>
   <li>switches analytics off and asks <strong>Unity Analytics to delete</strong> the data sent from your device;</li>
-  <li>wipes your <strong>profile on the phone</strong> (rating, achievements, name, settings and the other items listed under <a href="#device">What the game keeps on your phone</a>), with <code>resume.json</code> and <code>device.json</code>, and records your analytics choice as unanswered, so you may be asked again. It then writes <code>device.json</code> again, holding only the flags that the automatic save to Google Play Games is off and, on Android, that Google's form is owed. Where Google's consent form applies (the EEA, the UK and Switzerland), it then opens it again so you choose afresh, and the answer you give there decides analytics.</li>
+  <li>wipes your <strong>profile on the phone</strong> (rating, achievements, name, settings and the other items listed under <a href="#device">What the game keeps on your phone</a>), with <code>resume.json</code> and <code>device.json</code>, and records your analytics choice as unanswered, so you may be asked again. It then writes <code>device.json</code> again, holding only the flags that the automatic save to Google Play Games is off and, on Android and iPhone, that Google's form is owed. Where Google's consent form applies (the EEA, the UK and Switzerland), it then opens it again so you choose afresh, and the answer you give there decides analytics.</li>
 </ol>
 <p>Each step runs only once the one before it has finished, and each has a time limit, so it can take up to about a minute and a half. If a step fails (for example, when you are offline), the steps after it do not run and your profile on the phone is not wiped, but the steps already done are not undone. The game then says <em>“Your data could not be deleted. Nothing was deleted. Check your connection and try again.”</em>, or, if a step went through, <em>“Your data could not be fully deleted. Try again to finish.”</em>, and you can try again. The automatic save to Google Play Games is turned off on this phone as the deletion starts, and stays off whether or not it finishes. Afterwards the game starts as it did the first time, with a new drawn name and a new anonymous account, and it saves to Google Play Games again only when you press <em>Save my progress</em>.</p>
+<p><strong>On iPhone</strong>, the same steps do with Game Center what they do above with Google Play Games: the question names <em>your progress saved with Game Center</em>, step 2 deletes that progress from Unity Cloud Save, step 3 deletes the account's link to Game Center with it, the automatic save to Game Center is turned off on this phone as the deletion starts, and the game saves to Game Center again only when you press <em>Save my progress</em>.</p>
 <p>What it does not do:</p>
 <ul>
   <li><strong>Archived months</strong> of the leaderboards keep their entries, because an archived month can be removed only as a whole. Write to <strong><a href="mailto:contact@airplanesmultiplayer.com">contact@airplanesmultiplayer.com</a></strong> with your name as the game showed it and we will tell you what can be removed. If you used Delete my data on a version older than 17 October 2026, your live entries may still be there; write to us and we will delete them.</li>
   <li>The installation id that Unity's software keeps on the phone is not part of the account and is not erased by it.</li>
   <li>Your <strong>purchases</strong> are Google's records and stay with Google Play; the game reads them again at the next start. Your <strong>ad-consent choices</strong> are stored by Google's component on your phone and ads data held by ad networks is theirs; use <em>Privacy settings</em> and your phone's advertising-ID settings, and the providers' policies, for those.</li>
+  <li>On iPhone, your <strong>purchases</strong> are Apple's records and stay with the App Store; the game reads them again at the next start. Your answer to Apple's <strong>tracking prompt</strong> is kept by iOS; change it in your iPhone's Settings, under Privacy &amp; Security &gt; Tracking.</li>
   <li>If you reinstall before Android's next backup, the system's backup can restore the deleted profile; the game then signs in as a new player.</li>
   <li><strong>What Google keeps</strong>: your Google Play Games profile, the achievements the game sent to it, and what Google's Play Games software collected, are Google's, and the phone stays signed in to Play Games (the game cannot sign you out of it). You can delete this game's data from your Play Games profile, or the whole profile, in the Play Store app under your Play Games profile's settings, or at <a href="https://play.google.com/games/profile">play.google.com/games/profile</a>; Google explains how in <a href="https://support.google.com/googleplay/answer/9130646">Delete your Play Games data or Play Games profile</a>. That does not delete what the game keeps; Delete my data does.</li>
+  <li><strong>What Apple keeps</strong>, on iPhone: your Game Center account and what Game Center itself collected are Apple's, and the phone stays signed in to Game Center (the game cannot sign you out of it). You can sign out of Game Center in your iPhone's Settings, and ask Apple for a copy of your data, or to delete it, at <a href="https://privacy.apple.com/">privacy.apple.com</a>. That does not delete what the game keeps; Delete my data does.</li>
 </ul>
 <h3>Other ways</h3>
 <ul>
@@ -273,16 +296,16 @@
 </ul>
 
 <h2 id="feedback">Feedback</h2>
-<p>If you choose <em>Send feedback</em> in the game's Settings, your own email app opens a message to <a href="mailto:contact@airplanesmultiplayer.com">contact@airplanesmultiplayer.com</a> with the game's version, your device model and your Android version filled in. Nothing is sent unless you send that email yourself. We use what you send only to answer you and to fix problems, and we delete it once it is no longer needed for that.</p>
+<p>If you choose <em>Send feedback</em> in the game's Settings, your own email app opens a message to <a href="mailto:contact@airplanesmultiplayer.com">contact@airplanesmultiplayer.com</a> with the game's version, your device model and your Android or iOS version filled in. Nothing is sent unless you send that email yourself. We use what you send only to answer you and to fix problems, and we delete it once it is no longer needed for that.</p>
 
 <h2 id="bases">Legal bases (GDPR)</h2>
 <p>Where the EU or UK General Data Protection Regulation applies, the game relies on these legal bases:</p>
 <ul>
-  <li><strong>Consent</strong>: for analytics in the European Economic Area, the United Kingdom and Switzerland, where, when you are asked, nothing is collected until you agree (on Android in Google's consent message, on Windows in the game's question); and for personalised ads, through Google's consent message. You can withdraw consent at any time in Settings (<em>Analytics</em>, <em>Privacy settings</em>); withdrawing does not affect what was done before.</li>
+  <li><strong>Consent</strong>: for analytics in the European Economic Area, the United Kingdom and Switzerland, where, when you are asked, nothing is collected until you agree (on Android and iPhone in Google's consent message, on Windows in the game's question); for personalised ads, through Google's consent message; and, on iPhone, for tracking, through Apple's tracking prompt. You can withdraw consent at any time in Settings (<em>Analytics</em>, <em>Privacy settings</em>), and tracking on iPhone in your iPhone's Settings; withdrawing does not affect what was done before.</li>
   <li><strong>Legitimate interests</strong>: for analytics everywhere else, to learn how the game is played and fix what goes wrong, with the opt-out in Settings &gt; Analytics. You can object at any time by switching it off.</li>
   <li><strong>Legitimate interests</strong> also cover answering the feedback emails you send us and fixing the problems they report.</li>
   <li><strong>Contract</strong>: to provide what you use in the game: your Unity account, online play, the leaderboards and the items you buy.</li>
-  <li><strong>Legal obligation</strong>: where the law requires us to keep or hand over data, for example tax and accounting records of sales, which Google Play keeps for purchases.</li>
+  <li><strong>Legal obligation</strong>: where the law requires us to keep or hand over data, for example tax and accounting records of sales, which Google Play, or the App Store on iPhone, keeps for purchases.</li>
 </ul>
 
 <h2 id="rights">Your rights</h2>
@@ -296,25 +319,29 @@
   <li>withdraw consent at any time, as described above;</li>
   <li><strong>complain to a supervisory authority</strong>, in the country where you live or work, or in Romania, where the developer is: the <strong>National Supervisory Authority for Personal Data Processing (ANSPDCP)</strong>, <a href="https://www.dataprotection.ro/">www.dataprotection.ro</a>.</li>
 </ul>
-<p>To use a right, write to <strong><a href="mailto:contact@airplanesmultiplayer.com">contact@airplanesmultiplayer.com</a></strong>. The game asks for no name or email address. If it saves your progress with Google Play Games, your Unity account is linked to your Play Games profile and your phone keeps your Play Games player id; otherwise it holds no direct identifier for you. Either way, to find your leaderboard entries we need the name the game showed. For data another company controls, ask that company (below).</p>
+<p>To use a right, write to <strong><a href="mailto:contact@airplanesmultiplayer.com">contact@airplanesmultiplayer.com</a></strong>. The game asks for no name or email address. If it saves your progress with Google Play Games, your Unity account is linked to your Play Games profile and your phone keeps your Play Games player id; on iPhone, if it saves your progress with Game Center, your Unity account is linked to your Game Center account and your phone keeps your Game Center player id; otherwise it holds no direct identifier for you. Either way, to find your leaderboard entries we need the name the game showed. For data another company controls, ask that company (below).</p>
 
 <h2 id="others">Data other companies control</h2>
 <ul>
   <li><strong>Consent choices (Google User Messaging Platform).</strong> Google's component stores your ad-consent choices on your phone. Change or withdraw them in the game at Settings &gt; <em>Privacy settings</em>, when the button is shown. How Google uses consent data is set out in Google's Privacy Policy.</li>
   <li><strong>Ads (Unity LevelPlay, Unity Ads, Google AdMob).</strong> Unity and Google decide themselves how they use the ad data they receive, under their own policies, linked below. You control it through the game's <em>Privacy settings</em>, your phone's advertising-ID settings (reset it, delete it, or opt out of personalised ads), and the requests those policies describe.</li>
   <li><strong>Purchases (Google Play).</strong> Google keeps your payment details and purchase history in your Google account. See or manage them in the Play Store app under Payments &amp; subscriptions, or at <a href="https://myaccount.google.com/">myaccount.google.com</a>.</li>
+  <li><strong>Tracking permission (Apple, on iPhone).</strong> iOS keeps your answer to Apple's tracking prompt. Change it in your iPhone's Settings, under Privacy &amp; Security &gt; Tracking.</li>
+  <li><strong>Purchases (the App Store, on iPhone).</strong> Apple keeps your payment details and purchase history in your Apple Account, under Apple's Privacy Policy.</li>
+  <li><strong>Game Center (Apple, on iPhone).</strong> Apple keeps your Game Center account and what Game Center collects, under Apple's <a href="https://www.apple.com/legal/privacy/">Privacy Policy</a>. Ask Apple for a copy of your data, or to delete it, at <a href="https://privacy.apple.com/">privacy.apple.com</a>.</li>
 </ul>
 
 <h2 id="retention">How long data is kept</h2>
 <ul>
   <li><strong>On your phone:</strong> until you delete it with <em>Delete my data</em> or uninstall the game; after Delete my data, <code>device.json</code> keeps only the two flags described there.</li>
-  <li><strong>Your Unity account</strong>, with its link to Google Play Games if it has one: until you delete it with <em>Delete my data</em>.</li>
-  <li><strong>Your progress saved with Google Play Games</strong> (the copy in Unity Cloud Save): each save replaces the one before, and the copy is kept until you delete it with <em>Delete my data</em>.</li>
+  <li><strong>Your Unity account</strong>, with its link to Google Play Games, or to Game Center on iPhone, if it has one: until you delete it with <em>Delete my data</em>.</li>
+  <li><strong>Your progress saved with Google Play Games</strong>, or with Game Center on iPhone (the copy in Unity Cloud Save): each save replaces the one before, and the copy is kept until you delete it with <em>Delete my data</em>.</li>
   <li><strong>Your Play Games profile:</strong> kept by Google under its own policy until you delete it (see <a href="#delete">Deleting your data</a>).</li>
+  <li><strong>Your Game Center account</strong>, on iPhone: kept by Apple under its own policy.</li>
   <li><strong>Live leaderboard entries:</strong> your latest score, until your next ranked match replaces it, you use Delete my data, or we remove it on your request.</li>
   <li><strong>Leaderboard monthly archives:</strong> kept indefinitely; an archived month can be removed only as a whole.</li>
   <li><strong>Feedback emails:</strong> until they are no longer needed to answer you or fix the problem you reported.</li>
-  <li><strong>Analytics, diagnostics, ads and purchase data held by Unity, Google and the ad networks:</strong> kept for the periods set by their own policies, which we have not stated here. Analytics data is deleted on request as described above.</li>
+  <li><strong>Analytics, diagnostics, ads and purchase data held by Unity, Google, Apple and the ad networks:</strong> kept for the periods set by their own policies, which we have not stated here. Analytics data is deleted on request as described above.</li>
 </ul>
 
 <h2 id="children">Children</h2>
@@ -325,6 +352,7 @@
   <li>Unity (Authentication, Analytics, Remote Config, Leaderboards, Cloud Code, Cloud Save, online play, Diagnostics, LevelPlay, Unity Ads and In-App Purchasing): <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Game Player and App User Privacy Policy</a>; Unity's <a href="https://unity.com/legal/privacy-policy">Privacy Policy hub</a></li>
   <li>ironSource / Unity LevelPlay: <a href="https://unity.com/legal/privacy-policy">Unity privacy policy</a> (ironSource is part of Unity)</li>
   <li>Google AdMob, Google's User Messaging Platform, Google Play Games and Google Play (including Play Billing, in-app updates and Android vitals): <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a></li>
+  <li>Apple (the App Store and its purchase system, Game Center, App Tracking Transparency and SKAdNetwork): <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a></li>
 </ul>
 
 <h2 id="changes">Changes</h2>
