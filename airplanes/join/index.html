@@ -92,13 +92,19 @@
     play.href = playUrl;
 
     // In-app browsers (Instagram, Messenger) don't hand App Links to the game; an intent link does, on Android.
-    var isAndroid = /Android/i.test(navigator.userAgent);
+    // On an iPhone or iPad the game registers its own URL scheme, which Safari and in-app browsers open; a link to this
+    // same page would only reload it.
+    var ua = navigator.userAgent;
+    var isAndroid = /Android/i.test(ua);
+    var isIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
     var open = document.getElementById('open');
     var link = 'https://95eal.com/airplanes/join/?c=' + encodeURIComponent(code);
     open.href = isAndroid
       ? 'intent://95eal.com/airplanes/join/?c=' + encodeURIComponent(code)
         + '#Intent;scheme=https;package=' + pkg + ';S.browser_fallback_url=' + encodeURIComponent(playUrl) + ';end'
-      : link;
+      : isIos
+        ? pkg + '://95eal.com/airplanes/join/?c=' + encodeURIComponent(code)
+        : link;
     open.hidden = false;
   })();
 </script>
