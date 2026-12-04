@@ -6,6 +6,7 @@
 <title>Avioanele</title>
 <meta name="description" content="Unul dintre cele mai îndrăgite jocuri din copilărie. Joacă solo, în rețeaua locală sau online.">
 <meta name="theme-color" content="#bfdef5">
+<meta name="apple-itunes-app" content="app-id=6841387875">
 <link rel="icon" href="img/icon.webp">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="ro" href="ro.html">
@@ -32,8 +33,11 @@ header img{width:40px;height:40px;border-radius:22%}
 h1 span{white-space:nowrap}
 h1{margin:6px 0 8px;font-size:29px;line-height:1.1;font-weight:800;letter-spacing:-.3px}
 .tag{margin:0 auto;max-width:30em;font-size:17px;font-weight:600;color:var(--ink2)}
-.badge{display:inline-block;line-height:0;border-radius:12px;margin:6px 0}
+.stores{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:0 20px;margin:6px 0}
+.badge{display:block;line-height:0;border-radius:12px}
 .badge img{height:96px;width:auto}
+.apple{margin:11.1px 0 8px}
+.apple img{height:73.7px}
 .phone{width:230px;margin:2px auto 0;border:8px solid var(--ink);border-radius:32px;background:var(--ink);overflow:hidden}
 .phone img{border-radius:24px;width:100%}
 h2{margin:36px 0 14px;font-size:24px;line-height:1.2;font-weight:800;text-align:center}
@@ -63,7 +67,7 @@ footer a{font-weight:700}
  .hero{display:grid;grid-template-columns:1fr 280px;column-gap:56px;align-items:center;text-align:left;padding:24px 40px 0}
  h1{font-size:54px}
  .tag{font-size:20px;margin:0}
- .badge{margin-left:0}
+ .hero .stores{justify-content:flex-start}
  .phone{width:270px;grid-column:2;grid-row:1}
  .steps{grid-template-columns:repeat(3,1fr)}
  .steps li,.steps .wide{grid-template-columns:1fr;align-content:start;text-align:center}
@@ -85,7 +89,10 @@ footer a{font-weight:700}
   <div>
    <h1>Unul dintre cele mai îndrăgite <span>jocuri din copilărie</span></h1>
    <p class="tag">Poziționează-ți avioanele cât mai strategic și domină-ți adversarii. Orice avion cade dintr-o singură lovitură: una în cap. Joacă solo, în rețeaua locală sau online.</p>
-   <a class="badge" href="https://play.google.com/store/apps/details?id=com.bsgames.airplanes&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dlanding-ro"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ro_badge_web_generic.png" width="646" height="250" alt="Descarcă de pe Google Play"></a>
+   <div class="stores">
+    <a class="badge apple" href="https://apps.apple.com/app/id6841387875"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ro-ro" width="359" height="120" alt="Descărcați de pe App Store"></a>
+    <a class="badge play" href="https://play.google.com/store/apps/details?id=com.bsgames.airplanes&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dlanding-ro"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ro_badge_web_generic.png" width="646" height="250" alt="Descarcă de pe Google Play"></a>
+   </div>
   </div>
   <div class="phone"><img src="img/headshot.webp" width="600" height="1017" alt="Un BOOM de benzi desenate pe tabla adversarului: o lovitură în cap doboară un avion"></div>
  </section>
@@ -116,11 +123,15 @@ footer a{font-weight:700}
   </div>
  </div>
 
- <p class="cta"><a class="badge" href="https://play.google.com/store/apps/details?id=com.bsgames.airplanes&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dlanding-ro"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ro_badge_web_generic.png" width="646" height="250" loading="lazy" alt="Descarcă de pe Google Play"></a></p>
+ <div class="cta stores">
+  <a class="badge apple" href="https://apps.apple.com/app/id6841387875"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ro-ro" width="359" height="120" loading="lazy" alt="Descărcați de pe App Store"></a>
+  <a class="badge play" href="https://play.google.com/store/apps/details?id=com.bsgames.airplanes&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dlanding-ro"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ro_badge_web_generic.png" width="646" height="250" loading="lazy" alt="Descarcă de pe Google Play"></a>
+ </div>
 </main>
 <footer>
  <p><a href="https://95eal.com/airplanes/privacy.html">Politica de confidențialitate</a></p>
  <p>Contact: <a href="mailto:contact@airplanesmultiplayer.com">contact@airplanesmultiplayer.com</a></p>
+ <p class="small">Apple și sigla Apple sunt mărci comerciale ale Apple Inc., înregistrate în S.U.A. și în alte țări. App Store este o marcă de serviciu a Apple Inc., înregistrată în S.U.A. și în alte țări.</p>
  <p class="small">Google Play și sigla Google Play sunt mărci comerciale ale Google LLC.</p>
  <p class="small">&copy; 2026 <a href="https://95eal.com/">95eal studio</a></p>
 </footer>
