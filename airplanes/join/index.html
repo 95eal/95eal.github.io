@@ -63,6 +63,7 @@
     </div>
 
     <a class="btn primary" id="open" href="#" hidden>Open in the game</a>
+    <a class="btn secondary" id="appstore" href="https://apps.apple.com/app/id6841387875">Download on the App Store</a>
     <a class="btn secondary" id="play" href="https://play.google.com/store/apps/details?id=com.bsgames.airplanes">Get it on Google Play</a>
 
     <p class="help" id="help">If the game doesn't open, install it, then come back and tap "Open in the game", or enter the code under Play a friend › Join a game.</p>
@@ -77,6 +78,14 @@
     var code = raw.trim().toUpperCase();
     var play = document.getElementById('play');
     var base = 'https://play.google.com/store/apps/details?id=' + pkg;
+
+    // An iPhone or iPad sees the App Store, an Android phone sees Google Play, anything else sees both.
+    // The App Store has no install referrer, so its link can't carry the code: the help line says what to do.
+    var ua = navigator.userAgent;
+    var isAndroid = /Android/i.test(ua);
+    var isIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    document.getElementById('appstore').hidden = isAndroid;
+    play.hidden = isIos;
 
     if (!/^[A-Z0-9]{4,12}$/.test(code)) {
       document.getElementById('nocode').hidden = !raw;
@@ -94,9 +103,6 @@
     // In-app browsers (Instagram, Messenger) don't hand App Links to the game; an intent link does, on Android.
     // On an iPhone or iPad the game registers its own URL scheme, which Safari and in-app browsers open; a link to this
     // same page would only reload it.
-    var ua = navigator.userAgent;
-    var isAndroid = /Android/i.test(ua);
-    var isIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
     var open = document.getElementById('open');
     var link = 'https://95eal.com/airplanes/join/?c=' + encodeURIComponent(code);
     open.href = isAndroid
