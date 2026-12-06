@@ -59,6 +59,13 @@ p{margin:0}
 .cust{display:grid;grid-template-columns:1fr 104px;gap:14px;align-items:center}
 .cust img{margin:0}
 .cta{text-align:center;margin:28px 0 0}
+.social{display:flex;gap:2px}
+.social a{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--ink2)}
+.social a:hover{color:var(--primary);background:rgba(255,255,255,.55)}
+.social svg{width:18px;height:18px;fill:currentColor}
+header .social{display:none}
+footer .social{justify-content:center;margin:0 0 8px}
+@media(min-width:600px){header .social{display:flex}}
 footer{margin-top:22px;padding:18px 0 28px;border-top:1.5px solid var(--line);text-align:center;font-size:14px;color:var(--ink);overflow-wrap:anywhere}
 footer p{margin:0 0 6px}
 footer a{font-weight:700}
@@ -82,6 +89,7 @@ footer a{font-weight:700}
 <header>
  <img src="img/icon.webp" width="144" height="144" alt="">
  <span class="name">Avioanele</span>
+ <nav class="social" aria-label="Urmărește-ne"><a href="https://www.facebook.com/AirplanesMultiplayer" rel="me noopener" aria-label="Airplanes Multiplayer pe Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://x.com/95ealstudio" rel="me noopener" aria-label="Airplanes Multiplayer pe X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://www.instagram.com/airplanesmultiplayer/" rel="me noopener" aria-label="Airplanes Multiplayer pe Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4"/></svg></a></nav>
  <nav class="lang" aria-label="Limba"><a href="index.html" lang="en" hreflang="en" onclick="try{localStorage.setItem(&#39;lang&#39;,&#39;en&#39;)}catch(e){}">EN</a> · <b aria-current="page">RO</b></nav>
 </header>
 <main>
@@ -129,6 +137,7 @@ footer a{font-weight:700}
  </div>
 </main>
 <footer>
+ <nav class="social" aria-label="Urmărește-ne"><a href="https://www.facebook.com/AirplanesMultiplayer" rel="me noopener" aria-label="Airplanes Multiplayer pe Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://x.com/95ealstudio" rel="me noopener" aria-label="Airplanes Multiplayer pe X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://www.instagram.com/airplanesmultiplayer/" rel="me noopener" aria-label="Airplanes Multiplayer pe Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4"/></svg></a></nav>
  <p><a href="https://95eal.com/airplanes/privacy.html">Politica de confidențialitate</a></p>
  <p>Contact: <a href="mailto:contact@airplanesmultiplayer.com">contact@airplanesmultiplayer.com</a></p>
  <p class="small">Apple și sigla Apple sunt mărci comerciale ale Apple Inc., înregistrate în S.U.A. și în alte țări. App Store este o marcă de serviciu a Apple Inc., înregistrată în S.U.A. și în alte țări.</p>
