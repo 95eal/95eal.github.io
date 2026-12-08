@@ -98,9 +98,9 @@
   <li><code>device.json</code>: what belongs to the phone rather than to you: the graphics level, whether you or the game chose it, and how many times the game has measured the phone; and two flags, that the automatic save to Google Play Games (to Game Center on iPhone) is off on this phone and, on Android and iPhone, that Google's privacy form is owed after Delete my data. It names no device.</li>
   <li><code>prices.json</code>: each item's normal price as Google Play (the App Store on iPhone) last showed it, so that during a sale the game can show the old price beside the new one. It holds nothing about you.</li>
 </ul>
-<p>None of the three is included in Android's backup.</p>
+<p>None of the three is included in Android's backup, and on iPhone the game marks all three to be left out of the iPhone's own backup.</p>
 <p>The Unity services below and Google's consent component also keep small items of their own on the phone, such as your sign-in session, the last settings the game fetched, and your ad-consent choices.</p>
-<p>Uninstalling the game removes what it keeps on the phone. On Android, the system's backup feature (on by default, and not something the game controls) can restore the profile together with the sign-in if you reinstall, so that your profile and your player come back as a pair. On iPhone, the game leaves none of its files out of the iPhone's own backup (iCloud Backup, or a backup to a computer, if you use one), which the game does not control; restoring such a backup brings them back.</p>
+<p>Uninstalling the game removes what it keeps on the phone. On Android, the system's backup feature (on by default, and not something the game controls) can restore the profile together with the sign-in if you reinstall, so that your profile and your player come back as a pair. On iPhone, the iPhone's own backup (iCloud Backup, or a backup to a computer, if you use one), which the game does not control, can hold what the game keeps, except those three files; restoring such a backup brings it back.</p>
 
 <h2 id="sent">What the game sends, and to whom</h2>
 <h3>To other players</h3>
