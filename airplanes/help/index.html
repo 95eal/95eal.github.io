@@ -8,10 +8,16 @@
 <meta name="theme-color" content="#bfdef5">
 <link rel="icon" href="../img/icon.webp">
 <link rel="canonical" href="https://95eal.com/airplanes/help/">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="ro" href="ro.html">
 <script>
-/* The game opens this page with ?lang=<code>. A code with a page of its own goes to it, and the section asked for goes along;
-   every other code, or none, reads English. Add a line here when a translation is up, for example ro:'ro.html'. */
-try{var pages={};var code=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();
+/* The game opens this page with ?lang=<code>: a code with a page of its own goes to it, every other code reads English, and the
+   section asked for goes along. Without a code it does what ../index.html does: the language chosen last, or else the browser's.
+   Add a line to pages when a translation is up. */
+try{var pages={ro:'ro.html'};var code=new URLSearchParams(location.search).get('lang');
+if(!code){try{code=localStorage.getItem('lang')}catch(e){}}
+if(!code)code=((navigator.languages&&navigator.languages[0])||navigator.language||'').split('-')[0];
+code=code.toLowerCase();
 if(Object.prototype.hasOwnProperty.call(pages,code))location.replace(pages[code]+location.hash)}catch(e){}
 </script>
 <style>
@@ -32,6 +38,8 @@ header{display:flex;align-items:center;padding:12px 0}
 .home{display:flex;align-items:center;gap:10px;text-decoration:none}
 .home img{width:40px;height:40px;border-radius:22%}
 .name{font-weight:800;font-size:17px}
+.lang{margin-left:auto;font-size:14px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.lang a,.lang b{display:inline-block;padding:8px 6px}
 h1{margin:6px 0 8px;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.3px;text-align:center}
 .tag{margin:0 auto 18px;max-width:30em;font-size:17px;font-weight:600;color:var(--ink2);text-align:center}
 .panel{background:rgba(255,255,255,.94);border-radius:22px;padding:18px;margin:0 0 12px;scroll-margin-top:10px}
@@ -79,7 +87,7 @@ footer a{font-weight:700}
 </head>
 <body>
 <div class="wrap">
-<header><a class="home" href="../"><img src="../img/icon.webp" width="144" height="144" alt=""><span class="name">Airplanes Multiplayer</span></a></header>
+<header><a class="home" href="../"><img src="../img/icon.webp" width="144" height="144" alt=""><span class="name">Airplanes Multiplayer</span></a><nav class="lang" aria-label="Language"><b aria-current="page">EN</b> · <a href="ro.html" lang="ro" hreflang="ro" onclick="try{localStorage.setItem('lang','ro')}catch(e){}">RO</a></nav></header>
 <main>
 <h1>How Airplanes works</h1>
 <p class="tag">Where your rating comes from, how the bots think, and what everything counts for.</p>
