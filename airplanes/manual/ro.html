@@ -145,30 +145,31 @@ footer a{font-weight:700}
  <div class="f"><span><var>m</var> = ln 26,35</span><span><var>v</var> = 0,35²</span></div>
  <p>Înainte de fiecare meci, jocul adaugă puțină incertitudine, ca estimarea să se poată schimba oricând:</p>
  <div class="f"><span><var>v</var> = <var>v</var> + 0,000157</span></div>
- <p><strong>După o victorie,</strong> estimarea se apropie de numărul tău de trageri din acel meci. Cu cât incertitudinea e mai mare, cu atât e mai mare și pasul: cam două treimi din distanță la primul meci și cam o douăzecime după ce jocul te cunoaște.</p>
+ <p><strong>După o victorie,</strong> estimarea se apropie de numărul tău de trageri din acel meci. Cu cât incertitudinea e mai mare, cu atât e mai mare și pasul: cam două treimi din distanță la primul meci și cam o douăzecime odată ce jocul te cunoaște.</p>
  <div class="f"><span><var>k</var> = <var>v</var> ÷ (<var>v</var> + 0,244²)</span><span><var>m</var> nou = <var>m</var> + <var>k</var> × (ln(trageri) − <var>m</var>)</span><span><var>v</var> nou = (1 − <var>k</var>) × <var>v</var></span></div>
  <p><strong>După o înfrângere,</strong> jocul știe doar că îți mai trebuia cel puțin o tragere. Cu cât acest lucru e mai surprinzător, cu atât estimarea se mută mai mult: aproape deloc după un meci scurt, vizibil după unul lung.</p>
  <div class="f"><span><var>s</var> = √(<var>v</var> + 0,244²)</span><span><var>t</var> = (ln(trageri + 1) − <var>m</var>) ÷ <var>s</var></span><span><var>h</var> = φ(<var>t</var>) ÷ (1 − Φ(<var>t</var>))</span><span><var>m</var> nou = <var>m</var> + <var>h</var> × <var>v</var> ÷ <var>s</var></span><span><var>c</var> = <var>h</var> × (<var>h</var> − <var>t</var>) × <var>v</var> ÷ <var>s</var>²</span><span><var>v</var> nou = (1 − <var>c</var>) × <var>v</var></span></div>
- <p>Aici φ este curba normală standard (clopotul lui Gauss), iar Φ(<var>t</var>) este partea din aria de sub ea aflată la stânga lui <var>t</var>. Se numără toate tragerile făcute din partea ta, inclusiv cele făcute de joc în locul tău.</p>
+ <p>Aici φ este curba normală standard (clopotul lui Gauss), iar Φ(<var>t</var>) este aria de sub curbă, la stânga lui <var>t</var>. Se numără toate tragerile tale, inclusiv cele făcute de joc în locul tău.</p>
 
  <h3>2. Numărul ascuns</h3>
- <p>Media ta de trageri se transformă în puncte. 100 de puncte înseamnă 12,5 trageri până la victorie:</p>
+ <p>Media ta de trageri se transformă în puncte. O medie de 12,5 trageri înseamnă 100 de puncte:</p>
  <div class="f"><span>media de trageri = e<sup><var>m</var></sup></span><span><var>R</var> = 100 × 12,5 ÷ media de trageri</span></div>
 
  <h3>3. Rezultatul așteptat</h3>
- <p>Jocul compară numărul tău ascuns dinaintea meciului cu numărul ascuns al adversarului. Dacă sunt egale, rezultatul așteptat este o jumătate:</p>
+ <p>Jocul compară numărul tău ascuns dinaintea meciului cu numărul ascuns al adversarului. Dacă sunt egale, rezultatul așteptat este 0,5:</p>
  <div class="f"><span><var>d</var> = <var>R</var>-ul tău − <var>R</var>-ul adversarului</span><span><var>E</var> = 1 ÷ (1 + e<sup>−<var>d</var> ÷ 12,67</sup>)</span></div>
 
  <h3>4. Ratingul pe care îl vezi</h3>
- <p>Ratingul se apropie cu o zecime din distanță de noul tău număr ascuns, iar rezultatul mai adaugă sau mai scade puțin:</p>
+ <p>Ratingul parcurge o zecime din distanța până la noul tău număr ascuns, iar rezultatul mai adaugă sau mai scade puțin:</p>
  <div class="f"><span>ratingul nou = rating<br>+ 0,10 × (<var>R</var> nou − rating)<br>+ 1,79 × (rezultat − <var>E</var>)</span></div>
- <p>Rezultatul este 1 pentru o victorie și 0 pentru o înfrângere. Apoi vin trei limite: o victorie nu îți scade niciodată ratingul, o înfrângere nu ți-l crește niciodată, iar ratingul nu coboară niciodată sub 0.</p>
- <p><strong>Dacă pleci,</strong> meciul contează ca o înfrângere la pasul 1, iar ultima linie devine pur și simplu −1,79.</p>
+ <p>Rezultatul este 1 pentru o victorie și 0 pentru o înfrângere. Apoi se aplică trei limite: o victorie nu îți scade niciodată ratingul, o înfrângere nu ți-l crește niciodată, iar ratingul nu coboară niciodată sub 0.</p>
+ <p><strong>Dacă pleci</strong> după ce ai tras, meciul contează ca o înfrângere la pasul 1 și la cele trei limite, iar ultima linie devine pur și simplu −1,79.</p>
  <p>Jocul îți arată ratingul rotunjit la un număr întreg, dar păstrează valoarea exactă.</p>
 
  <h3>5. Pragurile dintre divizii</h3>
- <p>Fiecare ligă e împărțită în trei părți egale, iar diviziile din Maestru sunt la fel de late ca cele din Diamant.</p>
- <p>Urci când ratingul trece de începutul diviziei următoare cu cel puțin marja sau când rămâne peste el 8 meciuri clasate la rând. Coborârea funcționează la fel. Marja este mereu cea a ligii în care intri: 20% din lățimea ei, iar Bronz se socotește la fel de lată ca Argint.</p>
+ <p>Fiecare ligă e împărțită în trei părți egale, iar diviziile din Maestru sunt la fel de late ca în Diamant.</p>
+ <p>Urci când ratingul trece de pragul diviziei următoare cu cel puțin marja sau când rămâne peste prag 8 meciuri clasate la rând. Cobori când scade sub pragul diviziei tale cu cel puțin marja sau când rămâne sub el 8 meciuri clasate la rând. Un singur meci te poate muta și cu mai multe divizii.</p>
+ <p>Marja este 20% din lățimea ligii din care face parte noua divizie, iar liga Bronz se socotește la fel de lată ca Argint.</p>
  <table class="lines">
   <caption>De unde începe fiecare divizie și care e marja</caption>
   <thead><tr><th scope="col">Liga</th><th scope="col" class="num">I</th><th scope="col" class="num">II</th><th scope="col" class="num">III</th><th scope="col" class="num">Marja</th></tr></thead>
@@ -184,11 +185,11 @@ footer a{font-weight:700}
  <h3>Două exemple</h3>
  <p><strong>Un jucător nou câștigă din 20 de trageri</strong> contra unui adversar cu același număr ascuns. Media trece de la 26,35 la 21,89 trageri, iar <var>R</var> de la 47,44 la 57,11. Ratingul crește de la 0 la 6,61:</p>
  <div class="f"><span>0 + 0,10 × (57,11 − 0)<br>+ 1,79 × (1 − 0,5) = 6,61</span></div>
- <p><strong>Un jucător pe care jocul îl cunoaște bine</strong> are o medie de 22 de trageri, deci <var>R</var> este 56,82, un <var>v</var> de 0,00298 și ratingul 54. O victorie din 18 trageri contra unui adversar egal duce media la 21,78, iar <var>R</var> crește la 57,39:</p>
+ <p><strong>Un jucător pe care jocul îl cunoaște bine</strong> are o medie de 22 de trageri (deci <var>R</var> este 56,82), un <var>v</var> de 0,00298 și un rating de 54. O victorie din 18 trageri contra unui adversar egal duce media la 21,78, iar <var>R</var> crește la 57,39:</p>
  <div class="f"><span>54 + 0,10 × (57,39 − 54)<br>+ 1,79 × (1 − 0,5) = 55,23</span></div>
  <table>
   <caption>Noul rating al aceluiași jucător, pornind de la 54</caption>
-  <thead><tr><th scope="col">Meci</th><th scope="col" class="num">Adversar egal</th><th scope="col" class="num">Adversar cu <var>R</var> 70</th></tr></thead>
+  <thead><tr><th scope="col">Meci</th><th scope="col" class="num">Adversar egal</th><th scope="col" class="num">Adversar cu <var>R</var> = 70</th></tr></thead>
   <tbody>
    <tr><th scope="row">Victorie din 18 trageri</th><td class="num">55,23</td><td class="num">55,66</td></tr>
    <tr><th scope="row">Înfrângere după 15 trageri</th><td class="num">53,37</td><td class="num">53,80</td></tr>
@@ -201,17 +202,17 @@ footer a{font-weight:700}
   <thead><tr><th scope="col">Numărul</th><th scope="col">Ce este</th></tr></thead>
   <tbody>
    <tr><th scope="row">26,35</th><td>media de trageri cu care pornește un jucător nou</td></tr>
-   <tr><th scope="row">0,35</th><td>incertitudinea unui jucător nou</td></tr>
-   <tr><th scope="row">0,244</th><td>cât de mult diferă de obicei un meci de media ta</td></tr>
+   <tr><th scope="row">0,35</th><td>incertitudinea unui jucător nou, cam 35%; <var>v</var> pornește de la pătratul ei</td></tr>
+   <tr><th scope="row">0,244</th><td>cu cât se abate de obicei un meci de la media ta: cam 24%</td></tr>
    <tr><th scope="row">0,000157</th><td>incertitudinea adăugată înainte de fiecare meci</td></tr>
    <tr><th scope="row">12,5</th><td>media de trageri care înseamnă 100 de puncte</td></tr>
-   <tr><th scope="row">12,67</th><td>cât de mult schimbă o diferență de <var>R</var> rezultatul așteptat</td></tr>
+   <tr><th scope="row">12,67</th><td>cât de mult contează diferența de <var>R</var> în rezultatul așteptat</td></tr>
    <tr><th scope="row">0</th><td>ratingul cu care pornește un jucător nou</td></tr>
    <tr><th scope="row">0,10</th><td>cât din distanța până la <var>R</var> parcurge ratingul într-un meci</td></tr>
    <tr><th scope="row">1,79</th><td>punctele pentru rezultat și costul plecării din meci</td></tr>
    <tr><th scope="row">48,32; 56,40; 69,69; 85,84</th><td>pragurile de la care încep Argint, Aur, Diamant și Maestru</td></tr>
    <tr><th scope="row">20%</th><td>marja, ca parte din lățimea ligii</td></tr>
-   <tr><th scope="row">8</th><td>câte meciuri la rând dincolo de un prag te mută și fără marjă</td></tr>
+   <tr><th scope="row">8</th><td>după câte meciuri clasate la rând dincolo de prag îți schimbi divizia, chiar și fără marjă</td></tr>
   </tbody>
  </table>
 </section>

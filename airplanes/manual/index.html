@@ -158,23 +158,24 @@ footer a{font-weight:700}
  <p>Here φ is the standard bell curve, and Φ(<var>t</var>) is the part of the area under it to the left of <var>t</var>. The shots are all those fired from your side, including any the game fired for you.</p>
 
  <h3>2. The hidden number</h3>
- <p>This turns your average shots into points. 100 points mean 12.5 shots to win:</p>
+ <p>This turns your average shots into points. An average of 12.5 shots is worth 100 points:</p>
  <div class="f"><span>average shots = e<sup><var>m</var></sup></span><span><var>R</var> = 100 × 12.5 ÷ average shots</span></div>
 
  <h3>3. The expected result</h3>
- <p>The game compares your hidden number before the match with your opponent's hidden number. If they are equal, the expected result is one half:</p>
+ <p>The game compares your hidden number before the match with your opponent's hidden number. If they are equal, the expected result is 0.5:</p>
  <div class="f"><span><var>d</var> = your <var>R</var> − your opponent's <var>R</var></span><span><var>E</var> = 1 ÷ (1 + e<sup>−<var>d</var> ÷ 12.67</sup>)</span></div>
 
  <h3>4. The rating you see</h3>
- <p>Your rating moves a tenth of the way towards your new hidden number, and the result adds or takes a little:</p>
+ <p>Your rating moves a tenth of the way towards your new hidden number, and the result adds or takes away a little:</p>
  <div class="f"><span>new rating = rating<br>+ 0.10 × (new <var>R</var> − rating)<br>+ 1.79 × (result − <var>E</var>)</span></div>
  <p>The result is 1 for a win and 0 for a loss. Then there are three limits: a win never lowers your rating, a loss never raises it, and it never goes below 0.</p>
- <p><strong>If you leave,</strong> it counts as a loss in step 1, and the last line becomes a flat −1.79.</p>
+ <p><strong>If you leave</strong> after you have fired, it counts as a loss in step 1 and for these limits, and the last line becomes a flat −1.79.</p>
  <p>The game shows your rating as a whole number but keeps the exact value.</p>
 
  <h3>5. The lines between divisions</h3>
  <p>Each league is split into three equal parts, and the divisions of Master are as wide as those of Diamond.</p>
- <p>You move up when your rating passes the start of the next division by the margin, or stays past it for 8 ranked matches in a row. Moving down works the same way. The margin is always that of the league you are moving into: 20% of its width, with Bronze counted as wide as Silver.</p>
+ <p>You move up when your rating passes the start of the next division by the margin, or stays past it for 8 ranked matches in a row. You move down when it falls below the start of your own division by the margin, or stays below it for 8 in a row. One match can move you more than one division.</p>
+ <p>The margin is 20% of the width of the league the new division is in, with Bronze counted as wide as Silver.</p>
  <table class="lines">
   <caption>Where each division starts, and the margin</caption>
   <thead><tr><th scope="col">League</th><th scope="col" class="num">I</th><th scope="col" class="num">II</th><th scope="col" class="num">III</th><th scope="col" class="num">Margin</th></tr></thead>
@@ -190,7 +191,7 @@ footer a{font-weight:700}
  <h3>Two examples</h3>
  <p><strong>A new player wins in 20 shots</strong> against an opponent with the same hidden number. The average goes from 26.35 to 21.89 shots, and <var>R</var> from 47.44 to 57.11. The rating goes from 0 to 6.61:</p>
  <div class="f"><span>0 + 0.10 × (57.11 − 0)<br>+ 1.79 × (1 − 0.5) = 6.61</span></div>
- <p><strong>A player the game knows well</strong> has an average of 22 shots, so <var>R</var> is 56.82, a <var>v</var> of 0.00298 and a rating of 54. A win in 18 shots against an equal opponent takes the average to 21.78 and <var>R</var> to 57.39:</p>
+ <p><strong>A player the game knows well</strong> has an average of 22 shots (so <var>R</var> is 56.82), a <var>v</var> of 0.00298 and a rating of 54. A win in 18 shots against an equal opponent takes the average to 21.78 and <var>R</var> to 57.39:</p>
  <div class="f"><span>54 + 0.10 × (57.39 − 54)<br>+ 1.79 × (1 − 0.5) = 55.23</span></div>
  <table>
   <caption>The same player's new rating, from 54</caption>
@@ -207,8 +208,8 @@ footer a{font-weight:700}
   <thead><tr><th scope="col">Number</th><th scope="col">What it is</th></tr></thead>
   <tbody>
    <tr><th scope="row">26.35</th><td>the average shots a new player starts with</td></tr>
-   <tr><th scope="row">0.35</th><td>a new player's uncertainty</td></tr>
-   <tr><th scope="row">0.244</th><td>how much one match usually differs from your average</td></tr>
+   <tr><th scope="row">0.35</th><td>a new player's uncertainty, about 35%; <var>v</var> starts at its square</td></tr>
+   <tr><th scope="row">0.244</th><td>how much one match usually differs from your average: about 24%</td></tr>
    <tr><th scope="row">0.000157</th><td>the uncertainty added before every match</td></tr>
    <tr><th scope="row">12.5</th><td>the average shots that make 100 points</td></tr>
    <tr><th scope="row">12.67</th><td>how much a difference in <var>R</var> changes the expected result</td></tr>
@@ -217,7 +218,7 @@ footer a{font-weight:700}
    <tr><th scope="row">1.79</th><td>the points for the result, and the cost of leaving</td></tr>
    <tr><th scope="row">48.32, 56.40, 69.69, 85.84</th><td>where Silver, Gold, Diamond and Master start</td></tr>
    <tr><th scope="row">20%</th><td>the margin, as a part of the league's width</td></tr>
-   <tr><th scope="row">8</th><td>how many matches in a row past a line move you without the margin</td></tr>
+   <tr><th scope="row">8</th><td>how many ranked matches in a row past a line move you, even without the margin</td></tr>
   </tbody>
  </table>
 </section>
