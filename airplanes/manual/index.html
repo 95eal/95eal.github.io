@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airplanes: game manual</title>
+<meta name="description" content="The Airplanes game manual: the exact rating formula, when you are promoted, how the bots think, what gives XP, and how the Live cup and custom games work.">
+<meta name="theme-color" content="#bfdef5">
+<link rel="icon" href="../img/icon.webp">
+<link rel="canonical" href="https://95eal.com/airplanes/manual/">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="ro" href="ro.html">
+<script>
+/* The game opens this page with ?lang=<code>. A code with a page of its own goes to it, and the section asked for goes along;
+   every other code, or none, reads English. Add a line here when a translation is up. */
+try{var pages={ro:'ro.html'};var code=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();
+if(Object.prototype.hasOwnProperty.call(pages,code))location.replace(pages[code]+location.hash)}catch(e){}
+</script>
+<style>
+:root{--ink:#1f3a5f;--ink2:#41587a;--primary:#24406c;--tint:#eaf3fb;--line:rgba(31,58,95,.16);--sky:#8ecbf0}
+*{box-sizing:border-box}
+html{background:var(--sky);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ background:
+ radial-gradient(70px 28px at 88% 150px,rgba(255,255,255,.7),transparent 70%),
+ radial-gradient(110px 38px at 6% 420px,rgba(255,255,255,.6),transparent 70%),
+ radial-gradient(90px 32px at 94% 640px,rgba(255,255,255,.55),transparent 70%),
+ linear-gradient(#c6e2f6,#8ecbf0 700px) no-repeat,var(--sky)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--ink)}
+a:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;padding:12px 0}
+.home{display:flex;align-items:center;gap:10px;text-decoration:none}
+.home img{width:40px;height:40px;border-radius:22%}
+.name{font-weight:800;font-size:17px}
+.lang{margin-left:auto;font-size:14px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.lang a,.lang b{display:inline-block;padding:8px 6px}
+h1{margin:6px 0 8px;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.3px;text-align:center}
+.tag{margin:0 auto 18px;max-width:30em;font-size:17px;font-weight:600;color:var(--ink2);text-align:center}
+.panel{background:rgba(255,255,255,.94);border-radius:22px;padding:18px;margin:0 0 12px;scroll-margin-top:10px}
+h2{margin:0 0 8px;font-size:22px;line-height:1.2;font-weight:800}
+h3{margin:16px 0 4px;font-size:17px;line-height:1.3;font-weight:800}
+p{margin:0 0 10px}
+.panel>:last-child{margin-bottom:0}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin:0 0 6px}
+.toc h2{font-size:18px}
+.toc ul{list-style:none;margin:0;padding:0;column-gap:20px}
+.toc li{margin:0;break-inside:avoid}
+.toc a{display:block;padding:7px 0;font-weight:700}
+.note{background:var(--tint);border-radius:14px;padding:12px 14px;color:var(--ink)}
+table{border-collapse:collapse;width:100%;margin:0 0 10px;font-size:15px}
+caption{text-align:left;font-size:14px;color:var(--ink2);padding:0 0 6px}
+th,td{text-align:left;vertical-align:top;padding:8px 8px 8px 0;border-bottom:1.5px solid var(--line)}
+th{font-weight:800}
+td.num,th.num{text-align:right;padding-right:4px;font-variant-numeric:tabular-nums}
+figure{margin:14px 0}
+figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
+.map{display:block;width:100%;max-width:430px;height:auto;margin:0 auto}
+.map .ax{font-size:14px;font-weight:700;fill:var(--ink2);text-anchor:middle}
+.map .pc{font-size:14px;font-weight:800;fill:#fff;text-anchor:middle}
+.key{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:13px;color:var(--ink2)}
+.key li{display:flex;align-items:center;gap:6px;margin:0}
+.key i{width:16px;height:16px;border-radius:4px;border:1px solid rgba(31,58,95,.3)}
+.key .hit{border:0;border-radius:50%;background:#c62828}
+.key .miss{border:0;width:10px;height:10px;border-radius:50%;background:#5b6b80}
+.f{margin:0 0 12px;padding:10px 12px;background:var(--tint);border-radius:12px;font:17px/1.65 Cambria,Georgia,"Noto Serif",serif}
+.f>span{display:block;padding-left:1.4em;text-indent:-1.4em}
+@media(max-width:359px){.f{font-size:15px;padding:8px 10px}}
+sup{font-size:.75em;line-height:0}
+.lines td,.lines th{padding-right:4px}
+.used th{font-variant-numeric:tabular-nums;min-width:6.2em}
+footer{margin-top:22px;padding:18px 0 28px;border-top:1.5px solid var(--line);text-align:center;font-size:14px;overflow-wrap:anywhere}
+footer p{margin:0 0 6px}
+footer a{font-weight:700}
+.small{font-size:12px}
+@media(min-width:600px){.toc ul{columns:2}.panel{padding:22px 26px}}
+@media(min-width:860px){h1{font-size:46px;margin-top:14px}.tag{font-size:19px}}
+/* A wide "what counts where" table becomes a list of rows on a phone. */
+@media(max-width:599px){
+ .counts thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .counts,.counts tbody,.counts tr,.counts th,.counts td{display:block}
+ .counts tr{border-bottom:1.5px solid var(--line);padding:8px 0}
+ .counts th,.counts td{border:0;padding:1px 0}
+ .counts td::before{content:attr(data-l) ": ";font-weight:700}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="home" href="../"><img src="../img/icon.webp" width="144" height="144" alt=""><span class="name">Airplanes Multiplayer</span></a><nav class="lang" aria-label="Language"><b aria-current="page">EN</b> · <a href="ro.html" lang="ro" hreflang="ro" title="Manualul jocului" aria-label="RO: Manualul jocului" onclick="try{localStorage.setItem('lang','ro')}catch(e){}">RO</a></nav></header>
+<main>
+<h1>Game manual</h1>
+<p class="tag">How Airplanes works: where your rating comes from, how the bots think, and what everything counts for.</p>
+
+<nav class="panel toc" aria-labelledby="toc-h">
+ <h2 id="toc-h">On this page</h2>
+ <ul>
+  <li><a href="#game">The game in a minute</a></li>
+  <li><a href="#rating">Your rating</a></li>
+  <li><a href="#formula">The exact formula</a></li>
+  <li><a href="#leagues">Leagues and promotion</a></li>
+  <li><a href="#leaving">Leaving and lost connections</a></li>
+  <li><a href="#bots">How the bots think</a></li>
+  <li><a href="#ranked">Who you meet in ranked</a></li>
+  <li><a href="#boards">Leaderboards</a></li>
+  <li><a href="#counts">What counts where</a></li>
+  <li><a href="#xp">XP and levels</a></li>
+  <li><a href="#unlocks">Unlocking planes and colours</a></li>
+  <li><a href="#streak">Five days in a row</a></li>
+  <li><a href="#cup">The Live cup</a></li>
+  <li><a href="#custom">Custom games</a></li>
+  <li><a href="#modes">Ways to play</a></li>
+  <li><a href="#purchases">Purchases and ads</a></li>
+  <li><a href="#data">Deleting your data</a></li>
+  <li><a href="#contact">Contact</a></li>
+ </ul>
+</nav>
+
+<section class="panel" id="game">
+ <h2>The game in a minute</h2>
+ <p>Each player hides three planes on a 10 × 10 board. A plane covers ten squares, and one of them is its head. Planes may touch, but never overlap.</p>
+ <p>You take turns, one shot each. Every shot is a miss, a hit or a headshot. A headshot brings the whole plane down at once, so you never need to hit the rest of it. The first to find all three heads wins.</p>
+ <p>A hit doesn't give you another shot, and the game picks at random who starts. For the lesson in the game, open <em>Settings</em>, then <em>How to play</em>.</p>
+</section>
+
+<section class="panel" id="rating">
+ <h2>Your rating</h2>
+ <p><strong>Your rating measures how few shots you need to win.</strong> It is calculated only in <em>Find Game (ranked)</em>.</p>
+ <p>The game keeps two numbers for you:</p>
+ <ul>
+  <li><strong>A hidden estimate</strong> of how many shots you usually need to bring down all three planes. Winning in few shots improves it. A loss says only that you would have needed more shots than you fired, so it can make your estimate worse, never better.</li>
+  <li><strong>The rating you see.</strong> It starts at 0. After each ranked match it moves about a tenth of the way towards the hidden estimate, plus a little for a win or minus a little for a loss.</li>
+ </ul>
+ <p>So your rating climbs quickly at first, while it is far from the estimate, and slows down as it gets near.</p>
+ <ul>
+  <li>A win never lowers your rating, and a loss never raises it.</li>
+  <li>Beating a stronger opponent gives a little more. Losing to a stronger one costs a little less.</li>
+  <li>It never goes below 0, and it has no top.</li>
+ </ul>
+ <p class="note">As a rough guide, if you need about 20 shots to win, you reach Silver in about 15 to 25 ranked matches and Gold in about 25 to 35.</p>
+</section>
+
+<section class="panel" id="formula">
+ <h2>The exact formula</h2>
+ <p>This is the same calculation, step by step, for anyone who wants to check it. The table at the end lists every number it uses.</p>
+
+ <h3>1. The hidden estimate</h3>
+ <p>The game keeps two numbers: <var>m</var>, the natural logarithm of your average shots to win, and <var>v</var>, how uncertain that estimate is. A new player starts at an average of 26.35 shots, with a lot of uncertainty:</p>
+ <div class="f"><span><var>m</var> = ln 26.35</span><span><var>v</var> = 0.35²</span></div>
+ <p>Before every match the game adds a little uncertainty, so that the estimate can always move:</p>
+ <div class="f"><span><var>v</var> = <var>v</var> + 0.000157</span></div>
+ <p><strong>After a win,</strong> the estimate moves towards the shots you fired in that match. The more uncertain it is, the bigger the step: about two thirds of the way in your first match, and about one twentieth once the game knows you.</p>
+ <div class="f"><span><var>k</var> = <var>v</var> ÷ (<var>v</var> + 0.244²)</span><span>new <var>m</var> = <var>m</var> + <var>k</var> × (ln(shots) − <var>m</var>)</span><span>new <var>v</var> = (1 − <var>k</var>) × <var>v</var></span></div>
+ <p><strong>After a loss,</strong> the game knows only that you needed at least one more shot. The more surprising that is, the further the estimate moves: hardly at all after a short match, clearly after a long one.</p>
+ <div class="f"><span><var>s</var> = √(<var>v</var> + 0.244²)</span><span><var>t</var> = (ln(shots + 1) − <var>m</var>) ÷ <var>s</var></span><span><var>h</var> = φ(<var>t</var>) ÷ (1 − Φ(<var>t</var>))</span><span>new <var>m</var> = <var>m</var> + <var>h</var> × <var>v</var> ÷ <var>s</var></span><span><var>c</var> = <var>h</var> × (<var>h</var> − <var>t</var>) × <var>v</var> ÷ <var>s</var>²</span><span>new <var>v</var> = (1 − <var>c</var>) × <var>v</var></span></div>
+ <p>Here φ is the standard bell curve, and Φ(<var>t</var>) is the part of the area under it to the left of <var>t</var>. The shots are all those fired from your side, including any the game fired for you.</p>
+
+ <h3>2. The hidden number</h3>
+ <p>This turns your average shots into points. An average of 12.5 shots is worth 100 points:</p>
+ <div class="f"><span>average shots = e<sup><var>m</var></sup></span><span><var>R</var> = 100 × 12.5 ÷ average shots</span></div>
+
+ <h3>3. The expected result</h3>
+ <p>The game compares your hidden number before the match with your opponent's hidden number. If they are equal, the expected result is 0.5:</p>
+ <div class="f"><span><var>d</var> = your <var>R</var> − your opponent's <var>R</var></span><span><var>E</var> = 1 ÷ (1 + e<sup>−<var>d</var> ÷ 12.67</sup>)</span></div>
+
+ <h3>4. The rating you see</h3>
+ <p>Your rating moves a tenth of the way towards your new hidden number, and the result adds or takes away a little:</p>
+ <div class="f"><span>new rating = rating<br>+ 0.10 × (new <var>R</var> − rating)<br>+ 1.79 × (result − <var>E</var>)</span></div>
+ <p>The result is 1 for a win and 0 for a loss. Then there are three limits: a win never lowers your rating, a loss never raises it, and it never goes below 0.</p>
+ <p><strong>If you leave</strong> after you have fired, it counts as a loss in step 1 and for these limits, and the last line becomes a flat −1.79.</p>
+ <p>The game shows your rating as a whole number but keeps the exact value.</p>
+
+ <h3>5. The lines between divisions</h3>
+ <p>Each league is split into three equal parts, and the divisions of Master are as wide as those of Diamond.</p>
+ <p>You move up when your rating passes the start of the next division by the margin, or stays past it for 8 ranked matches in a row. You move down when it falls below the start of your own division by the margin, or stays below it for 8 in a row. One match can move you more than one division.</p>
+ <p>The margin is 20% of the width of the league the new division is in, with Bronze counted as wide as Silver.</p>
+ <table class="lines">
+  <caption>Where each division starts, and the margin</caption>
+  <thead><tr><th scope="col">League</th><th scope="col" class="num">I</th><th scope="col" class="num">II</th><th scope="col" class="num">III</th><th scope="col" class="num">Margin</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Bronze</th><td class="num">0</td><td class="num">16.11</td><td class="num">32.21</td><td class="num">1.6</td></tr>
+   <tr><th scope="row">Silver</th><td class="num">48.32</td><td class="num">51.01</td><td class="num">53.71</td><td class="num">1.6</td></tr>
+   <tr><th scope="row">Gold</th><td class="num">56.40</td><td class="num">60.83</td><td class="num">65.26</td><td class="num">2.7</td></tr>
+   <tr><th scope="row">Diamond</th><td class="num">69.69</td><td class="num">75.07</td><td class="num">80.46</td><td class="num">3.2</td></tr>
+   <tr><th scope="row">Master</th><td class="num">85.84</td><td class="num">91.22</td><td class="num">96.61</td><td class="num">3.2</td></tr>
+  </tbody>
+ </table>
+
+ <h3>Two examples</h3>
+ <p><strong>A new player wins in 20 shots</strong> against an opponent with the same hidden number. The average goes from 26.35 to 21.89 shots, and <var>R</var> from 47.44 to 57.11. The rating goes from 0 to 6.61:</p>
+ <div class="f"><span>0 + 0.10 × (57.11 − 0)<br>+ 1.79 × (1 − 0.5) = 6.61</span></div>
+ <p><strong>A player the game knows well</strong> has an average of 22 shots (so <var>R</var> is 56.82), a <var>v</var> of 0.00298 and a rating of 54. A win in 18 shots against an equal opponent takes the average to 21.78 and <var>R</var> to 57.39:</p>
+ <div class="f"><span>54 + 0.10 × (57.39 − 54)<br>+ 1.79 × (1 − 0.5) = 55.23</span></div>
+ <table>
+  <caption>The same player's new rating, from 54</caption>
+  <thead><tr><th scope="col">Match</th><th scope="col" class="num">Equal opponent</th><th scope="col" class="num">Opponent's <var>R</var> is 70</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Win in 18 shots</th><td class="num">55.23</td><td class="num">55.66</td></tr>
+   <tr><th scope="row">Loss after 15 shots</th><td class="num">53.37</td><td class="num">53.80</td></tr>
+  </tbody>
+ </table>
+
+ <h3>Every number used</h3>
+ <table class="used">
+  <caption>The values on 12 December 2026. These can change without an update.</caption>
+  <thead><tr><th scope="col">Number</th><th scope="col">What it is</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">26.35</th><td>the average shots a new player starts with</td></tr>
+   <tr><th scope="row">0.35</th><td>a new player's uncertainty, about 35%; <var>v</var> starts at its square</td></tr>
+   <tr><th scope="row">0.244</th><td>how much one match usually differs from your average: about 24%</td></tr>
+   <tr><th scope="row">0.000157</th><td>the uncertainty added before every match</td></tr>
+   <tr><th scope="row">12.5</th><td>the average shots that make 100 points</td></tr>
+   <tr><th scope="row">12.67</th><td>how much a difference in <var>R</var> changes the expected result</td></tr>
+   <tr><th scope="row">0</th><td>the rating a new player starts with</td></tr>
+   <tr><th scope="row">0.10</th><td>how much of the way to <var>R</var> your rating moves in a match</td></tr>
+   <tr><th scope="row">1.79</th><td>the points for the result, and the cost of leaving</td></tr>
+   <tr><th scope="row">48.32, 56.40, 69.69, 85.84</th><td>where Silver, Gold, Diamond and Master start</td></tr>
+   <tr><th scope="row">20%</th><td>the margin, as a part of the league's width</td></tr>
+   <tr><th scope="row">8</th><td>how many ranked matches in a row past a line move you, even without the margin</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<section class="panel" id="leagues">
+ <h2>Leagues and promotion</h2>
+ <p>There are five leagues, each with three divisions: I, then II, then III. Everyone starts in Bronze I. Master III is the top, and it has no upper end.</p>
+ <table>
+  <caption>The numbers at the moment. The shots are what a player settled at that rating needs to win, on average.</caption>
+  <thead><tr><th scope="col">League</th><th scope="col" class="num">Starts at rating</th><th scope="col" class="num">Shots to win</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Bronze</th><td class="num">0</td><td class="num">more than 26</td></tr>
+   <tr><th scope="row">Silver</th><td class="num">about 48</td><td class="num">about 26</td></tr>
+   <tr><th scope="row">Gold</th><td class="num">about 56</td><td class="num">about 22</td></tr>
+   <tr><th scope="row">Diamond</th><td class="num">about 70</td><td class="num">about 18</td></tr>
+   <tr><th scope="row">Master</th><td class="num">about 86</td><td class="num">about 15</td></tr>
+  </tbody>
+ </table>
+ <h3>Past the line, but not promoted?</h3>
+ <p>This stops you from going up and down after every match. You move up in one of two ways:</p>
+ <ul>
+  <li>at once, when your rating is clearly past the line: by about 2 to 3 points, depending on the league;</li>
+  <li>or when it stays past the line for 8 ranked matches in a row.</li>
+ </ul>
+ <p>Until then the game says <em>On the right path to promotion</em>. Moving down works the same way, so one bad match just under the line doesn't cost you your division.</p>
+ <p>Your rating and league carry on from month to month. Only the monthly leaderboards start again.</p>
+</section>
+
+<section class="panel" id="leaving">
+ <h2>Leaving and lost connections</h2>
+ <p>These are the rules for ranked matches. The times are the ones used at the moment.</p>
+ <ul>
+  <li><strong>If you leave</strong> after you have fired, it counts as a loss at its full cost, as if you had lost to a much weaker opponent. So leaving never costs less than playing on and losing. Closing the game in the middle of a match counts as leaving.</li>
+  <li><strong>If your opponent leaves,</strong> your rating doesn't change.</li>
+  <li><strong>If you switch to another app or lose your connection,</strong> you have about 45 seconds to come back to the same match. After that it counts as leaving. Try to be back within half a minute, because reconnecting takes a few seconds too.</li>
+  <li><strong>If your opponent is away,</strong> you can press <em>Stop waiting</em> after about 20 seconds.</li>
+  <li><strong>If the connection breaks and neither of you caused it,</strong> nobody's rating changes.</li>
+ </ul>
+ <h3>The clock</h3>
+ <p>You have 60 seconds to place your planes, and the game places any that are left. Each turn lasts 30 seconds. If you don't fire, the game fires for you. Let that happen twice in a row and you lose the match. Single player has no clock on the standard rules.</p>
+</section>
+
+<section class="panel" id="bots">
+ <h2>How the bots think</h2>
+ <p>This section is about the five bots in <em>Single player</em>: Bronze, Silver, Gold, Diamond and Master Bot.</p>
+ <p><strong>They see only what you would see in their place:</strong> where they have fired, and whether each shot was a miss, a hit or a headshot. They are never told where your planes are.</p>
+ <h3>Counting what still fits</h3>
+ <p>There are 66,816 ways to place three planes on the board. On every turn the bot goes through all of them and keeps those that fit what its shots have shown. Then it counts, for each square, how many of them have a head there.</p>
+ <figure>
+  <svg class="map" viewBox="0 0 406 406" role="img" aria-labelledby="map-t map-d"><title id="map-t">Where an enemy head can be after five shots</title><desc id="map-d">A ten by ten board. Hits on G4 and F3, misses on H5, D3 and H3. A head is on F1 in 58 % of the layouts that still fit and on F5 in 43 %. No other square is above 9 %, and most of the top three rows are at zero.</desc><text class="ax" x="43" y="16">A</text><text class="ax" x="11" y="48">1</text><text class="ax" x="81" y="16">B</text><text class="ax" x="11" y="86">2</text><text class="ax" x="119" y="16">C</text><text class="ax" x="11" y="124">3</text><text class="ax" x="157" y="16">D</text><text class="ax" x="11" y="162">4</text><text class="ax" x="195" y="16">E</text><text class="ax" x="11" y="200">5</text><text class="ax" x="233" y="16">F</text><text class="ax" x="11" y="238">6</text><text class="ax" x="271" y="16">G</text><text class="ax" x="11" y="276">7</text><text class="ax" x="309" y="16">H</text><text class="ax" x="11" y="314">8</text><text class="ax" x="347" y="16">I</text><text class="ax" x="11" y="352">9</text><text class="ax" x="385" y="16">J</text><text class="ax" x="11" y="390">10</text><g><title>A1: no head can be here</title><rect x="25" y="25" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>B1: no head can be here</title><rect x="63" y="25" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>C1: no head can be here</title><rect x="101" y="25" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>D1: no head can be here</title><rect x="139" y="25" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>E1: no head can be here</title><rect x="177" y="25" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>F1: a head in 58 % of layouts</title><rect x="215" y="25" width="36" height="36" rx="4" fill="#1d4f86" stroke="#1f3a5f" stroke-opacity=".22"/><text class="pc" x="233" y="48">58%</text></g><g><title>G1: no head can be here</title><rect x="253" y="25" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>H1: no head can be here</title><rect x="291" y="25" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>I1: no head can be here</title><rect x="329" y="25" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>J1: no head can be here</title><rect x="367" y="25" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>A2: no head can be here</title><rect x="25" y="63" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>B2: no head can be here</title><rect x="63" y="63" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>C2: no head can be here</title><rect x="101" y="63" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>D2: no head can be here</title><rect x="139" y="63" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>E2: no head can be here</title><rect x="177" y="63" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>F2: no head can be here</title><rect x="215" y="63" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>G2: no head can be here</title><rect x="253" y="63" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>H2: no head can be here</title><rect x="291" y="63" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>I2: no head can be here</title><rect x="329" y="63" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>J2: no head can be here</title><rect x="367" y="63" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>A3: no head can be here</title><rect x="25" y="101" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>B3: no head can be here</title><rect x="63" y="101" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>C3: no head can be here</title><rect x="101" y="101" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>D3: miss</title><rect x="139" y="101" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/><circle cx="157" cy="119" r="5" fill="#5b6b80"/></g><g><title>E3: no head can be here</title><rect x="177" y="101" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>F3: hit</title><rect x="215" y="101" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/><circle cx="233" cy="119" r="13" fill="#c62828"/><path d="M228 114l10 10m0-10l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><g><title>G3: no head can be here</title><rect x="253" y="101" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>H3: miss</title><rect x="291" y="101" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/><circle cx="309" cy="119" r="5" fill="#5b6b80"/></g><g><title>I3: no head can be here</title><rect x="329" y="101" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>J3: no head can be here</title><rect x="367" y="101" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>A4: no head can be here</title><rect x="25" y="139" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>B4: no head can be here</title><rect x="63" y="139" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>C4: a head in 4 % of layouts</title><rect x="101" y="139" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>D4: a head in 6 % of layouts</title><rect x="139" y="139" width="36" height="36" rx="4" fill="#9cc5e8" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>E4: no head can be here</title><rect x="177" y="139" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>F4: no head can be here</title><rect x="215" y="139" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>G4: hit</title><rect x="253" y="139" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/><circle cx="271" cy="157" r="13" fill="#c62828"/><path d="M266 152l10 10m0-10l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><g><title>H4: no head can be here</title><rect x="291" y="139" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>I4: no head can be here</title><rect x="329" y="139" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>J4: no head can be here</title><rect x="367" y="139" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>A5: a head in 3 % of layouts</title><rect x="25" y="177" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>B5: no head can be here</title><rect x="63" y="177" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>C5: a head in 4 % of layouts</title><rect x="101" y="177" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>D5: a head in 8 % of layouts</title><rect x="139" y="177" width="36" height="36" rx="4" fill="#9cc5e8" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>E5: a head in 1 % of layouts</title><rect x="177" y="177" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>F5: a head in 43 % of layouts</title><rect x="215" y="177" width="36" height="36" rx="4" fill="#3f7fb8" stroke="#1f3a5f" stroke-opacity=".22"/><text class="pc" x="233" y="200">43%</text></g><g><title>G5: a head in 4 % of layouts</title><rect x="253" y="177" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>H5: miss</title><rect x="291" y="177" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/><circle cx="309" cy="195" r="5" fill="#5b6b80"/></g><g><title>I5: no head can be here</title><rect x="329" y="177" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>J5: no head can be here</title><rect x="367" y="177" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>A6: a head in 4 % of layouts</title><rect x="25" y="215" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>B6: a head in 3 % of layouts</title><rect x="63" y="215" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>C6: a head in 4 % of layouts</title><rect x="101" y="215" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>D6: a head in 7 % of layouts</title><rect x="139" y="215" width="36" height="36" rx="4" fill="#9cc5e8" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>E6: a head in 2 % of layouts</title><rect x="177" y="215" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>F6: a head in 1 % of layouts</title><rect x="215" y="215" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>G6: a head in 3 % of layouts</title><rect x="253" y="215" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>H6: a head in 5 % of layouts</title><rect x="291" y="215" width="36" height="36" rx="4" fill="#9cc5e8" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>I6: no head can be here</title><rect x="329" y="215" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>J6: a head in 7 % of layouts</title><rect x="367" y="215" width="36" height="36" rx="4" fill="#9cc5e8" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>A7: a head in 4 % of layouts</title><rect x="25" y="253" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>B7: a head in 2 % of layouts</title><rect x="63" y="253" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>C7: a head in 6 % of layouts</title><rect x="101" y="253" width="36" height="36" rx="4" fill="#9cc5e8" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>D7: a head in 7 % of layouts</title><rect x="139" y="253" width="36" height="36" rx="4" fill="#9cc5e8" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>E7: a head in 6 % of layouts</title><rect x="177" y="253" width="36" height="36" rx="4" fill="#9cc5e8" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>F7: a head in 8 % of layouts</title><rect x="215" y="253" width="36" height="36" rx="4" fill="#9cc5e8" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>G7: a head in 4 % of layouts</title><rect x="253" y="253" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>H7: a head in 7 % of layouts</title><rect x="291" y="253" width="36" height="36" rx="4" fill="#9cc5e8" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>I7: no head can be here</title><rect x="329" y="253" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>J7: a head in 6 % of layouts</title><rect x="367" y="253" width="36" height="36" rx="4" fill="#9cc5e8" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>A8: a head in 4 % of layouts</title><rect x="25" y="291" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>B8: a head in 2 % of layouts</title><rect x="63" y="291" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>C8: a head in 4 % of layouts</title><rect x="101" y="291" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>D8: a head in 7 % of layouts</title><rect x="139" y="291" width="36" height="36" rx="4" fill="#9cc5e8" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>E8: a head in 6 % of layouts</title><rect x="177" y="291" width="36" height="36" rx="4" fill="#9cc5e8" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>F8: a head in 7 % of layouts</title><rect x="215" y="291" width="36" height="36" rx="4" fill="#9cc5e8" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>G8: a head in 7 % of layouts</title><rect x="253" y="291" width="36" height="36" rx="4" fill="#9cc5e8" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>H8: a head in 2 % of layouts</title><rect x="291" y="291" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>I8: a head in 4 % of layouts</title><rect x="329" y="291" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>J8: a head in 6 % of layouts</title><rect x="367" y="291" width="36" height="36" rx="4" fill="#9cc5e8" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>A9: no head can be here</title><rect x="25" y="329" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>B9: no head can be here</title><rect x="63" y="329" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>C9: a head in 3 % of layouts</title><rect x="101" y="329" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>D9: a head in 2 % of layouts</title><rect x="139" y="329" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>E9: a head in under 1 % of layouts</title><rect x="177" y="329" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>F9: a head in 2 % of layouts</title><rect x="215" y="329" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>G9: a head in 3 % of layouts</title><rect x="253" y="329" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>H9: a head in 5 % of layouts</title><rect x="291" y="329" width="36" height="36" rx="4" fill="#9cc5e8" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>I9: no head can be here</title><rect x="329" y="329" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>J9: no head can be here</title><rect x="367" y="329" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>A10: no head can be here</title><rect x="25" y="367" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>B10: no head can be here</title><rect x="63" y="367" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>C10: a head in 4 % of layouts</title><rect x="101" y="367" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>D10: a head in 2 % of layouts</title><rect x="139" y="367" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>E10: a head in 2 % of layouts</title><rect x="177" y="367" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>F10: a head in 2 % of layouts</title><rect x="215" y="367" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>G10: a head in 4 % of layouts</title><rect x="253" y="367" width="36" height="36" rx="4" fill="#cfe3f5" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>H10: a head in 6 % of layouts</title><rect x="291" y="367" width="36" height="36" rx="4" fill="#9cc5e8" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>I10: no head can be here</title><rect x="329" y="367" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g><g><title>J10: no head can be here</title><rect x="367" y="367" width="36" height="36" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-opacity=".22"/></g></svg>
+  <ul class="key" aria-hidden="true">
+   <li><i class="hit"></i>hit</li><li><i class="miss"></i>miss</li>
+   <li><i style="background:#fff"></i>no head possible</li><li><i style="background:#cfe3f5"></i>under 5%</li><li><i style="background:#9cc5e8"></i>5 to 9%</li><li><i style="background:#3f7fb8"></i>43%</li><li><i style="background:#1d4f86"></i>58%</li>
+  </ul>
+  <figcaption>An example after five shots: hits on G4 and F3, misses on H5, D3 and H3. Only 1,164 of the 66,816 layouts still fit. A darker square holds a head in more of them.</figcaption>
+ </figure>
+ <h3>Choosing the shot</h3>
+ <ul>
+  <li><strong>Master Bot</strong> weighs two things: the chance of a headshot, and how much the answer will tell it. In the example it fires at F5, not at the likelier F1, because F5 tells it more.</li>
+  <li><strong>Diamond Bot</strong> goes for the likeliest head. In the example it fires at F1 about 98 times in 100.</li>
+  <li><strong>Gold, Silver and Bronze Bot</strong> do the same counting, but often settle for a lesser square. The lower the bot, the more often. In the example Gold Bot finds F1 about one time in five, and Bronze Bot about one time in forty.</li>
+ </ul>
+ <p>No bot fires twice at the same square, in the corners where no head fits, or where the misses around a square leave no room for a plane.</p>
+ <table>
+  <caption>Shots each bot needs on average to find all three heads, on the standard board</caption>
+  <thead><tr><th scope="col">Bot</th><th scope="col" class="num">Shots</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Bronze Bot</th><td class="num">28.1</td></tr>
+   <tr><th scope="row">Silver Bot</th><td class="num">22.8</td></tr>
+   <tr><th scope="row">Gold Bot</th><td class="num">18.5</td></tr>
+   <tr><th scope="row">Diamond Bot</th><td class="num">15.1</td></tr>
+   <tr><th scope="row">Master Bot</th><td class="num">12.6</td></tr>
+  </tbody>
+ </table>
+ <h3>Good to know</h3>
+ <ul>
+  <li>The bots place their own planes at random. They have no favourite places to learn.</li>
+  <li>The pause before a bot's shot is there to make the game feel natural. The marker it moves around goes to random squares, so it gives nothing away.</li>
+  <li>On big custom boards there are too many layouts to go through, so the bot works from a sample of about 10,000.</li>
+  <li>Bronze, Silver and Gold Bot are open from the start. Diamond Bot opens after you beat Gold Bot 3 times in a row or 5 times in all, on the standard rules. Master Bot opens the same way, against Diamond Bot.</li>
+ </ul>
+</section>
+
+<section class="panel" id="ranked">
+ <h2>Who you meet in ranked</h2>
+ <p>Note: some ranked matches are against computer-controlled pilots that play like people, so you never wait long for a game. They count like any other ranked match.</p>
+</section>
+
+<section class="panel" id="boards">
+ <h2>Leaderboards</h2>
+ <ul>
+  <li>You join the rating leaderboard with your first ranked match.</li>
+  <li>Players are sorted by division first, then by rating inside it.</li>
+  <li>You can look at <em>Global</em> or <em>My country</em>; <em>This month</em>, <em>All time</em> or <em>Last month</em>; and <em>My league</em> or <em>Everyone</em>.</li>
+  <li>Your scores go to your country's board only while <em>Show my flag</em> is on.</li>
+  <li>The monthly boards start again on the 1st of each month, at 00:00 UTC.</li>
+  <li><em>Master streak</em> is a board of its own: the most wins in a row against Master Bot.</li>
+ </ul>
+ <h3>Why is someone with a lower rating above me?</h3>
+ <p>The board puts the higher division first, and III is the highest in each league. So everyone in Silver III stands above everyone in Silver II.</p>
+ <p>A division doesn't change at the moment a rating crosses the line, on the way up or on the way down (see <a href="#leagues">Leagues and promotion</a>). So for a few matches, a player on the way up can have a higher rating than someone just above them who is on the way down.</p>
+</section>
+
+<section class="panel" id="counts">
+ <h2>What counts where</h2>
+ <table class="counts">
+  <thead><tr><th scope="col">Match</th><th scope="col">Rating</th><th scope="col">XP</th><th scope="col">Achievements</th><th scope="col">Day played</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Find Game (ranked)</th><td data-l="Rating">yes</td><td data-l="XP">yes</td><td data-l="Achievements">yes</td><td data-l="Day played">yes</td></tr>
+   <tr><th scope="row">Single player</th><td data-l="Rating">no</td><td data-l="XP">yes</td><td data-l="Achievements">yes</td><td data-l="Day played">yes</td></tr>
+   <tr><th scope="row">With a friend, or on this network</th><td data-l="Rating">no</td><td data-l="XP">no</td><td data-l="Achievements">one for your first match of each kind</td><td data-l="Day played">yes</td></tr>
+   <tr><th scope="row">Live cup</th><td data-l="Rating">no</td><td data-l="XP">only as a prize</td><td data-l="Achievements">as a match with a friend</td><td data-l="Day played">yes</td></tr>
+   <tr><th scope="row">Custom game</th><td data-l="Rating">no</td><td data-l="XP">no</td><td data-l="Achievements">as a match with a friend; none against a bot</td><td data-l="Day played">yes</td></tr>
+  </tbody>
+ </table>
+ <p><em>Day played</em> is for <a href="#streak">five days in a row</a>. Only a finished match counts for it.</p>
+</section>
+
+<section class="panel" id="xp">
+ <h2>XP and levels</h2>
+ <p>You get XP in single player and in ranked matches on the standard rules:</p>
+ <ul>
+  <li>10 XP for a finished match;</li>
+  <li>5 XP for each plane you bring down;</li>
+  <li>10 XP more for a win, so 35 XP at most before any doubling.</li>
+ </ul>
+ <p>Two things double it:</p>
+ <ul>
+  <li><em>Double XP</em>, which comes with <em>Remove ads</em> and the <em>Supporter pack</em>. It also counts for the matches you have already played.</li>
+  <li><em>XP ×2</em>, a prize in the <a href="#cup">Live cup</a>, while it lasts. If you have both, you get four times the XP.</li>
+ </ul>
+ <p>When you leave for the main menu, the game may also offer up to 35 XP more for watching an ad. <em>Support us</em> gives 50 XP for one.</p>
+ <p>Each level takes a little more than the one before: level 2 is at 50 XP, level 5 at 500, level 10 at 2,250 and level 20 at 9,500. There is no last level.</p>
+ <p>XP and levels show how much you have played. They don't change your rating or who you meet.</p>
+</section>
+
+<section class="panel" id="unlocks">
+ <h2>Unlocking planes and colours</h2>
+ <p>Planes, colours, finishes and intros change how your planes look, never how they play. In <em>Customise</em>, tap a locked item to see how to open it. The ways are:</p>
+ <ul>
+  <li><strong>your level:</strong> the Biplane opens at level 5 and the Jet at level 12;</li>
+  <li><strong>the planes you have brought down;</strong></li>
+  <li><strong>the best league you have reached:</strong> each league from Silver up has its own finish, and you keep it if you drop back;</li>
+  <li><strong>an achievement:</strong> the Champion finish is for beating Master Bot;</li>
+  <li><strong>five days in a row;</strong></li>
+  <li><strong>an ad:</strong> a few items open only with an ad, and many others open sooner with one.</li>
+ </ul>
+ <p>The <em>Supporter pack</em> opens every item except the rewards for leagues and achievements. Those can only be earned.</p>
+</section>
+
+<section class="panel" id="streak">
+ <h2>Five days in a row</h2>
+ <p>Finish one match a day, of any kind, five days in a row, and you win a prize. The days follow your phone's calendar. The practice lesson doesn't count.</p>
+ <p>The prizes come in order: the colours Neon Pink, Neon Lime, Neon Cyan and Neon Orange, then the Fly-in intro. After those, every five days give 100 XP. If you already have an item, you get 100 XP in its place.</p>
+ <p>If you miss a single day, the game offers to keep your run when you come back the next day: watch an ad, then finish a match that day. You can do that once in each run of five.</p>
+</section>
+
+<section class="panel" id="cup">
+ <h2>The Live cup</h2>
+ <p>The Live cup is a knockout at a set time: win and you go on, lose and you are out. The two players who lose in the semi-finals still play for third place. The game shows when the next cup starts.</p>
+ <ul>
+  <li><strong>Joining.</strong> You join in the waiting room, which opens a few minutes before the start. Tap <em>Remind me</em> to get a reminder, but watch the time too: some phones show it a little late.</li>
+  <li><strong>The draw.</strong> Players are seated by their rating. When many join, they are split into groups, and each group is a cup of its own, with its own winner and prizes.</li>
+  <li><strong>The games.</strong> Standard rules. Usually each round is one game and the final is best of three. The cup's own screen always says how it is played.</li>
+  <li><strong>If your opponent doesn't come,</strong> the game is yours after a minute or two.</li>
+  <li><strong>Your rating</strong> doesn't change in a cup.</li>
+ </ul>
+ <h3>Prizes</h3>
+ <p>Some cups give prizes, and the cup says so when it does. You need to have played at least one game to its end.</p>
+ <table>
+  <thead><tr><th scope="col">Place</th><th scope="col" class="num">XP</th><th scope="col" class="num">XP ×2 for</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">1st</th><td class="num">300</td><td class="num">3 days</td></tr>
+   <tr><th scope="row">2nd</th><td class="num">200</td><td class="num">3 days</td></tr>
+   <tr><th scope="row">3rd</th><td class="num">150</td><td class="num">3 days</td></tr>
+   <tr><th scope="row">4th</th><td class="num">100</td><td class="num">1 day</td></tr>
+   <tr><th scope="row">5th to 8th</th><td class="num">75</td><td class="num">1 day</td></tr>
+   <tr><th scope="row">Everyone else who plays</th><td class="num">50</td><td class="num">1 day</td></tr>
+  </tbody>
+ </table>
+ <p>Open the game within 14 days of the cup's start to get your prize. Prizes have no cash value.</p>
+</section>
+
+<section class="panel" id="custom">
+ <h2>Custom games</h2>
+ <p>Choose a board from 5 × 5 to 20 × 20 and up to 8 planes, depending on the board. You can also change the rules: <em>Shots per turn</em>, <em>Shoot again</em>, <em>Who starts</em> and <em>Turn time</em>.</p>
+ <p>You can play custom games against the bots, with a friend, or on your network. Only the player who creates the game needs <em>Custom games</em> or the <em>Supporter pack</em>. They are marked <em>Experimental</em>, and they don't change your rating or give XP.</p>
+</section>
+
+<section class="panel" id="modes">
+ <h2>Ways to play</h2>
+ <ul>
+  <li><strong>Single player:</strong> against one of the five bots.</li>
+  <li><strong>Play on this network:</strong> two devices on the same Wi-Fi, with no internet and no account. The iPhone version doesn't have this yet.</li>
+  <li><strong>Play online:</strong> <em>Find Game (ranked)</em>, or <em>Play with a friend</em>: one of you taps <em>Create a game</em> and shares the code, and the other taps <em>Join a game</em>.</li>
+ </ul>
+ <p>Android and iPhone players meet each other online. Your progress can be saved with Google Play Games on Android and with Game Center on iPhone. It doesn't move from one to the other.</p>
+</section>
+
+<section class="panel" id="purchases">
+ <h2>Purchases and ads</h2>
+ <p>The game is free. You can buy <em>Remove ads</em>, <em>Custom games</em> or the <em>Supporter pack</em>, and the <em>Support us</em> screen says what each one gives. Nothing you buy changes your rating or your chances in a match.</p>
+ <p>Ads that give you something are always your choice. At the moment you can watch up to 5 of them a day.</p>
+</section>
+
+<section class="panel" id="data">
+ <h2>Deleting your data</h2>
+ <p>On the main menu open <em>Settings</em>, then <em>Delete my data</em>. It deletes your Unity account, the analytics already sent, your entries on the live leaderboards, your progress saved with Google Play Games or Game Center, and everything the game keeps on your device. It also takes you out of every cup that still has records. It can't be undone.</p>
+ <p>The leaderboards of past months keep their entries, and your purchases stay with Google or Apple. The <a href="https://95eal.com/airplanes/privacy.html#delete">privacy policy</a> has every detail.</p>
+</section>
+
+<section class="panel" id="contact">
+ <h2>Contact</h2>
+ <p>Something missing or wrong here? Write to <a href="mailto:contact@airplanesmultiplayer.com">contact@airplanesmultiplayer.com</a>.</p>
+</section>
+</main>
+<footer>
+ <p>This page describes version 26.12.12 of the game. Numbers marked “about” or “at the moment” can change without an update.</p>
+ <p><a href="../">Airplanes Multiplayer</a> · <a href="https://95eal.com/airplanes/privacy.html">Privacy policy</a></p>
+ <p class="small">&copy; 2026 <a href="https://95eal.com/">95eal studio</a></p>
+</footer>
+</div>
+</body>
+</html>
