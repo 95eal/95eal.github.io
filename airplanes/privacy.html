@@ -58,7 +58,7 @@
 <main>
 
 <h1>Airplanes Multiplayer: privacy policy</h1>
-<p class="meta"><strong>Effective date:</strong> 8 December 2026</p>
+<p class="meta"><strong>Effective date:</strong> 12 December 2026</p>
 <p class="meta">This policy is published at https://95eal.com/airplanes/privacy.html</p>
 
 <h2 id="who">Who we are</h2>
@@ -73,6 +73,7 @@
   <li>Where the law requires it (the European Economic Area, the United Kingdom and Switzerland) you are asked for your choices first. On Android and iPhone, one message from Google asks for both your ad choices and your analytics choice; on Windows, the game asks its own analytics question.</li>
   <li>The game never sees your payment card or other payment details. Google handles payment, and Apple does on iPhone.</li>
   <li><strong>Settings &gt; Delete my data</strong> removes your entries from the live leaderboards, deletes your progress saved with Google Play Games (with Game Center on iPhone), deletes your Unity account, asks Unity to delete your analytics data and wipes your game profile from your phone. Where Google's consent form applies (the EEA, the UK and Switzerland), it then opens it again so you choose afresh.</li>
+  <li>If you join a <strong>cup</strong>, the cup's server keeps your drawn name, your rating and your results with your seat until 15 days after the cup starts, and then deletes them by itself. Other players in the cup see your name, results and place. <em>Delete my data</em> takes you out of every cup at once.</li>
 </ul>
 
 <h2 id="device">What the game keeps on your phone</h2>
@@ -87,6 +88,7 @@
   <li>the ids of the items you have bought, copied from Google Play (from the App Store on iPhone) so the game works offline (for example, <code>airplanes.remove_ads</code>), and how many rewarded ads you have watched toward each item;</li>
   <li>an ad-timing clock: how long the game has been in the foreground, when the last ad was shown on that clock, and how many ads you have watched in total;</li>
   <li>your daily streak, the items you have seen marked as new, and your bonus experience points;</li>
+  <li>the cups that gave you a prize: for each, the cup's id, your place, when the prize was given, its experience points, when its <em>XP ×2</em> ends and the experience points that time has brought;</li>
   <li>Google Play Games saving: whether this phone saves your progress, whether the automatic save is turned off, whether you have answered the offer to save, and, while it saves, your Play Games player id, which the game uses only to check that Play Games is still signed in to the same player and sends nowhere (Android's own backup holds it with the rest of the profile);</li>
   <li>a list of the achievements already sent to Google Play Games, so each is sent once; it is emptied if a different Play Games player is linked.</li>
   <li>on iPhone, the same Game Center saving items in place of the Play Games ones: whether this phone saves your progress with Game Center, whether the automatic save is turned off, whether you have answered the offer to save, and, while it saves, your Game Center player id, which the game uses only to check that Game Center is still signed in to the same player and sends nowhere.</li>
@@ -95,20 +97,22 @@
 <p>Beside the profile are three small files:</p>
 <ul>
   <li><code>resume.json</code>, only while a friend match (<em>Play with a friend</em>) is on: the match's session and match ids, your seat and the host's, your opponent's drawn name (as two numbers), the time of your last contact with your opponent and how long the match waits for a player to come back, so that the game can take you back to the match if Android closes it. It is deleted when the match ends, and expires by itself soon after.</li>
-  <li><code>device.json</code>: what belongs to the phone rather than to you: the graphics level, whether you or the game chose it, and how many times the game has measured the phone; and two flags, that the automatic save to Google Play Games (to Game Center on iPhone) is off on this phone and, on Android and iPhone, that Google's privacy form is owed after Delete my data. It names no device.</li>
+  <li><code>device.json</code>: what belongs to the phone rather than to you: the graphics level, whether you or the game chose it, and how many times the game has measured the phone; and two flags, that the automatic save to Google Play Games (to Game Center on iPhone) is off on this phone and, on Android and iPhone, that Google's privacy form is owed after Delete my data. If you joined a cup, it also holds the id of the last cup you joined and when, whether you have seen its results, whether its prize is settled, whether the cup's reminder is on, and, if you join another cup before an earlier one's prize is settled, that earlier cup's id and when you joined it. The game forgets the cup 14 days after you joined it. It names no device.</li>
   <li><code>prices.json</code>: each item's normal price as Google Play (the App Store on iPhone) last showed it, so that during a sale the game can show the old price beside the new one. It holds nothing about you.</li>
 </ul>
 <p>None of the three is included in Android's backup, and on iPhone the game marks all three to be left out of the iPhone's own backup.</p>
 <p>The Unity services below and Google's consent component also keep small items of their own on the phone, such as your sign-in session, the last settings the game fetched, and your ad-consent choices.</p>
+<p>If you switch on a cup's reminder, the notification is scheduled on the phone itself. It holds its words and the cup's public id, and nothing about you. The game also notes which reminder you last tapped, and that it has asked for permission to send notifications.</p>
 <p>Uninstalling the game removes what it keeps on the phone. On Android, the system's backup feature (on by default, and not something the game controls) can restore the profile together with the sign-in if you reinstall, so that your profile and your player come back as a pair. On iPhone, the iPhone's own backup (iCloud Backup, or a backup to a computer, if you use one), which the game does not control, can hold what the game keeps, except those three files; restoring such a backup brings it back.</p>
 
 <h2 id="sent">What the game sends, and to whom</h2>
-<h3>To other players</h3>
+<h3 id="players">To other players</h3>
 <ul>
   <li><strong>To your opponent</strong>, once per online or LAN match: your drawn name, your displayed rating, and your real rating (which their game uses to work out the expected result and shows nowhere); and how your plane looks (its model, colours, finish, intro and aiming mark) with your level, division, best league and Top x % standing. Your country is sent only while <em>Show my flag</em> is on, and your platform only while <em>Show my platform</em> is on.</li>
   <li><strong>To your local network</strong>, while you host a LAN game: your drawn name, so nearby players can find your game. This travels unencrypted on your local network. LAN games (<em>Play on this network</em>) are not available on iPhone yet.</li>
   <li><strong>While you search for a ranked match</strong>: the game you host or look for on Unity's matchmaking service carries your real rating, the range of ratings it accepts and a short matching word, with no name or id, so that you are paired with a player of similar skill. Other searching players' games read it; it is removed when the search ends.</li>
   <li><strong>To the leaderboards</strong>, after each ranked match that counts. See <a href="#boards">The leaderboards</a>.</li>
+  <li><strong>In a cup.</strong> While a cup waits to start, everyone who opens it sees each joined player's drawn name, displayed rating and when they joined. Once it starts, everyone in your group of the cup sees your name, your seat, your results and your place. When the cup ends it names a few games worth telling, as awards under the winner's name: the fewest or most shots to win, the quickest win, the luckiest win, the best decisions (how good each of your shots was, compared with the best shot at that moment, a figure only your own phone works out), the biggest upset and the best comeback. Your opponent in a cup game reads the code of that game while it is on. No player receives your Unity player id.</li>
 </ul>
 <p>Nothing else about you reaches another player. The country your phone suggests when you open the country picker is not stored or sent anywhere until you choose it. There is no chat and no free text between players.</p>
 <p><strong>Computer opponents in ranked play.</strong> Some ranked opponents are the game's own computer players. A <em>stand-in</em> is played by your own phone, under a name, flag, platform and look the game makes up for it: no other player's device takes part and nothing about you goes to another player, and it moves your rating as any ranked match does. The <em>ladder bots</em> are copies of the game that the studio runs on its own computers. They search for and play ranked matches as anyone does, so a ladder bot you meet receives what any opponent receives (above). What a ladder bot records of a match holds no name, id, country or platform of either player, and it sends no analytics.</p>
@@ -134,6 +138,11 @@
       <td><strong>Unity Leaderboards</strong></td>
       <td>The score and details listed under <a href="#boards">The leaderboards</a>.</td>
       <td>The public rating and win-streak leaderboards.</td>
+    </tr>
+    <tr>
+      <td><strong>Unity Cloud Code and Cloud Save, for the cups</strong> (see <a href="#cups">The cups</a>)</td>
+      <td>When you join a cup: your Unity player id, your drawn name (as two numbers), your real and displayed ratings and when you joined. During the cup: each game's result as your phone reports it, with the winner's shots and, for a game played to its end, its length, whether it was a comeback and, if you won it, your decision figure; and the code of a game you host.</td>
+      <td>Running the cups: the waiting room, the draw, the results, the awards and the prizes.</td>
     </tr>
     <tr>
       <td><strong>Unity Cloud Save</strong> (see <a href="#playgames">Google Play Games and cloud save</a> and <a href="#gamecenter">Game Center and cloud save on iPhone</a>)</td>
@@ -268,11 +277,46 @@
 <p>When you open the <em>My country</em> tab with your flag off, the game reads the leaderboard of the country you chose, so Unity receives that country's code as the name of the board to read. Nothing is written and you are not added to it. If you have not chosen a country, nothing is read.</p>
 <p>The live leaderboards keep your latest score until your next ranked match replaces it. <strong>Each month's leaderboard is archived when the month ends, and the archives keep every entry.</strong> If you switch your flag off, new entries stop going to your country's leaderboard, but the entry already there stays until it is removed.</p>
 
+<h2 id="cups">The cups</h2>
+<p>A cup is a knockout tournament at a set time. The cup's server, a module of Unity Cloud Code, keeps its records in Unity Cloud Save, where only that module can read them. No phone reads them directly: each phone is told only what <a href="#players">To other players</a> lists.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>What the server keeps</th><th>Until</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Your Unity player id and your drawn name (as two numbers)</td>
+      <td>15 days after the cup's start, or until you leave the waiting room or use <em>Delete my data</em></td>
+    </tr>
+    <tr>
+      <td>Your displayed rating</td>
+      <td>the cup's start, or the first time anyone opens the game after it, or until you leave or use <em>Delete my data</em></td>
+    </tr>
+    <tr>
+      <td>Your real rating, which decides your seat, and when you joined</td>
+      <td>15 days after the cup's start, or until you leave the waiting room</td>
+    </tr>
+    <tr>
+      <td>Your seat's number, and each of your games: who won, the winner's shots, when it was reported, and for a game played to its end its length, the winner's decision figure and whether it was a comeback. These are kept by seat number, never by player id</td>
+      <td>15 days after the cup's start</td>
+    </tr>
+    <tr>
+      <td>The code of a game you host</td>
+      <td>15 days after the cup's start; it opens nothing once the game is over</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>A list of the cups that have records holds each cup's start and id, and nothing about a player. Unity keeps the module's log for 7 days and puts the id of the calling player on its lines; the module writes no player's id or name in it.</p>
+<p><strong>After <em>Delete my data</em></strong> your seat stays in the cup without your id or your name, so that the other players' results, places and prizes stay as they were: its number, its rating, when it was joined, its games and its place. Nothing left leads to you, and your name there reads <em>Opponent</em>. In a cup that is still on, you count as a player who went away.</p>
+<p><strong>Prizes.</strong> A cup that gives prizes adds experience points and <em>XP ×2</em> for a day or three, by your place. The list of the cups that gave you a prize is kept in your profile (see <a href="#device">What the game keeps on your phone</a>) and, while the game saves your progress with Google Play Games or Game Center, in its copy in Unity Cloud Save. Nobody else is shown it. The server stores nothing new for a prize: it works your prize out from the cup's results.</p>
+
 <h2 id="delete">Deleting your data</h2>
 <h3>Settings &gt; Delete my data</h3>
 <p>From the main menu, open Settings and press <strong>Delete my data</strong> (it is not offered during a match). The game asks you to confirm: <em>“Delete your data? This deletes your Unity account, the analytics already sent, your entries on the live leaderboards, your progress saved with Google Play Games and everything this game keeps on this device: your rating, achievements, name and settings. A past month's leaderboard keeps its score. It cannot be undone.”</em> Where Google Play Games is not available, the words about Google Play Games are left out. It does the following, in this order:</p>
 <ol>
-  <li>removes your entries from the <strong>live leaderboards</strong>, through a Unity Cloud Code function that deletes only the caller's own entries;</li>
+  <li>removes your entries from the <strong>live leaderboards</strong> and takes you out of every <strong>cup</strong> that still has records (see <a href="#cups">The cups</a>), through Unity Cloud Code functions that remove only the caller's own entries;</li>
   <li>deletes your <strong>progress saved with Google Play Games</strong> from Unity Cloud Save, after waiting for a save already on its way;</li>
   <li>deletes your <strong>Unity Authentication account</strong>, with its link to Google Play Games if it has one (signing in first if it has to, unless you never had one);</li>
   <li>switches analytics off and asks <strong>Unity Analytics to delete</strong> the data sent from your device;</li>
@@ -293,6 +337,7 @@
 <h3>Other ways</h3>
 <ul>
   <li>Uninstalling removes what the game keeps on the phone (see the backup note above).</li>
+  <li>A cup's records about you are deleted by themselves 15 days after its start. If you ask by email and the cup has not reached that day, we delete what we can find from the name the game showed you, or they go by themselves on that day.</li>
   <li>For anything else, or if you cannot use the game, write to <strong><a href="mailto:contact@airplanesmultiplayer.com">contact@airplanesmultiplayer.com</a></strong>.</li>
 </ul>
 
@@ -305,7 +350,7 @@
   <li><strong>Consent</strong>: for analytics in the European Economic Area, the United Kingdom and Switzerland, where, when you are asked, nothing is collected until you agree (on Android and iPhone in Google's consent message, on Windows in the game's question); for personalised ads, through Google's consent message; and, on iPhone, for tracking, through Apple's tracking prompt. You can withdraw consent at any time in Settings (<em>Analytics</em>, <em>Privacy settings</em>), and tracking on iPhone in your iPhone's Settings; withdrawing does not affect what was done before.</li>
   <li><strong>Legitimate interests</strong>: for analytics everywhere else, to learn how the game is played and fix what goes wrong, with the opt-out in Settings &gt; Analytics. You can object at any time by switching it off.</li>
   <li><strong>Legitimate interests</strong> also cover answering the feedback emails you send us and fixing the problems they report.</li>
-  <li><strong>Contract</strong>: to provide what you use in the game: your Unity account, online play, the leaderboards and the items you buy.</li>
+  <li><strong>Contract</strong>: to provide what you use in the game: your Unity account, online play, the leaderboards, the cups and the items you buy.</li>
   <li><strong>Legal obligation</strong>: where the law requires us to keep or hand over data, for example tax and accounting records of sales, which Google Play, or the App Store on iPhone, keeps for purchases.</li>
 </ul>
 
@@ -341,6 +386,8 @@
   <li><strong>Your Game Center account</strong>, on iPhone: kept by Apple under its own policy.</li>
   <li><strong>Live leaderboard entries:</strong> your latest score, until your next ranked match replaces it, you use Delete my data, or we remove it on your request.</li>
   <li><strong>Leaderboard monthly archives:</strong> kept indefinitely; an archived month can be removed only as a whole.</li>
+  <li><strong>Cup records on the server:</strong> until 15 days after each cup's start, when they are deleted by themselves. Leaving a cup's waiting room, or <em>Delete my data</em>, removes your id and your name at once; what stays after <em>Delete my data</em> names nobody (see <a href="#cups">The cups</a>).</li>
+  <li><strong>Your cup prizes:</strong> with your profile and its cloud copy, until you delete them with <em>Delete my data</em>.</li>
   <li><strong>Feedback emails:</strong> until they are no longer needed to answer you or fix the problem you reported.</li>
   <li><strong>Analytics, diagnostics, ads and purchase data held by Unity, Google, Apple and the ad networks:</strong> kept for the periods set by their own policies, which we have not stated here. Analytics data is deleted on request as described above.</li>
 </ul>
