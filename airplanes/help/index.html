@@ -161,12 +161,12 @@ footer a{font-weight:700}
  <ul>
   <li><strong>If you leave</strong> after you have fired, it counts as a loss at its full cost, as if you had lost to a much weaker opponent. So leaving never costs less than playing on and losing. Closing the game in the middle of a match counts as leaving.</li>
   <li><strong>If your opponent leaves,</strong> your rating doesn't change.</li>
-  <li><strong>If you switch to another app or lose your connection,</strong> you have about 45 seconds to come back to the same match. After that it counts as leaving.</li>
+  <li><strong>If you switch to another app or lose your connection,</strong> you have about 45 seconds to come back to the same match. After that it counts as leaving. Try to be back within half a minute, because reconnecting takes a few seconds too.</li>
   <li><strong>If your opponent is away,</strong> you can press <em>Stop waiting</em> after about 20 seconds.</li>
   <li><strong>If the connection breaks and neither of you caused it,</strong> nobody's rating changes.</li>
  </ul>
  <h3>The clock</h3>
- <p>You have 60 seconds to place your planes, and the game places any that are left. Each turn lasts 30 seconds. If you don't fire, the game fires for you. Let that happen twice in a row and you lose the match.</p>
+ <p>You have 60 seconds to place your planes, and the game places any that are left. Each turn lasts 30 seconds. If you don't fire, the game fires for you. Let that happen twice in a row and you lose the match. Single player has no clock on the standard rules.</p>
 </section>
 
 <section class="panel" id="bots">
@@ -189,12 +189,12 @@ footer a{font-weight:700}
   <li><strong>Diamond Bot</strong> goes for the likeliest head. In the example it fires at F1 about 98 times in 100.</li>
   <li><strong>Gold, Silver and Bronze Bot</strong> do the same counting, but often settle for a lesser square. The lower the bot, the more often. In the example Gold Bot finds F1 about one time in five, and Bronze Bot about one time in forty.</li>
  </ul>
- <p>No bot fires twice at the same square, or at a square where no plane can be any more.</p>
+ <p>No bot fires twice at the same square, in the corners where no head fits, or where the misses around a square leave no room for a plane.</p>
  <table>
   <caption>Shots each bot needs on average to find all three heads, on the standard board</caption>
   <thead><tr><th scope="col">Bot</th><th scope="col" class="num">Shots</th></tr></thead>
   <tbody>
-   <tr><th scope="row">Bronze Bot</th><td class="num">28.0</td></tr>
+   <tr><th scope="row">Bronze Bot</th><td class="num">28.1</td></tr>
    <tr><th scope="row">Silver Bot</th><td class="num">22.8</td></tr>
    <tr><th scope="row">Gold Bot</th><td class="num">18.5</td></tr>
    <tr><th scope="row">Diamond Bot</th><td class="num">15.1</td></tr>
@@ -206,7 +206,7 @@ footer a{font-weight:700}
   <li>The bots place their own planes at random. They have no favourite places to learn.</li>
   <li>The pause before a bot's shot is there to make the game feel natural. The marker it moves around goes to random squares, so it gives nothing away.</li>
   <li>On big custom boards there are too many layouts to go through, so the bot works from a sample of about 10,000.</li>
-  <li>Bronze, Silver and Gold Bot are open from the start. Diamond Bot opens after you beat Gold Bot 3 times in a row or 5 times in all. Master Bot opens the same way, against Diamond Bot.</li>
+  <li>Bronze, Silver and Gold Bot are open from the start. Diamond Bot opens after you beat Gold Bot 3 times in a row or 5 times in all, on the standard rules. Master Bot opens the same way, against Diamond Bot.</li>
  </ul>
 </section>
 
@@ -234,7 +234,7 @@ footer a{font-weight:700}
   <tbody>
    <tr><th scope="row">Find Game (ranked)</th><td data-l="Rating">yes</td><td data-l="XP">yes</td><td data-l="Achievements">yes</td><td data-l="Day played">yes</td></tr>
    <tr><th scope="row">Single player</th><td data-l="Rating">no</td><td data-l="XP">yes</td><td data-l="Achievements">yes</td><td data-l="Day played">yes</td></tr>
-   <tr><th scope="row">With a friend, or on this network</th><td data-l="Rating">no</td><td data-l="XP">no</td><td data-l="Achievements">one for your first match</td><td data-l="Day played">yes</td></tr>
+   <tr><th scope="row">With a friend, or on this network</th><td data-l="Rating">no</td><td data-l="XP">no</td><td data-l="Achievements">one for your first match of each kind</td><td data-l="Day played">yes</td></tr>
    <tr><th scope="row">Live cup</th><td data-l="Rating">no</td><td data-l="XP">only as a prize</td><td data-l="Achievements">as a match with a friend</td><td data-l="Day played">yes</td></tr>
    <tr><th scope="row">Custom game</th><td data-l="Rating">no</td><td data-l="XP">no</td><td data-l="Achievements">as a match with a friend; none against a bot</td><td data-l="Day played">yes</td></tr>
   </tbody>
@@ -255,7 +255,7 @@ footer a{font-weight:700}
   <li><em>Double XP</em>, which comes with <em>Remove ads</em> and the <em>Supporter pack</em>. It also counts for the matches you have already played.</li>
   <li><em>XP ×2</em>, a prize in the <a href="#cup">Live cup</a>, while it lasts. If you have both, you get four times the XP.</li>
  </ul>
- <p>When you leave for the main menu, the game may also offer up to 35 XP more for watching an ad.</p>
+ <p>When you leave for the main menu, the game may also offer up to 35 XP more for watching an ad. <em>Support us</em> gives 50 XP for one.</p>
  <p>Each level takes a little more than the one before: level 2 is at 50 XP, level 5 at 500, level 10 at 2,250 and level 20 at 9,500. There is no last level.</p>
  <p>XP and levels show how much you have played. They don't change your rating or who you meet.</p>
 </section>
@@ -269,24 +269,24 @@ footer a{font-weight:700}
   <li><strong>the best league you have reached:</strong> each league from Silver up has its own finish, and you keep it if you drop back;</li>
   <li><strong>an achievement:</strong> the Champion finish is for beating Master Bot;</li>
   <li><strong>five days in a row;</strong></li>
-  <li><strong>an ad:</strong> some items open with one, and others open sooner.</li>
+  <li><strong>an ad:</strong> a few items open only with an ad, and many others open sooner with one.</li>
  </ul>
- <p>Items for leagues and achievements can only be earned.</p>
+ <p>The <em>Supporter pack</em> opens every item except the rewards for leagues and achievements. Those can only be earned.</p>
 </section>
 
 <section class="panel" id="streak">
  <h2>Five days in a row</h2>
  <p>Finish one match a day, of any kind, five days in a row, and you win a prize. The days follow your phone's calendar. The practice lesson doesn't count.</p>
- <p>The prizes come in order: the colours Neon Pink, Neon Lime, Neon Cyan and Neon Orange, then the Fly-in intro. After those, every five days give 100 XP.</p>
- <p>If you miss a single day, you can keep your run by watching an ad the next day. You can do that once in each run of five.</p>
+ <p>The prizes come in order: the colours Neon Pink, Neon Lime, Neon Cyan and Neon Orange, then the Fly-in intro. After those, every five days give 100 XP. If you already have an item, you get 100 XP in its place.</p>
+ <p>If you miss a single day, the game offers to keep your run when you come back the next day: watch an ad, then finish a match that day. You can do that once in each run of five.</p>
 </section>
 
 <section class="panel" id="cup">
  <h2>The Live cup</h2>
- <p>The Live cup is a knockout at a set time: win and you go on, lose and you are out. The game shows when the next one starts.</p>
+ <p>The Live cup is a knockout at a set time: win and you go on, lose and you are out. The two players who lose in the semi-finals still play for third place. The game shows when the next cup starts.</p>
  <ul>
-  <li><strong>Joining.</strong> You join in the waiting room, which opens a few minutes before the start. Tap <em>Remind me</em> to get a reminder.</li>
-  <li><strong>The draw.</strong> Players are seated by their rating. When many join, the cup is played in groups.</li>
+  <li><strong>Joining.</strong> You join in the waiting room, which opens a few minutes before the start. Tap <em>Remind me</em> to get a reminder, but watch the time too: some phones show it a little late.</li>
+  <li><strong>The draw.</strong> Players are seated by their rating. When many join, they are split into groups, and each group is a cup of its own, with its own winner and prizes.</li>
   <li><strong>The games.</strong> Standard rules. Usually each round is one game and the final is best of three. The cup's own screen always says how it is played.</li>
   <li><strong>If your opponent doesn't come,</strong> the game is yours after a minute or two.</li>
   <li><strong>Your rating</strong> doesn't change in a cup.</li>
@@ -326,11 +326,13 @@ footer a{font-weight:700}
 <section class="panel" id="purchases">
  <h2>Purchases and ads</h2>
  <p>The game is free. You can buy <em>Remove ads</em>, <em>Custom games</em> or the <em>Supporter pack</em>, and the <em>Support us</em> screen says what each one gives. Nothing you buy changes your rating or your chances in a match.</p>
+ <p>Ads that give you something are always your choice. At the moment you can watch up to 5 of them a day.</p>
 </section>
 
 <section class="panel" id="data">
  <h2>Deleting your data</h2>
- <p>On the main menu open <em>Settings</em>, then <em>Delete my data</em>. This can't be undone. The <a href="https://95eal.com/airplanes/privacy.html">privacy policy</a> says exactly what is deleted and what isn't.</p>
+ <p>On the main menu open <em>Settings</em>, then <em>Delete my data</em>. It deletes your Unity account, the analytics already sent, your entries on the live leaderboards, your progress saved with Google Play Games or Game Center, and everything the game keeps on your device. It also takes you out of every cup that still has records. It can't be undone.</p>
+ <p>The leaderboards of past months keep their entries, and your purchases stay with Google or Apple. The <a href="https://95eal.com/airplanes/privacy.html#delete">privacy policy</a> has every detail.</p>
 </section>
 
 <section class="panel" id="contact">
