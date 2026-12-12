@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How Airplanes works: rating, leagues, bots and more</title>
-<meta name="description" content="How Airplanes Multiplayer works out your rating, when you are promoted, how the bots think, what gives XP, and how the Live cup and custom games work.">
+<title>Airplanes: game manual</title>
+<meta name="description" content="The Airplanes game manual: the exact rating formula, when you are promoted, how the bots think, what gives XP, and how the Live cup and custom games work.">
 <meta name="theme-color" content="#bfdef5">
 <link rel="icon" href="../img/icon.webp">
-<link rel="canonical" href="https://95eal.com/airplanes/help/">
+<link rel="canonical" href="https://95eal.com/airplanes/manual/">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="ro" href="ro.html">
 <script>
@@ -69,6 +69,12 @@ figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
 .key i{width:16px;height:16px;border-radius:4px;border:1px solid rgba(31,58,95,.3)}
 .key .hit{border:0;border-radius:50%;background:#c62828}
 .key .miss{border:0;width:10px;height:10px;border-radius:50%;background:#5b6b80}
+.f{margin:0 0 12px;padding:10px 12px;background:var(--tint);border-radius:12px;font:17px/1.65 "Cambria Math",Cambria,Georgia,"Noto Serif",serif}
+.f>span{display:block;padding-left:1.4em;text-indent:-1.4em}
+.f br+*,.f br{text-indent:0}
+sup{font-size:.75em;line-height:0}
+.lines td,.lines th{padding-right:4px}
+.used th{font-variant-numeric:tabular-nums;min-width:6.2em}
 footer{margin-top:22px;padding:18px 0 28px;border-top:1.5px solid var(--line);text-align:center;font-size:14px;overflow-wrap:anywhere}
 footer p{margin:0 0 6px}
 footer a{font-weight:700}
@@ -87,16 +93,17 @@ footer a{font-weight:700}
 </head>
 <body>
 <div class="wrap">
-<header><a class="home" href="../"><img src="../img/icon.webp" width="144" height="144" alt=""><span class="name">Airplanes Multiplayer</span></a><nav class="lang" aria-label="Language"><b aria-current="page">EN</b> · <a href="ro.html" lang="ro" hreflang="ro" onclick="try{localStorage.setItem('lang','ro')}catch(e){}">RO</a></nav></header>
+<header><a class="home" href="../"><img src="../img/icon.webp" width="144" height="144" alt=""><span class="name">Airplanes Multiplayer</span></a><nav class="lang" aria-label="Language"><b aria-current="page">EN</b> · <a href="ro.html" lang="ro" hreflang="ro" title="Manualul jocului" aria-label="RO: Manualul jocului" onclick="try{localStorage.setItem('lang','ro')}catch(e){}">RO</a></nav></header>
 <main>
-<h1>How Airplanes works</h1>
-<p class="tag">Where your rating comes from, how the bots think, and what everything counts for.</p>
+<h1>Game manual</h1>
+<p class="tag">How Airplanes works: where your rating comes from, how the bots think, and what everything counts for.</p>
 
 <nav class="panel toc" aria-labelledby="toc-h">
  <h2 id="toc-h">On this page</h2>
  <ul>
   <li><a href="#game">The game in a minute</a></li>
   <li><a href="#rating">Your rating</a></li>
+  <li><a href="#formula">The exact formula</a></li>
   <li><a href="#leagues">Leagues and promotion</a></li>
   <li><a href="#leaving">Leaving and lost connections</a></li>
   <li><a href="#bots">How the bots think</a></li>
@@ -137,6 +144,85 @@ footer a{font-weight:700}
   <li>It never goes below 0, and it has no top.</li>
  </ul>
  <p class="note">As a rough guide, if you need about 20 shots to win, you reach Silver in about 15 to 25 ranked matches and Gold in about 25 to 35.</p>
+</section>
+
+<section class="panel" id="formula">
+ <h2>The exact formula</h2>
+ <p>This is the same calculation, step by step, for anyone who wants to check it. The table at the end lists every number it uses.</p>
+
+ <h3>1. The hidden estimate</h3>
+ <p>The game keeps two numbers: <var>m</var>, the natural logarithm of your average shots to win, and <var>v</var>, how uncertain that estimate is. A new player starts at an average of 26.35 shots, with a lot of uncertainty:</p>
+ <div class="f"><span><var>m</var> = ln 26.35</span><span><var>v</var> = 0.35²</span></div>
+ <p>Before every match the game adds a little uncertainty, so that the estimate can always move:</p>
+ <div class="f"><span><var>v</var> = <var>v</var> + 0.000157</span></div>
+ <p><strong>After a win,</strong> the estimate moves towards the shots you fired in that match. The more uncertain it is, the bigger the step: about two thirds of the way in your first match, and about one twentieth once the game knows you.</p>
+ <div class="f"><span><var>k</var> = <var>v</var> ÷ (<var>v</var> + 0.244²)</span><span>new <var>m</var> = <var>m</var> + <var>k</var> × (ln(shots) − <var>m</var>)</span><span>new <var>v</var> = (1 − <var>k</var>) × <var>v</var></span></div>
+ <p><strong>After a loss,</strong> the game knows only that you needed at least one more shot. The more surprising that is, the further the estimate moves: hardly at all after a short match, clearly after a long one.</p>
+ <div class="f"><span><var>s</var> = √(<var>v</var> + 0.244²)</span><span><var>t</var> = (ln(shots + 1) − <var>m</var>) ÷ <var>s</var></span><span><var>h</var> = φ(<var>t</var>) ÷ (1 − Φ(<var>t</var>))</span><span>new <var>m</var> = <var>m</var> + <var>h</var> × <var>v</var> ÷ <var>s</var></span><span>new <var>v</var> = <var>v</var> × (1 − <var>h</var> × (<var>h</var> − <var>t</var>) × <var>v</var> ÷ <var>s</var>²)</span></div>
+ <p>Here φ is the standard bell curve, and Φ(<var>t</var>) is the part of the area under it to the left of <var>t</var>. The shots are all those fired from your side, including any the game fired for you.</p>
+
+ <h3>2. The hidden number</h3>
+ <p>This turns your average shots into points. 100 points mean 12.5 shots to win:</p>
+ <div class="f"><span>average shots = e<sup><var>m</var></sup></span><span><var>R</var> = 100 × 12.5 ÷ average shots</span></div>
+
+ <h3>3. The expected result</h3>
+ <p>The game compares your hidden number before the match with your opponent's hidden number. If they are equal, the expected result is one half:</p>
+ <div class="f"><span><var>d</var> = your <var>R</var> − your opponent's <var>R</var></span><span><var>E</var> = 1 ÷ (1 + e<sup>−<var>d</var> ÷ 12.67</sup>)</span></div>
+
+ <h3>4. The rating you see</h3>
+ <p>Your rating moves a tenth of the way towards your new hidden number, and the result adds or takes a little:</p>
+ <div class="f"><span>new rating = rating<br>+ 0.10 × (new <var>R</var> − rating)<br>+ 1.79 × (result − <var>E</var>)</span></div>
+ <p>The result is 1 for a win and 0 for a loss. Then there are three limits: a win never lowers your rating, a loss never raises it, and it never goes below 0.</p>
+ <p><strong>If you leave,</strong> it counts as a loss in step 1, and the last line becomes a flat − 1.79.</p>
+ <p>The game shows your rating as a whole number but keeps the exact value.</p>
+
+ <h3>5. The lines between divisions</h3>
+ <p>Each league is split into three equal parts, and the divisions of Master are as wide as those of Diamond. You move up when your rating passes the start of the next division by the margin, or stays past it for 8 ranked matches in a row. Moving down works the same way. The margin is always that of the league you are moving into: 20% of its width, with Bronze counted as wide as Silver.</p>
+ <table class="lines">
+  <caption>Where each division starts, and the margin</caption>
+  <thead><tr><th scope="col">League</th><th scope="col" class="num">I</th><th scope="col" class="num">II</th><th scope="col" class="num">III</th><th scope="col" class="num">Margin</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Bronze</th><td class="num">0</td><td class="num">16.11</td><td class="num">32.21</td><td class="num">1.6</td></tr>
+   <tr><th scope="row">Silver</th><td class="num">48.32</td><td class="num">51.01</td><td class="num">53.71</td><td class="num">1.6</td></tr>
+   <tr><th scope="row">Gold</th><td class="num">56.40</td><td class="num">60.83</td><td class="num">65.26</td><td class="num">2.7</td></tr>
+   <tr><th scope="row">Diamond</th><td class="num">69.69</td><td class="num">75.07</td><td class="num">80.46</td><td class="num">3.2</td></tr>
+   <tr><th scope="row">Master</th><td class="num">85.84</td><td class="num">91.22</td><td class="num">96.61</td><td class="num">3.2</td></tr>
+  </tbody>
+ </table>
+
+ <h3>Two examples</h3>
+ <p><strong>A new player wins in 20 shots</strong> against an opponent with the same hidden number. The average goes from 26.35 to 21.89 shots, and <var>R</var> from 47.44 to 57.11. The rating goes from 0 to 6.61:</p>
+ <div class="f"><span>0 + 0.10 × (57.11 − 0)<br>+ 1.79 × (1 − 0.5) = 6.61</span></div>
+ <p><strong>A player the game knows well</strong> has an average of 22 shots, so <var>R</var> is 56.82, a <var>v</var> of 0.00298 and a rating of 54. A win in 18 shots against an equal opponent takes the average to 21.78 and <var>R</var> to 57.39:</p>
+ <div class="f"><span>54 + 0.10 × (57.39 − 54)<br>+ 1.79 × (1 − 0.5) = 55.23</span></div>
+ <table>
+  <caption>The same player's new rating, from 54</caption>
+  <thead><tr><th scope="col">Match</th><th scope="col" class="num">Equal opponent</th><th scope="col" class="num">Opponent's <var>R</var> is 70</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Win in 18 shots</th><td class="num">55.23</td><td class="num">55.66</td></tr>
+   <tr><th scope="row">Loss after 15 shots</th><td class="num">53.37</td><td class="num">53.80</td></tr>
+  </tbody>
+ </table>
+
+ <h3>Every number used</h3>
+ <table class="used">
+  <caption>The values on 12 December 2026. These can change without an update.</caption>
+  <thead><tr><th scope="col">Number</th><th scope="col">What it is</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">26.35</th><td>the average shots a new player starts with</td></tr>
+   <tr><th scope="row">0.35</th><td>a new player's uncertainty</td></tr>
+   <tr><th scope="row">0.244</th><td>how much one match usually differs from your average</td></tr>
+   <tr><th scope="row">0.000157</th><td>the uncertainty added before every match</td></tr>
+   <tr><th scope="row">12.5</th><td>the average shots that make 100 points</td></tr>
+   <tr><th scope="row">12.67</th><td>how much a difference in <var>R</var> changes the expected result</td></tr>
+   <tr><th scope="row">0</th><td>the rating a new player starts with</td></tr>
+   <tr><th scope="row">0.10</th><td>how much of the way to <var>R</var> your rating moves in a match</td></tr>
+   <tr><th scope="row">1.79</th><td>the points for the result, and the cost of leaving</td></tr>
+   <tr><th scope="row">48.32, 56.40, 69.69, 85.84</th><td>where Silver, Gold, Diamond and Master start</td></tr>
+   <tr><th scope="row">20%</th><td>the margin, as a part of the league's width</td></tr>
+   <tr><th scope="row">8</th><td>how many matches in a row past a line move you without the margin</td></tr>
+  </tbody>
+ </table>
 </section>
 
 <section class="panel" id="leagues">
