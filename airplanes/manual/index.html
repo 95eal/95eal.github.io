@@ -11,13 +11,9 @@
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="ro" href="ro.html">
 <script>
-/* The game opens this page with ?lang=<code>: a code with a page of its own goes to it, every other code reads English, and the
-   section asked for goes along. Without a code it does what ../index.html does: the language chosen last, or else the browser's.
-   Add a line to pages when a translation is up. */
-try{var pages={ro:'ro.html'};var code=new URLSearchParams(location.search).get('lang');
-if(!code){try{code=localStorage.getItem('lang')}catch(e){}}
-if(!code)code=((navigator.languages&&navigator.languages[0])||navigator.language||'').split('-')[0];
-code=code.toLowerCase();
+/* The game opens this page with ?lang=<code>. A code with a page of its own goes to it, and the section asked for goes along;
+   every other code, or none, reads English. Add a line here when a translation is up. */
+try{var pages={ro:'ro.html'};var code=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();
 if(Object.prototype.hasOwnProperty.call(pages,code))location.replace(pages[code]+location.hash)}catch(e){}
 </script>
 <style>
@@ -69,7 +65,7 @@ figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
 .key i{width:16px;height:16px;border-radius:4px;border:1px solid rgba(31,58,95,.3)}
 .key .hit{border:0;border-radius:50%;background:#c62828}
 .key .miss{border:0;width:10px;height:10px;border-radius:50%;background:#5b6b80}
-.f{margin:0 0 12px;padding:10px 12px;background:var(--tint);border-radius:12px;font:17px/1.65 "Cambria Math",Cambria,Georgia,"Noto Serif",serif}
+.f{margin:0 0 12px;padding:10px 12px;background:var(--tint);border-radius:12px;font:17px/1.65 Cambria,Georgia,"Noto Serif",serif}
 .f>span{display:block;padding-left:1.4em;text-indent:-1.4em}
 .f br+*,.f br{text-indent:0}
 sup{font-size:.75em;line-height:0}
@@ -158,7 +154,7 @@ footer a{font-weight:700}
  <p><strong>After a win,</strong> the estimate moves towards the shots you fired in that match. The more uncertain it is, the bigger the step: about two thirds of the way in your first match, and about one twentieth once the game knows you.</p>
  <div class="f"><span><var>k</var> = <var>v</var> ÷ (<var>v</var> + 0.244²)</span><span>new <var>m</var> = <var>m</var> + <var>k</var> × (ln(shots) − <var>m</var>)</span><span>new <var>v</var> = (1 − <var>k</var>) × <var>v</var></span></div>
  <p><strong>After a loss,</strong> the game knows only that you needed at least one more shot. The more surprising that is, the further the estimate moves: hardly at all after a short match, clearly after a long one.</p>
- <div class="f"><span><var>s</var> = √(<var>v</var> + 0.244²)</span><span><var>t</var> = (ln(shots + 1) − <var>m</var>) ÷ <var>s</var></span><span><var>h</var> = φ(<var>t</var>) ÷ (1 − Φ(<var>t</var>))</span><span>new <var>m</var> = <var>m</var> + <var>h</var> × <var>v</var> ÷ <var>s</var></span><span>new <var>v</var> = <var>v</var> × (1 − <var>h</var> × (<var>h</var> − <var>t</var>) × <var>v</var> ÷ <var>s</var>²)</span></div>
+ <div class="f"><span><var>s</var> = √(<var>v</var> + 0.244²)</span><span><var>t</var> = (ln(shots + 1) − <var>m</var>) ÷ <var>s</var></span><span><var>h</var> = φ(<var>t</var>) ÷ (1 − Φ(<var>t</var>))</span><span>new <var>m</var> = <var>m</var> + <var>h</var> × <var>v</var> ÷ <var>s</var></span><span><var>c</var> = <var>h</var> × (<var>h</var> − <var>t</var>) × <var>v</var> ÷ <var>s</var>²</span><span>new <var>v</var> = (1 − <var>c</var>) × <var>v</var></span></div>
  <p>Here φ is the standard bell curve, and Φ(<var>t</var>) is the part of the area under it to the left of <var>t</var>. The shots are all those fired from your side, including any the game fired for you.</p>
 
  <h3>2. The hidden number</h3>
@@ -173,11 +169,12 @@ footer a{font-weight:700}
  <p>Your rating moves a tenth of the way towards your new hidden number, and the result adds or takes a little:</p>
  <div class="f"><span>new rating = rating<br>+ 0.10 × (new <var>R</var> − rating)<br>+ 1.79 × (result − <var>E</var>)</span></div>
  <p>The result is 1 for a win and 0 for a loss. Then there are three limits: a win never lowers your rating, a loss never raises it, and it never goes below 0.</p>
- <p><strong>If you leave,</strong> it counts as a loss in step 1, and the last line becomes a flat − 1.79.</p>
+ <p><strong>If you leave,</strong> it counts as a loss in step 1, and the last line becomes a flat −1.79.</p>
  <p>The game shows your rating as a whole number but keeps the exact value.</p>
 
  <h3>5. The lines between divisions</h3>
- <p>Each league is split into three equal parts, and the divisions of Master are as wide as those of Diamond. You move up when your rating passes the start of the next division by the margin, or stays past it for 8 ranked matches in a row. Moving down works the same way. The margin is always that of the league you are moving into: 20% of its width, with Bronze counted as wide as Silver.</p>
+ <p>Each league is split into three equal parts, and the divisions of Master are as wide as those of Diamond.</p>
+ <p>You move up when your rating passes the start of the next division by the margin, or stays past it for 8 ranked matches in a row. Moving down works the same way. The margin is always that of the league you are moving into: 20% of its width, with Bronze counted as wide as Silver.</p>
  <table class="lines">
   <caption>Where each division starts, and the margin</caption>
   <thead><tr><th scope="col">League</th><th scope="col" class="num">I</th><th scope="col" class="num">II</th><th scope="col" class="num">III</th><th scope="col" class="num">Margin</th></tr></thead>

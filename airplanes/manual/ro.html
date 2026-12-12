@@ -59,7 +59,7 @@ figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
 .key i{width:16px;height:16px;border-radius:4px;border:1px solid rgba(31,58,95,.3)}
 .key .hit{border:0;border-radius:50%;background:#c62828}
 .key .miss{border:0;width:10px;height:10px;border-radius:50%;background:#5b6b80}
-.f{margin:0 0 12px;padding:10px 12px;background:var(--tint);border-radius:12px;font:17px/1.65 "Cambria Math",Cambria,Georgia,"Noto Serif",serif}
+.f{margin:0 0 12px;padding:10px 12px;background:var(--tint);border-radius:12px;font:17px/1.65 Cambria,Georgia,"Noto Serif",serif}
 .f>span{display:block;padding-left:1.4em;text-indent:-1.4em}
 .f br+*,.f br{text-indent:0}
 sup{font-size:.75em;line-height:0}
@@ -83,7 +83,7 @@ footer a{font-weight:700}
 </head>
 <body>
 <div class="wrap">
-<header><a class="home" href="../ro.html"><img src="../img/icon.webp" width="144" height="144" alt=""><span class="name">Avioanele</span></a><nav class="lang" aria-label="Limba"><a href="index.html?lang=en" lang="en" hreflang="en" title="Game manual" aria-label="EN: Game manual" onclick="try{localStorage.setItem('lang','en')}catch(e){}">EN</a> · <b aria-current="page">RO</b></nav></header>
+<header><a class="home" href="../ro.html"><img src="../img/icon.webp" width="144" height="144" alt=""><span class="name">Avioanele</span></a><nav class="lang" aria-label="Limba"><a href="./" lang="en" hreflang="en" title="Game manual" aria-label="EN: Game manual" onclick="try{localStorage.setItem('lang','en')}catch(e){}">EN</a> · <b aria-current="page">RO</b></nav></header>
 <main>
 <h1>Manualul jocului</h1>
 <p class="tag">Cum funcționează Avioanele: de unde vine ratingul tău, cum gândesc boții și la ce contează fiecare meci.</p>
@@ -148,7 +148,7 @@ footer a{font-weight:700}
  <p><strong>După o victorie,</strong> estimarea se apropie de numărul tău de trageri din acel meci. Cu cât incertitudinea e mai mare, cu atât e mai mare și pasul: cam două treimi din distanță la primul meci și cam o douăzecime după ce jocul te cunoaște.</p>
  <div class="f"><span><var>k</var> = <var>v</var> ÷ (<var>v</var> + 0,244²)</span><span><var>m</var> nou = <var>m</var> + <var>k</var> × (ln(trageri) − <var>m</var>)</span><span><var>v</var> nou = (1 − <var>k</var>) × <var>v</var></span></div>
  <p><strong>După o înfrângere,</strong> jocul știe doar că îți mai trebuia cel puțin o tragere. Cu cât acest lucru e mai surprinzător, cu atât estimarea se mută mai mult: aproape deloc după un meci scurt, vizibil după unul lung.</p>
- <div class="f"><span><var>s</var> = √(<var>v</var> + 0,244²)</span><span><var>t</var> = (ln(trageri + 1) − <var>m</var>) ÷ <var>s</var></span><span><var>h</var> = φ(<var>t</var>) ÷ (1 − Φ(<var>t</var>))</span><span><var>m</var> nou = <var>m</var> + <var>h</var> × <var>v</var> ÷ <var>s</var></span><span><var>v</var> nou = <var>v</var> × (1 − <var>h</var> × (<var>h</var> − <var>t</var>) × <var>v</var> ÷ <var>s</var>²)</span></div>
+ <div class="f"><span><var>s</var> = √(<var>v</var> + 0,244²)</span><span><var>t</var> = (ln(trageri + 1) − <var>m</var>) ÷ <var>s</var></span><span><var>h</var> = φ(<var>t</var>) ÷ (1 − Φ(<var>t</var>))</span><span><var>m</var> nou = <var>m</var> + <var>h</var> × <var>v</var> ÷ <var>s</var></span><span><var>c</var> = <var>h</var> × (<var>h</var> − <var>t</var>) × <var>v</var> ÷ <var>s</var>²</span><span><var>v</var> nou = (1 − <var>c</var>) × <var>v</var></span></div>
  <p>Aici φ este curba normală standard (clopotul lui Gauss), iar Φ(<var>t</var>) este partea din aria de sub ea aflată la stânga lui <var>t</var>. Se numără toate tragerile făcute din partea ta, inclusiv cele făcute de joc în locul tău.</p>
 
  <h3>2. Numărul ascuns</h3>
@@ -163,11 +163,12 @@ footer a{font-weight:700}
  <p>Ratingul se apropie cu o zecime din distanță de noul tău număr ascuns, iar rezultatul mai adaugă sau mai scade puțin:</p>
  <div class="f"><span>ratingul nou = rating<br>+ 0,10 × (<var>R</var> nou − rating)<br>+ 1,79 × (rezultat − <var>E</var>)</span></div>
  <p>Rezultatul este 1 pentru o victorie și 0 pentru o înfrângere. Apoi vin trei limite: o victorie nu îți scade niciodată ratingul, o înfrângere nu ți-l crește niciodată, iar ratingul nu coboară niciodată sub 0.</p>
- <p><strong>Dacă pleci,</strong> meciul contează ca o înfrângere la pasul 1, iar ultima linie devine pur și simplu − 1,79.</p>
+ <p><strong>Dacă pleci,</strong> meciul contează ca o înfrângere la pasul 1, iar ultima linie devine pur și simplu −1,79.</p>
  <p>Jocul îți arată ratingul rotunjit la un număr întreg, dar păstrează valoarea exactă.</p>
 
  <h3>5. Pragurile dintre divizii</h3>
- <p>Fiecare ligă e împărțită în trei părți egale, iar diviziile din Maestru sunt la fel de late ca cele din Diamant. Urci când ratingul trece de începutul diviziei următoare cu cel puțin marja sau când rămâne peste el 8 meciuri clasate la rând. Coborârea funcționează la fel. Marja este mereu cea a ligii în care intri: 20% din lățimea ei, iar Bronz se socotește la fel de lată ca Argint.</p>
+ <p>Fiecare ligă e împărțită în trei părți egale, iar diviziile din Maestru sunt la fel de late ca cele din Diamant.</p>
+ <p>Urci când ratingul trece de începutul diviziei următoare cu cel puțin marja sau când rămâne peste el 8 meciuri clasate la rând. Coborârea funcționează la fel. Marja este mereu cea a ligii în care intri: 20% din lățimea ei, iar Bronz se socotește la fel de lată ca Argint.</p>
  <table class="lines">
   <caption>De unde începe fiecare divizie și care e marja</caption>
   <thead><tr><th scope="col">Liga</th><th scope="col" class="num">I</th><th scope="col" class="num">II</th><th scope="col" class="num">III</th><th scope="col" class="num">Marja</th></tr></thead>
