@@ -1,0 +1,355 @@
+<!doctype html>
+<!--
+  The cup's page, https://95eal.com/airplanes/cup/ (N-100 draft; C12 §9; the cup-link note's §3). Published by the owner as
+  airplanes/cup/index.html in 95eal/95eal.github.io, beside airplanes/join/index.html, whose look and buttons it copies.
+  Before publishing, set WEEKLY and NAMED in the script below to production's `events` calendar (C12 §2).
+  Crawlers run no script, so the Open Graph tags are fixed, and the page reads correctly without its script.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airplanes live cup</title>
+<meta name="description" content="A knockout cup in Airplanes, on Android and iPhone. See when the next one starts, in your own time.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Airplanes">
+<meta property="og:title" content="Airplanes live cup">
+<meta property="og:description" content="A knockout cup in Airplanes. Tap to see when it starts, in your time.">
+<!-- The site's image until the cup's own 1200 x 630 one exists (first-cup-event.md, the image brief): then cup/og.png, 1200, 630. -->
+<meta property="og:image" content="https://95eal.com/airplanes/og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:url" content="https://95eal.com/airplanes/cup/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  /* Values copied from the "Calm sky" kit, as on /airplanes/ and /airplanes/join/. */
+  :root {
+    --k-ink: #1f3a5f;
+    --k-ink-2: #4d6485;
+    --k-primary: #24406c;
+    --k-on-primary: #ffffff;
+    --k-paper: rgba(255, 255, 255, 0.94);
+    --k-tint: #eaf3fb;
+    --k-line: rgba(31, 58, 95, 0.16);
+    --k-sky: #8ecbf0;
+    --k-display: 'Fredoka', 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --k-ui: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--k-sky); }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100dvh;
+    background: var(--k-sky); color: var(--k-ink);
+    font-family: var(--k-ui); font-size: 16px; line-height: 1.4;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .card { position: relative; width: 100%; max-width: 420px; background: var(--k-paper); border-radius: 26px; padding: 32px 24px 26px; text-align: center; }
+  .lang { position: absolute; top: 14px; right: 18px; margin: 0; font-weight: 700; font-size: 13px; }
+  .lang a { color: var(--k-ink-2); }
+  h1 { margin: 0 0 6px; font-family: var(--k-display); font-weight: 600; font-size: 34px; line-height: 1.1; }
+  .tagline { margin: 0 0 20px; font-weight: 700; font-size: 16px; color: var(--k-ink-2); }
+  .when { margin: 0 0 14px; padding: 12px; background: var(--k-tint); border-radius: 18px; }
+  .when small { display: block; font-weight: 700; font-size: 13px; color: var(--k-ink-2); }
+  .when strong { display: block; font-family: var(--k-display); font-size: 24px; line-height: 1.2; margin: 2px 0; }
+  .status { margin: 0 0 14px; font-weight: 800; font-size: 15px; }
+  .rules { margin: 0 0 22px; padding: 0 0 0 20px; text-align: left; font-weight: 700; font-size: 14px; color: var(--k-ink-2); }
+  .rules li { margin: 0 0 4px; }
+  .btn { display: block; padding: 14px 18px; border-radius: 26px; font-weight: 900; font-size: 17px; text-decoration: none; margin: 0 0 10px; }
+  .primary { background: var(--k-primary); color: var(--k-on-primary); }
+  .secondary { background: transparent; color: var(--k-primary); border: 2px solid var(--k-primary); }
+  .btn:focus-visible, .lang a:focus-visible { outline: 3px solid var(--k-primary); outline-offset: 3px; }
+  .help { margin: 14px 0 0; font-weight: 700; font-size: 13px; color: var(--k-ink-2); }
+  .foot { margin: 20px 0 0; padding-top: 14px; border-top: 1.5px solid var(--k-line); font-weight: 700; font-size: 12px; color: var(--k-ink-2); }
+  .foot a { color: var(--k-ink); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <p class="lang"><a id="switch" href="?lang=ro" lang="ro" hreflang="ro">Română</a></p>
+    <h1 data-t="title">Airplanes live cup</h1>
+    <p class="tagline" data-t="tagline">A knockout cup in Airplanes, on Android and iPhone.</p>
+
+    <div class="when" id="when-box">
+      <small id="when-label" data-t="every">Every Saturday</small>
+      <strong id="when">19:00 UTC</strong>
+      <small id="when-zone"></small>
+    </div>
+    <p class="status" id="status" hidden></p>
+
+    <ul class="rules">
+      <li id="rule-lobby" data-t="rule1">The waiting room opens 3 minutes before the start. Join there to get a seat.</li>
+      <li data-t="rule2">One game a round, and the final is played to two wins.</li>
+      <li data-t="rule3">The first three finish on the podium.</li>
+    </ul>
+
+    <a class="btn primary" id="open" href="#" hidden data-t="open">Open in the game</a>
+    <a class="btn secondary" id="appstore" href="https://apps.apple.com/app/id6841387875" data-t="appstore">Download on the App Store</a>
+    <a class="btn secondary" id="play" href="https://play.google.com/store/apps/details?id=com.bsgames.airplanes" data-t="play">Get it on Google Play</a>
+
+    <p class="help" id="help" data-t="help">If the cup doesn't open, install or update Airplanes: cups need its latest version.</p>
+    <p class="help" id="elsewhere" hidden data-t="elsewhere">Airplanes is on Android and iPhone. Open this page on your phone, or install the game there.</p>
+
+    <p class="foot"><a id="home" href="/airplanes/" data-t="home">Airplanes</a> · <a href="/airplanes/privacy.html" data-t="privacy">Privacy</a> · &copy; 2026 95eal studio</p>
+  </main>
+<script>
+  (function () {
+    // ---- Set to production's `events` calendar before publishing (C12 §2). ----
+    // The weekly rule: weekday 0 is Sunday and 6 Saturday, at hour:minute UTC. C12 §1 (L9): Saturday 19:00 UTC. null for none.
+    var WEEKLY = null;   // production's calendar holds no weekly rule yet (15 Dec 2026)
+    // Single cups the calendar names, by id, with their start as the key writes it (yyyy-MM-ddTHH:mm:ssZ). A single cup's id
+    // carries no time, so the page knows a named cup's time only from here. Empty until the owner names one (Q1).
+    var NAMED = {
+      'testers-20261213-1130': '2026-12-13T09:30:00Z',
+      'testers-20261216-2000': '2026-12-16T18:00:00Z'
+    };
+    var LOBBY_MINUTES = 3;   // the calendar's lobbyMinutes (C12 §2, default 3)
+    var LIVE_HOURS = 2;      // how long after its start a cup reads "has started" rather than "has finished"
+    // ---------------------------------------------------------------------------
+
+    var pkg = 'com.bsgames.airplanes';
+    var base = 'https://play.google.com/store/apps/details?id=' + pkg;
+    var HOUR = 3600000, DAY = 24 * HOUR, WEEK = 7 * DAY;
+
+    var T = {
+      en: {
+        title: 'Airplanes live cup',
+        tagline: 'A knockout cup in Airplanes, on Android and iPhone.',
+        every: 'Every Saturday',
+        starts: 'Starts',
+        next: 'Next cup',
+        yourTime: 'your time',
+        lobbyOpen: 'The waiting room is open now.',
+        started: 'This cup has started.',
+        finished: 'This cup has finished.',
+        noTime: 'The cup’s time is on the game’s main menu.',
+        rule1: 'The waiting room opens {n} minutes before the start. Join there to get a seat.',
+        rule2: 'One game a round, and the final is played to two wins.',
+        rule3: 'The first three finish on the podium.',
+        open: 'Open in the game',
+        appstore: 'Download on the App Store',
+        play: 'Get it on Google Play',
+        help: 'If the cup doesn’t open, install or update Airplanes: cups need its latest version.',
+        elsewhere: 'Airplanes is on Android and iPhone. Open this page on your phone, or install the game there.',
+        home: 'Airplanes',
+        homeHref: '/airplanes/',
+        privacy: 'Privacy',
+        switchTo: 'Română'
+      },
+      ro: {
+        title: 'Cupa live din Avioanele',
+        tagline: 'O cupă eliminatorie în Avioanele, pe Android și iPhone.',
+        every: 'În fiecare sâmbătă',
+        starts: 'Începe',
+        next: 'Următoarea cupă',
+        yourTime: 'ora ta',
+        lobbyOpen: 'Sala de așteptare e deschisă acum.',
+        started: 'Cupa aceasta a început.',
+        finished: 'Cupa aceasta s-a încheiat.',
+        noTime: 'Ora cupei o vezi în meniul principal al jocului.',
+        rule1: 'Sala de așteptare se deschide cu {n} minute înainte de start. Intră acolo ca să primești loc.',
+        rule2: 'Un meci pe rundă, iar finala se joacă până la două victorii.',
+        rule3: 'Primii trei urcă pe podium.',
+        open: 'Deschide în joc',
+        appstore: 'Descarcă din App Store',
+        play: 'Descarcă de pe Google Play',
+        help: 'Dacă nu se deschide cupa, instalează sau actualizează Avioanele: cupele au nevoie de cea mai nouă versiune.',
+        elsewhere: 'Avioanele e pe Android și iPhone. Deschide pagina pe telefon sau instalează jocul acolo.',
+        home: 'Avioanele',
+        homeHref: '/airplanes/ro.html',
+        privacy: 'Confidențialitate',
+        switchTo: 'English'
+      }
+    };
+
+    var params = new URLSearchParams(window.location.search);
+    var raw = params.get('id');
+    // CupLink's rule (C12 §9): the first id, 1 to 40 characters of a-z, 0-9 and '-', taken as it is, with no trimming and no
+    // change of case. Anything else is no id: the next cup.
+    var id = raw !== null && /^[a-z0-9-]{1,40}$/.test(raw) ? raw : null;
+
+    function chosenLanguage() {
+      var asked = params.get('lang');
+      if (asked === 'en' || asked === 'ro') {
+        return asked;
+      }
+      var first = (navigator.languages && navigator.languages.length ? navigator.languages[0] : navigator.language) || '';
+      return /^ro(\b|-|_)/i.test(first) ? 'ro' : 'en';
+    }
+
+    // A calendar date and time that reads back unchanged, or null: Date.UTC rolls an impossible one over (month 13 becomes
+    // January of the next year), so only a date that reads back is one.
+    function utc(y, mo, d, h, mi) {
+      var t = Date.UTC(y, mo - 1, d, h, mi);
+      var back = new Date(t);
+      return back.getUTCFullYear() === y && back.getUTCMonth() === mo - 1 && back.getUTCDate() === d &&
+        back.getUTCHours() === h && back.getUTCMinutes() === mi ? t : null;
+    }
+
+    // A weekly rule's cup id is its start in UTC, cup-yyyyMMdd-HHmm (C12 §2); a named cup's start is in NAMED.
+    function startOf(cupId) {
+      var m = /^cup-(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})$/.exec(cupId);
+      if (m) {
+        return utc(+m[1], +m[2], +m[3], +m[4], +m[5]);
+      }
+      if (Object.prototype.hasOwnProperty.call(NAMED, cupId)) {
+        var n = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):00Z$/.exec(NAMED[cupId]);
+        return n ? utc(+n[1], +n[2], +n[3], +n[4], +n[5]) : null;
+      }
+      return null;
+    }
+
+    // The next cup to start after now, as the game's "cup of the moment" (C12 §2): the earliest start among the weekly rule's
+    // next one and the named cups still to come; null when the calendar holds none.
+    function nextCup(now) {
+      var best = null;
+      if (WEEKLY) {
+        var d = new Date(now);
+        var t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), WEEKLY.hour, WEEKLY.minute) +
+          ((WEEKLY.weekday - d.getUTCDay() + 7) % 7) * DAY;
+        best = t > now ? t : t + WEEK;
+      }
+      for (var named in NAMED) {
+        if (Object.prototype.hasOwnProperty.call(NAMED, named)) {
+          var s = startOf(named);
+          if (s !== null && s > now && (best === null || s < best)) {
+            best = s;
+          }
+        }
+      }
+      return best;
+    }
+
+    function locale(lang) {
+      if (lang === 'ro') {
+        return 'ro-RO';
+      }
+      var own = navigator.language || '';
+      return /^en(\b|-|_)/i.test(own) ? own : 'en-GB';
+    }
+
+    // The start in the viewer's own time zone: "Saturday 12 December, 21:00", and the zone's short name.
+    function when(t, lang) {
+      var at = new Date(t);
+      try {
+        var text = new Intl.DateTimeFormat(locale(lang), {
+          weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'
+        }).format(at);
+        var zone = '';
+        var parts = new Intl.DateTimeFormat(locale(lang), { timeZoneName: 'short' }).formatToParts(at);
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === 'timeZoneName') {
+            zone = parts[i].value;
+          }
+        }
+        return { text: text, zone: zone };
+      } catch (e) {
+        return { text: at.toUTCString(), zone: 'UTC' };
+      }
+    }
+
+    function show(element, visible) {
+      element.hidden = !visible;
+    }
+
+    function render(lang) {
+      var t = T[lang];
+      var now = Date.now();
+      document.documentElement.lang = lang;
+      document.title = t.title;
+
+      var nodes = document.querySelectorAll('[data-t]');
+      for (var i = 0; i < nodes.length; i++) {
+        var key = nodes[i].getAttribute('data-t');
+        if (t[key] !== undefined) {
+          nodes[i].textContent = t[key].replace('{n}', String(LOBBY_MINUTES));
+        }
+      }
+      document.getElementById('home').href = t.homeHref;
+
+      var other = lang === 'ro' ? 'en' : 'ro';
+      var sw = document.getElementById('switch');
+      sw.textContent = t.switchTo;
+      sw.lang = other;
+      sw.hreflang = other;
+      sw.href = '?' + (id ? 'id=' + id + '&' : '') + 'lang=' + other;
+
+      // Which cup and what to say about it.
+      var start = id ? startOf(id) : null;
+      var label = t.starts, status = '';
+      if (start !== null && now >= start) {
+        status = now < start + LIVE_HOURS * HOUR ? t.started : t.finished;
+        start = nextCup(now);
+        label = t.next;
+      } else if (start === null) {
+        start = nextCup(now);
+        label = t.next;
+      }
+      if (start !== null && now >= start - LOBBY_MINUTES * 60000) {
+        status = status ? status + ' ' + t.lobbyOpen : t.lobbyOpen;
+      }
+
+      var statusNode = document.getElementById('status');
+      statusNode.textContent = status;
+      show(statusNode, status !== '');
+
+      if (start !== null) {
+        var w = when(start, lang);
+        document.getElementById('when-label').textContent = label;
+        document.getElementById('when').textContent = w.text;
+        document.getElementById('when-zone').textContent = w.zone ? t.yourTime + ' (' + w.zone + ')' : t.yourTime;
+      } else {
+        document.getElementById('when-label').textContent = '';
+        document.getElementById('when').textContent = '';
+        document.getElementById('when-zone').textContent = t.noTime;
+      }
+    }
+
+    // The buttons. The link is CupLink.For's (C12 §9). The Play link carries the cup through an install (the cup-link note's
+    // §3): no build reads `cup=` yet (C12 §13), so a fresh install lands on the main menu, where the cup's card is.
+    var link = 'https://95eal.com/airplanes/cup/' + (id ? '?id=' + id : '');
+    var playUrl = base + (id ? '&referrer=' + encodeURIComponent('cup=' + id) : '');
+    document.getElementById('play').href = playUrl;
+
+    // In-app browsers (Facebook, Instagram, Messenger) don't hand App Links to the game; an intent link does, on Android.
+    // A build from before cups doesn't claim the path, so the intent falls back to Google Play, where the update is.
+    // On an iPhone or iPad the game registers its own URL scheme, which Safari and in-app browsers open (C12 §9, D3 §2); a link
+    // to this same page would only reload it. The App Store has no install referrer, so its link carries no cup.
+    var ua = navigator.userAgent;
+    var isAndroid = /Android/i.test(ua);
+    var isIos = !isAndroid && (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1));
+    var open = document.getElementById('open');
+    // An iPhone sees the App Store, an Android phone Google Play, anything else both.
+    show(document.getElementById('appstore'), !isAndroid);
+    show(document.getElementById('play'), !isIos);
+    if (isAndroid) {
+      open.href = 'intent://95eal.com/airplanes/cup/' + (id ? '?id=' + id : '') +
+        '#Intent;scheme=https;package=' + pkg + ';S.browser_fallback_url=' + encodeURIComponent(playUrl) + ';end';
+      show(open, true);
+    } else if (isIos) {
+      open.href = pkg + '://95eal.com/airplanes/cup/' + (id ? '?id=' + id : '');
+      show(open, true);
+    } else {
+      open.href = link;
+      show(document.getElementById('help'), false);
+      show(document.getElementById('elsewhere'), true);
+    }
+
+    var lang = chosenLanguage();
+    render(lang);
+
+    document.getElementById('switch').addEventListener('click', function (event) {
+      event.preventDefault();
+      lang = lang === 'ro' ? 'en' : 'ro';
+      render(lang);
+      try {
+        history.replaceState(null, '', '?' + (id ? 'id=' + id + '&' : '') + 'lang=' + lang);
+      } catch (e) {
+        // A page opened from a file can refuse it; the page has already switched.
+      }
+    });
+  })();
+</script>
+</body>
+</html>
