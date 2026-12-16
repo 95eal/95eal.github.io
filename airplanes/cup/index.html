@@ -2,7 +2,7 @@
 <!--
   The cup's page, https://95eal.com/airplanes/cup/ (N-100 draft; C12 §9; the cup-link note's §3). Published by the owner as
   airplanes/cup/index.html in 95eal/95eal.github.io, beside airplanes/join/index.html, whose look and buttons it copies.
-  Before publishing, set WEEKLY and NAMED in the script below to production's `events` calendar (C12 §2).
+  Before publishing, set RULES and NAMED in the script below to production's `events` calendar (C12 §2).
   Crawlers run no script, so the Open Graph tags are fixed, and the page reads correctly without its script.
 -->
 <html lang="en">
@@ -96,8 +96,18 @@
 <script>
   (function () {
     // ---- Set to production's `events` calendar before publishing (C12 §2). ----
-    // The weekly rule: weekday 0 is Sunday and 6 Saturday, at hour:minute UTC. C12 §1 (L9): Saturday 19:00 UTC. null for none.
-    var WEEKLY = null;   // production's calendar holds no weekly rule yet (15 Dec 2026)
+    // The six zones' weekly rules (C12 §2, The six zones; Tools/services/config/zone-events.json is the same value): weekday 0 is
+    // Sunday and 6 Saturday, at hour:minute UTC, for a visitor whose offset from UTC, in minutes, at that start lies in one of
+    // the pairs of `offsets`, from included and to not (Z4). Europe and Africa, Asia and Australia, Gulf and South Asia,
+    // Atlantic and South America, North America, Pacific. An empty list is no weekly cup.
+    var RULES = [
+      { weekday: 6, hour: 19, minute: 0, offsets: [[0, 240]] },
+      { weekday: 6, hour: 11, minute: 0, offsets: [[480, 720]] },
+      { weekday: 6, hour: 15, minute: 0, offsets: [[240, 480]] },
+      { weekday: 6, hour: 23, minute: 0, offsets: [[-240, 0]] },
+      { weekday: 0, hour: 3, minute: 0, offsets: [[-480, -240]] },
+      { weekday: 0, hour: 7, minute: 0, offsets: [[-720, -480], [720, 900]] }
+    ];
     // Single cups the calendar names, by id, with their start as the key writes it (yyyy-MM-ddTHH:mm:ssZ). A single cup's id
     // carries no time, so the page knows a named cup's time only from here. Empty until the owner names one (Q1).
     var NAMED = {
@@ -112,6 +122,7 @@
     var pkg = 'com.bsgames.airplanes';
     var base = 'https://play.google.com/store/apps/details?id=' + pkg;
     var HOUR = 3600000, DAY = 24 * HOUR, WEEK = 7 * DAY;
+    var LOOK = 14 * DAY;   // how far ahead a place's cup is looked for, the game's CupCalendar.PlaceLookMs (C12 §1, Z14)
 
     var T = {
       en: {
@@ -201,15 +212,40 @@
       return null;
     }
 
-    // The next cup to start after now, as the game's "cup of the moment" (C12 §2): the earliest start among the weekly rule's
-    // next one and the named cups still to come; null when the calendar holds none.
+    // Whether a rule's cup starting at t is the visitor's: the browser's offset from UTC at t, in minutes, lies in one of the
+    // rule's pairs [from, to) (C12 §2, Z4: an offset on a border plays at the lower zone's start, never the upper's). The
+    // offset is read at the start, as the game reads the phone's, so a place whose clock changes its zone follows it (Z5).
+    function holds(rule, t) {
+      var offset = -new Date(t).getTimezoneOffset();
+      for (var i = 0; i < rule.offsets.length; i++) {
+        if (offset >= rule.offsets[i][0] && offset < rule.offsets[i][1]) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    // The next cup to start after now, as the game's "cup of the moment" (C12 §2, §9): the earliest start among each rule's
+    // next start that is the visitor's within 14 days of now (Z14: a start exactly 14 days on counts), and the named cups still
+    // to come; null when the calendar holds none, and when no rule holds the visitor's offset within the 14 days (Z15).
     function nextCup(now) {
       var best = null;
-      if (WEEKLY) {
+      for (var r = 0; r < RULES.length; r++) {
+        var rule = RULES[r];
         var d = new Date(now);
-        var t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), WEEKLY.hour, WEEKLY.minute) +
-          ((WEEKLY.weekday - d.getUTCDay() + 7) % 7) * DAY;
-        best = t > now ? t : t + WEEK;
+        var t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), rule.hour, rule.minute) +
+          ((rule.weekday - d.getUTCDay() + 7) % 7) * DAY;
+        if (t <= now) {
+          t += WEEK;
+        }
+        for (; t - now <= LOOK; t += WEEK) {
+          if (holds(rule, t)) {
+            if (best === null || t < best) {
+              best = t;
+            }
+            break;
+          }
+        }
       }
       for (var named in NAMED) {
         if (Object.prototype.hasOwnProperty.call(NAMED, named)) {
