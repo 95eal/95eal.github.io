@@ -58,7 +58,7 @@
 <main>
 
 <h1>Airplanes Multiplayer: privacy policy</h1>
-<p class="meta"><strong>Effective date:</strong> 15 December 2026</p>
+<p class="meta"><strong>Effective date:</strong> 19 December 2026</p>
 <p class="meta">This policy is published at https://95eal.com/airplanes/privacy.html</p>
 
 <h2 id="who">Who we are</h2>
@@ -73,7 +73,7 @@
   <li>Where the law requires it (the European Economic Area, the United Kingdom and Switzerland) you are asked for your choices first. On Android and iPhone, one message from Google asks for both your ad choices and your analytics choice; on Windows, the game asks its own analytics question.</li>
   <li>The game never sees your payment card or other payment details. Google handles payment, and Apple does on iPhone.</li>
   <li><strong>Settings &gt; Delete my data</strong> removes your entries from the live leaderboards, deletes your progress saved with Google Play Games (with Game Center on iPhone), deletes your Unity account, asks Unity to delete your analytics data and wipes your game profile from your phone. Where Google's consent form applies (the EEA, the UK and Switzerland), it then opens it again so you choose afresh.</li>
-  <li>If you join a <strong>cup</strong>, the cup's server keeps your drawn name, your rating and your results with your seat until 15 days after the cup starts, and then deletes them by itself. Other players in the cup see your name, results and place. <em>Delete my data</em> takes you out of every cup at once.</li>
+  <li>If you join a <strong>cup</strong>, the cup's server keeps your drawn name, your rating and your results with your seat until 15 days after the cup starts, and then deletes them by itself. A private cup, one a player makes and invites others to by a link, is deleted 1 day after it starts. Other players in the cup see your name, results and place. <em>Delete my data</em> takes you out of every cup at once.</li>
 </ul>
 
 <h2 id="device">What the game keeps on your phone</h2>
@@ -97,7 +97,7 @@
 <p>Beside the profile are three small files:</p>
 <ul>
   <li><code>resume.json</code>, only while a friend match (<em>Play with a friend</em>) is on: the match's session and match ids, your seat and the host's, your opponent's drawn name (as two numbers), the time of your last contact with your opponent and how long the match waits for a player to come back, so that the game can take you back to the match if Android closes it. It is deleted when the match ends, and expires by itself soon after.</li>
-  <li><code>device.json</code>: what belongs to the phone rather than to you: the graphics level, whether you or the game chose it, and how many times the game has measured the phone; and two flags, that the automatic save to Google Play Games (to Game Center on iPhone) is off on this phone and, on Android and iPhone, that Google's privacy form is owed after Delete my data. If you joined a cup, it also holds the id of the last cup you joined and when, whether you have seen its results, whether its prize is settled, whether the cup's reminder is on, and, if you join another cup before an earlier one's prize is settled, that earlier cup's id and when you joined it. The game forgets the cup 14 days after you joined it. It names no device.</li>
+  <li><code>device.json</code>: what belongs to the phone rather than to you: the graphics level, whether you or the game chose it, and how many times the game has measured the phone; and two flags, that the automatic save to Google Play Games (to Game Center on iPhone) is off on this phone and, on Android and iPhone, that Google's privacy form is owed after Delete my data. If you joined a cup, it also holds the id of the last cup you joined and when, whether you have seen its results, whether its prize is settled, whether the cup's reminder is on, and, if you join another cup before an earlier one's prize is settled, that earlier cup's id and when you joined it. The game forgets the cup 14 days after you joined it. A private cup is forgotten sooner: when you leave it, when it closes, and at the latest 27 hours after you joined it. It names no device.</li>
   <li><code>prices.json</code>: each item's normal price as Google Play (the App Store on iPhone) last showed it, so that during a sale the game can show the old price beside the new one. It holds nothing about you.</li>
 </ul>
 <p>None of the three is included in Android's backup, and on iPhone the game marks all three to be left out of the iPhone's own backup.</p>
@@ -113,6 +113,7 @@
   <li><strong>While you search for a ranked match</strong>: the game you host or look for on Unity's matchmaking service carries your real rating, the range of ratings it accepts and a short matching word, with no name or id, so that you are paired with a player of similar skill. Other searching players' games read it; it is removed when the search ends.</li>
   <li><strong>To the leaderboards</strong>, after each ranked match that counts. See <a href="#boards">The leaderboards</a>.</li>
   <li><strong>In a cup.</strong> While a cup waits to start, everyone who opens it sees each joined player's drawn name, displayed rating and when they joined. Once it starts, everyone in your group of the cup sees your name, your seat, your results and your place. When the cup ends it names a few games worth telling, as awards under the winner's name: the fewest or most shots to win, the quickest win, the luckiest win, the best decisions (how good each of your shots was, compared with the best shot at that moment, a figure only your own phone works out), the biggest upset and the best comeback. Your opponent in a cup game reads the code of that game while it is on. No player receives your Unity player id.</li>
+  <li><strong>In a private cup.</strong> Until a private cup starts, anyone who has its link sees its waiting room: the drawn name of the player who made it, in the cup's title, and each joined player's drawn name, displayed rating and when they joined. Once it has started, only the players in it see its bracket, results, places and awards. Bots that fill empty places are marked as bots.</li>
 </ul>
 <p>Nothing else about you reaches another player. The country your phone suggests when you open the country picker is not stored or sent anywhere until you choose it. There is no chat and no free text between players.</p>
 <p><strong>Computer opponents in ranked play.</strong> Some ranked opponents are the game's own computer players. A <em>stand-in</em> is played by your own phone, under a name, flag, platform and look the game makes up for it: no other player's device takes part and nothing about you goes to another player, and it moves your rating as any ranked match does. The <em>ladder bots</em> are copies of the game that the studio runs on its own computers. They search for and play ranked matches as anyone does, so a ladder bot you meet receives what any opponent receives (above). What a ladder bot records of a match holds no name, id, country or platform of either player, and it sends no analytics.</p>
@@ -141,7 +142,7 @@
     </tr>
     <tr>
       <td><strong>Unity Cloud Code and Cloud Save, for the cups</strong> (see <a href="#cups">The cups</a>)</td>
-      <td>When you join a cup: your Unity player id, your drawn name (as two numbers), your real and displayed ratings and when you joined. During the cup: each game's result as your phone reports it, with the winner's shots and, for a game played to its end, its length, whether it was a comeback and, if you won it, your decision figure; and the code of a game you host.</td>
+      <td>When you join a cup: your Unity player id, your drawn name (as two numbers), your real and displayed ratings and when you joined. When you make a private cup: your Unity player id as its maker, your drawn name, and the options you chose. When you make or join one: its id in a list kept under your player id. During the cup: each game's result as your phone reports it, with the winner's shots and, for a game played to its end, its length, whether it was a comeback and, if you won it, your decision figure; and the code of a game you host.</td>
       <td>Running the cups: the waiting room, the draw, the results, the awards and the prizes.</td>
     </tr>
     <tr>
@@ -278,7 +279,7 @@
 <p>The live leaderboards keep your latest score until your next ranked match replaces it. <strong>Each month's leaderboard is archived when the month ends, and the archives keep every entry.</strong> If you switch your flag off, new entries stop going to your country's leaderboard, but the entry already there stays until it is removed.</p>
 
 <h2 id="cups">The cups</h2>
-<p>A cup is a knockout tournament at a set time. The cup's server, a module of Unity Cloud Code, keeps its records in Unity Cloud Save, where only that module can read them. No phone reads them directly: each phone is told only what <a href="#players">To other players</a> lists.</p>
+<p>A cup is a knockout tournament: one the game holds at a set time, or a <strong>private cup</strong>, which a player makes, invites others to by a link, and starts. The cup's server, a module of Unity Cloud Code, keeps its records in Unity Cloud Save, where only that module can read them. No phone reads them directly: each phone is told only what <a href="#players">To other players</a> lists.</p>
 
 <div class="table-wrap">
 <table>
@@ -310,6 +311,28 @@
 
 <p>A list of the cups that have records holds each cup's start and id, and nothing about a player. Unity keeps the module's log for 7 days and puts the id of the calling player on its lines; the module writes no player's id or name in it.</p>
 <p><strong>After <em>Delete my data</em></strong> your seat stays in the cup without your id or your name, so that the other players' results, places and prizes stay as they were: its number, its rating, when it was joined, its games and its place. Nothing left leads to you, and your name there reads <em>Opponent</em>. In a cup that is still on, you count as a player who went away.</p>
+<p><strong>Private cups.</strong> A private cup keeps what the table lists, and two things more:</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>What the server keeps</th><th>Until</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>The Unity player id and the drawn name of the player who made the cup. The id is used only to let that player start or cancel the cup, and to find the one open cup a player may have. Nobody is shown it</td>
+      <td>the cup is deleted, or its maker uses <em>Delete my data</em></td>
+    </tr>
+    <tr>
+      <td>For each player who made or joined a private cup: that cup's id, and whether they made it, in a list kept under their player id</td>
+      <td>they leave the cup, the cup is cancelled or deleted, or they use <em>Delete my data</em></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>The list is also used to keep to the limit of ten private cups a day.</p>
+<p>A private cup is deleted, with everything the server keeps about it: when its maker cancels it; 2 hours after it was made, if it was never started; and 1 day after it started. At those moments it closes to everyone, and its records are removed from the server within about a day after. In place of the 15 days in the table above, read 1 day.</p>
+<p>A private cup's link holds the cup's id and nothing about you. Anyone you give it to can open the waiting room until the cup starts. A private cup gives no prizes.</p>
+<p><strong>After <em>Delete my data</em>:</strong> a private cup you made and had not started is cancelled. One that has started keeps your seat without your id or your name, as any cup does, and no longer says who made it.</p>
 <p><strong>Prizes.</strong> A cup that gives prizes adds experience points and <em>XP ×2</em> for a day or three, by your place. The list of the cups that gave you a prize is kept in your profile (see <a href="#device">What the game keeps on your phone</a>) and, while the game saves your progress with Google Play Games or Game Center, in its copy in Unity Cloud Save. Nobody else is shown it. The server stores nothing new for a prize: it works your prize out from the cup's results.</p>
 
 <h2 id="delete">Deleting your data</h2>
@@ -337,7 +360,7 @@
 <h3>Other ways</h3>
 <ul>
   <li>Uninstalling removes what the game keeps on the phone (see the backup note above).</li>
-  <li>A cup's records about you are deleted by themselves 15 days after its start. If you ask by email and the cup has not reached that day, we delete what we can find from the name the game showed you, or they go by themselves on that day.</li>
+  <li>A cup's records about you are deleted by themselves 15 days after its start, and a private cup's 1 day after its start. If you ask by email and the cup has not reached that day, we delete what we can find from the name the game showed you, or they go by themselves on that day.</li>
   <li>For anything else, or if you cannot use the game, write to <strong><a href="mailto:contact@airplanesmultiplayer.com">contact@airplanesmultiplayer.com</a></strong>.</li>
 </ul>
 
@@ -386,7 +409,7 @@
   <li><strong>Your Game Center account</strong>, on iPhone: kept by Apple under its own policy.</li>
   <li><strong>Live leaderboard entries:</strong> your latest score, until your next ranked match replaces it, you use Delete my data, or we remove it on your request.</li>
   <li><strong>Leaderboard monthly archives:</strong> kept indefinitely; an archived month can be removed only as a whole.</li>
-  <li><strong>Cup records on the server:</strong> until 15 days after each cup's start, when they are deleted by themselves. Leaving a cup's waiting room, or <em>Delete my data</em>, removes your id and your name at once; what stays after <em>Delete my data</em> names nobody (see <a href="#cups">The cups</a>).</li>
+  <li><strong>Cup records on the server:</strong> until 15 days after each cup's start, when they are deleted by themselves. A private cup's: until 1 day after its start, or 2 hours after it was made if it never started; deleted within about a day after that. Leaving a cup's waiting room, or <em>Delete my data</em>, removes your id and your name at once; what stays after <em>Delete my data</em> names nobody (see <a href="#cups">The cups</a>).</li>
   <li><strong>Your cup prizes:</strong> with your profile and its cloud copy, until you delete them with <em>Delete my data</em>.</li>
   <li><strong>Feedback emails:</strong> until they are no longer needed to answer you or fix the problem you reported.</li>
   <li><strong>Analytics, diagnostics, ads and purchase data held by Unity, Google, Apple and the ad networks:</strong> kept for the periods set by their own policies, which we have not stated here. Analytics data is deleted on request as described above.</li>
