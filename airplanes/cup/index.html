@@ -13,8 +13,8 @@
 <meta name="description" content="A knockout cup in Airplanes, on Android and iPhone. See when the next one starts, in your own time.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Airplanes">
-<meta property="og:title" content="Airplanes live cup">
-<meta property="og:description" content="A knockout cup in Airplanes. Tap to see when it starts, in your time.">
+<meta property="og:title" content="Airplanes cup">
+<meta property="og:description" content="A knockout cup in Airplanes. Tap to see the cup.">
 <!-- The site's image until the cup's own 1200 x 630 one exists (first-cup-event.md, the image brief): then cup/og.png, 1200, 630. -->
 <meta property="og:image" content="https://95eal.com/airplanes/og.png">
 <meta property="og:image:width" content="1024">
@@ -136,7 +136,9 @@
         home: 'Airplanes',
         homeHref: '/airplanes/',
         privacy: 'Privacy',
-        switchTo: 'Română'
+        switchTo: 'Română',
+        madeTitle: 'Airplanes private cup',
+        madeText: 'A friend’s private cup in Airplanes. Open the link in the game to join. No game yet? Install it, then open this link again.'
       },
       ro: {
         title: 'Cupa live din Avioanele',
@@ -160,7 +162,9 @@
         home: 'Avioanele',
         homeHref: '/airplanes/ro.html',
         privacy: 'Confidențialitate',
-        switchTo: 'English'
+        switchTo: 'English',
+        madeTitle: 'Cupa privată din Avioanele',
+        madeText: 'Cupa privată a unui prieten, în Avioanele. Deschide linkul în joc ca să intri în cupă. Nu ai încă jocul? Instalează-l, apoi deschide din nou linkul.'
       }
     };
 
@@ -169,6 +173,9 @@
     // CupLink's rule (C12 §9): the first id, 1 to 40 characters of a-z, 0-9 and '-', taken as it is, with no trimming and no
     // change of case. Anything else is no id: the next cup.
     var id = raw !== null && /^[a-z0-9-]{1,40}$/.test(raw) ? raw : null;
+    // A cup a player made, by its id's shape (C12 §20, MC16): `m-` and 24 characters of a-z and 2-7. Its time and its rules are
+    // its maker's, so the page names none of the calendar's and says how to join it (MASTER PLAN, 471).
+    var made = id !== null && /^m-[a-z2-7]{24}$/.test(id);
 
     function chosenLanguage() {
       var asked = params.get('lang');
@@ -275,6 +282,16 @@
       sw.lang = other;
       sw.hreflang = other;
       sw.href = '?' + (id ? 'id=' + id + '&' : '') + 'lang=' + other;
+
+      show(document.getElementById('when-box'), !made);
+      show(document.querySelector('.rules'), !made);
+      if (made) {
+        document.title = t.madeTitle;
+        document.querySelector('h1').textContent = t.madeTitle;
+        document.querySelector('.tagline').textContent = t.madeText;
+        show(document.getElementById('status'), false);
+        return;
+      }
 
       // Which cup and what to say about it.
       var start = id ? startOf(id) : null;
