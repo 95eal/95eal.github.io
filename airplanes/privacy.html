@@ -116,7 +116,7 @@
   <li><strong>In a private cup.</strong> Until a private cup starts, anyone who has its link sees its waiting room: the drawn name of the player who made it, in the cup's title, and each joined player's drawn name, displayed rating and when they joined. Once it has started, only the players in it see its bracket, results, places and awards. Bots that fill empty places are marked as bots.</li>
 </ul>
 <p>Nothing else about you reaches another player. The country your phone suggests when you open the country picker is not stored or sent anywhere until you choose it. There is no chat and no free text between players.</p>
-<p><strong>Computer opponents in ranked play.</strong> Some ranked opponents are the game's own computer players. A <em>stand-in</em> is played by your own phone, under a name, flag, platform and look the game makes up for it: no other player's device takes part and nothing about you goes to another player, and it moves your rating as any ranked match does. The <em>ladder bots</em> are copies of the game that the studio runs on its own computers. They search for and play ranked matches as anyone does, so a ladder bot you meet receives what any opponent receives (above). What a ladder bot records of a match holds no name, id, country or platform of either player, and it sends no analytics.</p>
+<p><strong>Computer opponents in ranked play.</strong> Some ranked opponents are the game's own computer players. A <em>stand-in</em> is played by your own phone, under a name, flag, platform and look the game makes up for it: no other player's device takes part and nothing about you goes to another player, and it moves your rating as any ranked match does. Once any player has met a stand-in in a ranked match, it is also listed on the leaderboards, under its made-up name, flag and platform and its starting rating. No person is behind it. The <em>ladder bots</em> are copies of the game that the studio runs on its own computers. They search for and play ranked matches as anyone does, so a ladder bot you meet receives what any opponent receives (above). What a ladder bot records of a match holds no name, id, country or platform of either player, and it sends no analytics.</p>
 
 <h3>To the services that run the game</h3>
 <p>Each provider below receives only what is listed, and handles it under its own policy, linked in <a href="#links">Provider policies</a>.</p>
@@ -144,6 +144,11 @@
       <td><strong>Unity Cloud Code and Cloud Save, for the cups</strong> (see <a href="#cups">The cups</a>)</td>
       <td>When you join a cup: your Unity player id, your drawn name (as two numbers), your real and displayed ratings and when you joined. When you make a private cup: your Unity player id as its maker, your drawn name, and the options you chose. When you make or join one: its id in a list kept under your player id. During the cup: each game's result as your phone reports it, with the winner's shots and, for a game played to its end, its length, whether it was a comeback and, if you won it, your decision figure; and the code of a game you host.</td>
       <td>Running the cups: the waiting room, the draw, the results, the awards and the prizes.</td>
+    </tr>
+    <tr>
+      <td><strong>Unity Cloud Code, for the stand-ins on the leaderboards</strong></td>
+      <td>After a ranked match against a stand-in: your Unity player id, as the one asking, and the stand-in's own id. Nothing about you is written.</td>
+      <td>Listing on the leaderboards the stand-ins players meet.</td>
     </tr>
     <tr>
       <td><strong>Unity Cloud Save</strong> (see <a href="#playgames">Google Play Games and cloud save</a> and <a href="#gamecenter">Game Center and cloud save on iPhone</a>)</td>
@@ -277,6 +282,8 @@
 <p>You appear on your <strong>country's leaderboard</strong> only while <em>Show my flag</em> is on. Your country is never stored as a field of the entry; being on a country's board is how it shows. Your hidden confidence value is never sent.</p>
 <p>When you open the <em>My country</em> tab with your flag off, the game reads the leaderboard of the country you chose, so Unity receives that country's code as the name of the board to read. Nothing is written and you are not added to it. If you have not chosen a country, nothing is read.</p>
 <p>The live leaderboards keep your latest score until your next ranked match replaces it. <strong>Each month's leaderboard is archived when the month ends, and the archives keep every entry.</strong> If you switch your flag off, new entries stop going to your country's leaderboard, but the entry already there stays until it is removed.</p>
+
+<p>The leaderboards also list the game's stand-ins, each once a player has met it in a ranked match. Their rows hold nothing about any player.</p>
 
 <h2 id="cups">The cups</h2>
 <p>A cup is a knockout tournament: one the game holds at a set time, or a <strong>private cup</strong>, which a player makes, invites others to by a link, and starts. The cup's server, a module of Unity Cloud Code, keeps its records in Unity Cloud Save, where only that module can read them. No phone reads them directly: each phone is told only what <a href="#players">To other players</a> lists.</p>
