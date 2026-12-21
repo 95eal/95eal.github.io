@@ -274,6 +274,7 @@
   <li>details shown with it: your displayed rating, your league, your division and the number of ranked matches you have played, and your <strong>platform</strong> only while <em>Show my platform</em> is on;</li>
   <li>on the win-streak leaderboards: your streak, league, division and the date of your best.</li>
 </ul>
+<p>Next to your name, the leaderboards also show <strong>the number of Live cups you have won</strong> (see <a href="#cups">The cups</a>).</p>
 <p>You appear on your <strong>country's leaderboard</strong> only while <em>Show my flag</em> is on. Your country is never stored as a field of the entry; being on a country's board is how it shows. Your hidden confidence value is never sent.</p>
 <p>When you open the <em>My country</em> tab with your flag off, the game reads the leaderboard of the country you chose, so Unity receives that country's code as the name of the board to read. Nothing is written and you are not added to it. If you have not chosen a country, nothing is read.</p>
 <p>The live leaderboards keep your latest score until your next ranked match replaces it. <strong>Each month's leaderboard is archived when the month ends, and the archives keep every entry.</strong> If you switch your flag off, new entries stop going to your country's leaderboard, but the entry already there stays until it is removed.</p>
@@ -334,6 +335,7 @@
 <p>A private cup's link holds the cup's id and nothing about you. Anyone you give it to can open the waiting room until the cup starts. A private cup gives no prizes.</p>
 <p><strong>After <em>Delete my data</em>:</strong> a private cup you made and had not started is cancelled. One that has started keeps your seat without your id or your name, as any cup does, and no longer says who made it.</p>
 <p><strong>Prizes.</strong> A cup that gives prizes adds experience points and <em>XP ×2</em> for a day or three, by your place. The list of the cups that gave you a prize is kept in your profile (see <a href="#device">What the game keeps on your phone</a>) and, while the game saves your progress with Google Play Games or Game Center, in its copy in Unity Cloud Save. Nobody else is shown it. The server stores nothing new for a prize: it works your prize out from the cup's results.</p>
+<p>If you win a Live cup that gives prizes, the cups' server counts it so the leaderboards can show it: it keeps the number under a code made from your player id until you delete your data, and for 16 days after each cup also which cup and group you won.</p>
 
 <h2 id="delete">Deleting your data</h2>
 <h3>Settings &gt; Delete my data</h3>
