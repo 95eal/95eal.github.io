@@ -280,7 +280,7 @@
 <p>The live leaderboards keep your latest score until your next ranked match replaces it. <strong>Each month's leaderboard is archived when the month ends, and the archives keep every entry.</strong> If you switch your flag off, new entries stop going to your country's leaderboard, but the entry already there stays until it is removed.</p>
 
 <h2 id="cups">The cups</h2>
-<p>A cup is a knockout tournament: one the game holds at a set time, or a <strong>private cup</strong>, which a player makes, invites others to by a link, and starts. The cup's server, a module of Unity Cloud Code, keeps its records in Unity Cloud Save, where only that module can read them, except the number of Live cups you have won, which every player can read. No phone reads them directly: each phone is told only what <a href="#players">To other players</a> lists.</p>
+<p>A cup is a knockout tournament: one the game holds at a set time, or a <strong>private cup</strong>, which a player makes, invites others to by a link, and starts. The cup's server, a module of Unity Cloud Code, keeps its records in Unity Cloud Save, where only that module can read them. No phone reads them directly: each phone is told only what <a href="#players">To other players</a> lists. The one exception is the list of Live cup winners, which every player's game reads to show the leaderboards' cup counts: it holds, under a code made from each winner's player id, the number of Live cups they have won and, for 16 days after each cup, which cup and group they won; and, for 16 days after a player uses <em>Delete my data</em>, the code made from their player id.</p>
 
 <div class="table-wrap">
 <table>
@@ -311,7 +311,7 @@
 </div>
 
 <p>A list of the cups that have records holds each cup's start and id, and nothing about a player. Unity keeps the module's log for 7 days and puts the id of the calling player on its lines; the module writes no player's id or name in it.</p>
-<p><strong>After <em>Delete my data</em></strong> your seat stays in the cup without your id or your name, so that the other players' results, places and prizes stay as they were: its number, its rating, when it was joined, its games and its place. Nothing left leads to you, and your name there reads <em>Opponent</em>. In a cup that is still on, you count as a player who went away.</p>
+<p><strong>After <em>Delete my data</em></strong> your seat stays in the cup without your id or your name, so that the other players' results, places and prizes stay as they were: its number, its rating, when it was joined, its games and its place. Nothing left in the cup names you, and your name there reads <em>Opponent</em>; for 16 days, the list of Live cup winners keeps a code made from your player id (see Prizes). In a cup that is still on, you count as a player who went away.</p>
 <p><strong>Private cups.</strong> A private cup keeps what the table lists, and two things more:</p>
 
 <div class="table-wrap">
@@ -334,7 +334,7 @@
 <p>A private cup is deleted, with everything the server keeps about it: when its maker cancels it; 2 hours after it was made, if it was never started; and 1 day after it started. At those moments it closes to everyone, and its records are removed from the server within about a day after. In place of the 15 days in the table above, read 1 day.</p>
 <p>A private cup's link holds the cup's id and nothing about you. Anyone you give it to can open the waiting room until the cup starts. A private cup gives no prizes.</p>
 <p><strong>After <em>Delete my data</em>:</strong> a private cup you made and had not started is cancelled. One that has started keeps your seat without your id or your name, as any cup does, and no longer says who made it.</p>
-<p><strong>Prizes.</strong> A cup that gives prizes adds experience points and <em>XP ×2</em> for a day or three, by your place. The list of the cups that gave you a prize is kept in your profile (see <a href="#device">What the game keeps on your phone</a>) and, while the game saves your progress with Google Play Games or Game Center, in its copy in Unity Cloud Save. Nobody else is shown it. The server stores nothing new for a prize: it works your prize out from the cup's results.</p>
+<p><strong>Prizes.</strong> A cup that gives prizes adds experience points and <em>XP ×2</em> for a day or three, by your place. The list of the cups that gave you a prize is kept in your profile (see <a href="#device">What the game keeps on your phone</a>) and, while the game saves your progress with Google Play Games or Game Center, in its copy in Unity Cloud Save. Nobody else is shown it. Apart from the Live cups won (below), the server stores nothing new for a prize: it works your prize out from the cup's results.</p>
 <p>If you win a Live cup that gives prizes, the cups' server counts it so the leaderboards can show it: it keeps the number under a code made from your player id until you delete your data, and for 16 days after each cup also which cup and group you won. If you delete your data, a code made from your player id stays in that list for 16 days, so the cup you won is not counted again.</p>
 
 <h2 id="delete">Deleting your data</h2>
@@ -411,8 +411,9 @@
   <li><strong>Your Game Center account</strong>, on iPhone: kept by Apple under its own policy.</li>
   <li><strong>Live leaderboard entries:</strong> your latest score, until your next ranked match replaces it, you use Delete my data, or we remove it on your request.</li>
   <li><strong>Leaderboard monthly archives:</strong> kept indefinitely; an archived month can be removed only as a whole.</li>
-  <li><strong>Cup records on the server:</strong> until 15 days after each cup's start, when they are deleted by themselves. A private cup's: until 1 day after its start, or 2 hours after it was made if it never started; deleted within about a day after that. Leaving a cup's waiting room, or <em>Delete my data</em>, removes your id and your name at once; what stays after <em>Delete my data</em> names nobody (see <a href="#cups">The cups</a>).</li>
+  <li><strong>Cup records on the server:</strong> until 15 days after each cup's start, when they are deleted by themselves. A private cup's: until 1 day after its start, or 2 hours after it was made if it never started; deleted within about a day after that. Leaving a cup's waiting room, or <em>Delete my data</em>, removes your id and your name at once; what stays after <em>Delete my data</em> names nobody, apart from that 16-day code (see <a href="#cups">The cups</a>).</li>
   <li><strong>Your cup prizes:</strong> with your profile and its cloud copy, until you delete them with <em>Delete my data</em>.</li>
+  <li><strong>The number of Live cups you have won:</strong> until you use <em>Delete my data</em>.</li>
   <li><strong>Feedback emails:</strong> until they are no longer needed to answer you or fix the problem you reported.</li>
   <li><strong>Analytics, diagnostics, ads and purchase data held by Unity, Google, Apple and the ad networks:</strong> kept for the periods set by their own policies, which we have not stated here. Analytics data is deleted on request as described above.</li>
 </ul>
