@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avioanele: politica de confidențialitate</title>
+<meta name="description" content="Ce păstrează jocul Avioanele pe telefonul tău, ce trimite, cui și cum ștergi datele.">
+<link rel="alternate" hreflang="en" href="https://95eal.com/airplanes/privacy.html">
+<link rel="alternate" hreflang="ro" href="https://95eal.com/airplanes/privacy-ro.html">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1b1f24;
+    --muted: #5a6572;
+    --line: #d5dbe2;
+    --card: #f4f6f9;
+    --link: #0b57d0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161b;
+      --fg: #e6eaef;
+      --muted: #9aa6b3;
+      --line: #2c343d;
+      --card: #1b2128;
+      --link: #8ab4f8;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 1rem 16px 4rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 1.2rem 0 .4rem; }
+  h2 { font-size: 1.25rem; margin: 2.2rem 0 .5rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 1.4rem 0 .3rem; }
+  p, li { overflow-wrap: anywhere; }
+  a { color: var(--link); }
+  ul { padding-left: 1.2rem; }
+  li { margin: .3rem 0; }
+  .meta { color: var(--muted); margin: 0 0 1rem; }
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: .94rem; }
+  th, td { text-align: left; vertical-align: top; border: 1px solid var(--line); padding: .5rem .6rem; }
+  th { background: var(--card); }
+  tr[id], td[id], p[id], ul[id], span[id] { scroll-margin-top: 1rem; }
+  /* On a phone each row is a card, so nothing scrolls sideways. */
+  @media (max-width: 42rem) {
+    table { min-width: 0; font-size: 1rem; }
+    table, tbody, tr, td { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tr { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 .8rem; padding: .5rem .8rem; }
+    td { border: 0; padding: .2rem 0; }
+    td:first-child { padding-bottom: .4rem; }
+    td[data-l]::before { content: attr(data-l) ": "; color: var(--muted); }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Avioanele: politica de confidențialitate</h1>
+<p class="meta" id="changes"><strong>În vigoare de la:</strong> 22 decembrie 2026 · <a href="privacy.html" lang="en" hreflang="en">In English</a></p>
+
+<h2 id="who">Cine suntem</h2>
+<p id="contact">Avioanele (în engleză, Airplanes Multiplayer) este un joc pentru Android și iPhone făcut de <strong>95eal studio</strong>, numele comercial al lui Silviu Buligan, dezvoltator individual din România. Studioul răspunde de datele tale (este „operatorul” lor), în afară de cazurile în care o companie numită mai jos le folosește în scopurile ei. Pentru orice ține de această pagină, scrie la <strong><a href="mailto:contact@airplanesmultiplayer.com">contact@airplanesmultiplayer.com</a></strong>.</p>
+
+<h2 id="short">Pe scurt</h2>
+<ul>
+  <li>Folosim date pentru jocul online, clasamente și cupe, ca să vindem obiecte opționale, să afișăm reclame și să reparăm și să îmbunătățim jocul.</li>
+  <li>Nu există înregistrare și nici chat. Jocul îți face un cont anonim și îți alege numele la întâmplare dintr-o listă.</li>
+  <li>Poți refuza analiza și reclamele personalizate (vezi <a href="#consent">Alegerile tale</a>); este posibil să vezi în continuare alte reclame, care au și ele nevoie de unele date. Rapoartele de blocări și performanță și rapoartele software-ului Unity pentru achiziții se trimit orice ai alege, iar unele pleacă înainte să ți se ceară acordul.</li>
+  <li>Poți să <a href="#delete">îți ștergi datele</a> și poți să <a href="#rights">le vezi, să le corectezi sau să te opui</a> felului în care sunt folosite.</li>
+</ul>
+
+<h2 id="sent">Ce date folosim, de ce, cine le primește și cât timp</h2>
+<p id="bases">Jocul și software-ul Unity și Google din el colectează aceste date în timp ce joci. În paranteze este temeiul legal conform GDPR: <em>contract</em> înseamnă că avem nevoie de date ca să îți oferim ce folosești, iar <em>interes legitim</em> înseamnă că avem un motiv rezonabil să folosim datele, dar <a href="#rights">te poți opune</a>.</p>
+<div class="table-wrap" id="retention"><table>
+  <thead><tr><th>Ce</th><th>De ce</th><th>Cine primește</th><th>Cât timp</th></tr></thead>
+  <tbody>
+  <tr><td><strong>Contul tău:</strong> un ID aleatoriu de jucător și numele tău tras la sorți</td><td data-l="De ce">Jocul online (contract)</td><td data-l="Cine primește">Unity; ceilalți jucători</td><td data-l="Cât timp">Până îți ștergi datele; jurnalele Unity despre jocul online și cupe, cel mult 30 de zile</td></tr>
+  <tr id="device"><td><strong>Progresul tău:</strong> ratingul, statisticile, realizările, obiectele pe care le deții, premiile din cupe, setările și țara pe care ai ales-o</td><td data-l="De ce">Ca să joci și să îți păstrezi progresul dacă schimbi telefonul (contract)</td><td data-l="Cine primește" id="playgames"><span id="gamecenter"></span>Se păstrează pe telefonul tău. Cât timp jocul îl salvează cu Google Play Games sau Game Center, Unity primește o copie și ID-ul tău de jucător din acel serviciu, iar Google Play Games primește realizările tale. Dacă folosești unul dintre aceste servicii, acesta te conectează la fiecare pornire a jocului</td><td data-l="Cât timp">Până îți ștergi datele; dezinstalarea șterge doar ce este pe telefon</td></tr>
+  <tr id="players"><td><strong>Meciurile:</strong> numele, ratingurile și nivelul tău, poziția ta în clasament, cum arată avionul tău și mutările tale; țara și platforma ta, arătate doar dacă pornești opțiunile lor din Personalizează</td><td data-l="De ce">Ca să joci împotriva altora (contract)</td><td data-l="Cine primește">Ceilalți jucători și, la meciurile online, Unity. Unii adversari din meciurile clasate sunt jucători controlați de calculator</td><td data-l="Cât timp">Până ieși din meci</td></tr>
+  <tr id="boards"><td><strong>Clasamentele:</strong> numele, ID-ul de jucător, ratingul, liga, numărul de meciuri clasate, seriile de victorii și cupele live pe care le-ai câștigat; țara și platforma ta, arătate doar dacă ai pornit opțiunile lor</td><td data-l="De ce">Clasamente publice (contract; pentru lunile trecute, interesul nostru legitim de a păstra rezultatele)</td><td data-l="Cine primește">Toți cei care joacă; Unity</td><td data-l="Cât timp">Până sunt înlocuite sau până îți ștergi datele; dacă oprești mai târziu opțiunea pentru țară, intrarea ta nu dispare. Lunile trecute se păstrează pe termen nelimitat</td></tr>
+  <tr id="cups"><td><strong>Cupele:</strong> numele, ID-ul de jucător, ratingurile, când ai intrat, meciurile tale și locul tău</td><td data-l="De ce">Desfășurarea cupei (contract)</td><td data-l="Cine primește">Cei care deschid cupa; Unity</td><td data-l="Cât timp">15 zile de la startul cupei; la o cupă privată, aproximativ 2 zile</td></tr>
+  <tr id="analytics"><td><strong>Analiza:</strong> cum joci (de exemplu modurile, rezultatele și erorile întâlnite), achizițiile tale și detaliile tehnice*</td><td data-l="De ce">Îmbunătățirea jocului (consimțământ, acolo unde ți se cere acordul; în restul lumii, interesul nostru legitim de a afla cum este jucat jocul și ce nu merge)</td><td data-l="Cine primește">Unity</td><td data-l="Cât timp">13 luni; totalurile și un profil al felului în care joci, până îți ștergi datele</td></tr>
+  <tr><td><strong>Rapoartele de blocări și performanță și setările pe care le descarcă jocul:</strong> detaliile tehnice* și ce nu a mers</td><td data-l="De ce">Ca jocul să funcționeze, să îl reparăm și să alegem setările pentru țara ta (interesul nostru legitim ca jocul să funcționeze)</td><td data-l="Cine primește">Unity; pe Android, și Google Play</td><td data-l="Cât timp">Unity: cel mult 90 de zile</td></tr>
+  <tr id="purchases"><td><strong>Achizițiile:</strong> obiectul, prețul, numărul și chitanța achiziției și detaliile tehnice*, care se trimit și de fiecare dată când pornește jocul</td><td data-l="De ce">Vânzarea obiectelor (contract); ca magazinul să funcționeze și să oprim fraudele (interesul nostru legitim)</td><td data-l="Cine primește">Google Play sau App Store, care îi spun jocului ce deții; Unity, al cărui software leagă jocul de ele</td><td data-l="Cât timp">Google și Apple: vezi politicile lor. Unity: cât timp gestionează magazinul jocului</td></tr>
+  <tr id="ads"><td><strong>Reclamele:</strong> ID-ul tău de publicitate (pe iPhone, doar dacă permiți urmărirea), detaliile tehnice*, cum folosești reclamele și jocul, cât de bine funcționează amândouă și, eventual, achizițiile tale</td><td data-l="De ce">Afișarea și măsurarea reclamelor și oprirea fraudelor (consimțământ pentru reclamele personalizate, acolo unde ți se cere acordul, și pentru urmărirea pe iPhone; în rest, interesul nostru legitim ca jocul să rămână gratuit)</td><td data-l="Cine primește">Google AdMob, Unity LevelPlay și Unity Ads, precum și companiile de publicitate cu care lucrează acestea</td><td data-l="Cât timp">Vezi politicile lor</td></tr>
+  <tr id="feedback"><td><strong>Emailurile pe care ni le trimiți:</strong> adresa ta, mesajul tău și detalii despre telefon pe care le completează jocul și pe care le vezi</td><td data-l="De ce">Ca să îți răspundem și să rezolvăm probleme (interesul nostru legitim)</td><td data-l="Cine primește">Noi și furnizorul nostru de email</td><td data-l="Cât timp">Până când întrebarea sau problema ta este rezolvată</td></tr>
+  </tbody>
+</table></div>
+<p>* <strong>Detaliile tehnice:</strong> modelul, sistemul, limba și alte detalii asemănătoare ale telefonului, cum a fost instalat jocul, ID-uri cum sunt cele ale acestei instalări, ale dispozitivului sau ale contului tău, și adresa ta IP, din care Unity și companiile de publicitate deduc locația ta aproximativă. Unity îți primește adresa IP și când joci online.</p>
+<p id="others">Dăm date doar companiilor și jucătorilor numiți în acest tabel sau atunci când legea ne obligă. Condițiile companiilor și regulile magazinelor de aplicații obligă companiile să protejeze datele cel puțin la fel de bine cum spune această politică. Companiile pot folosi o parte din date și în scopurile lor, conform propriilor politici:</p>
+<ul id="links">
+  <li>Unity: <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Game Player and App User Privacy Policy</a></li>
+  <li>Google: <a href="https://policies.google.com/privacy">Politica de confidențialitate</a> și <a href="https://policies.google.com/technologies/partner-sites">Cum utilizează Google informațiile de pe site-uri sau din aplicații care folosesc serviciile sale</a></li>
+  <li>Apple: <a href="https://www.apple.com/legal/privacy/">Politica de confidențialitate</a></li>
+</ul>
+
+<h2 id="consent">Alegerile tale</h2>
+<ul>
+  <li><strong>Analiza.</strong> Acolo unde te întreabă mesajul de consimțământ Google (în Spațiul Economic European, în Regatul Unit și în Elveția), analiza este pornită doar dacă ești de acord. În restul lumii este pornită implicit și o poți opri din <strong>Setări</strong>.</li>
+  <li><strong>Reclamele.</strong> Același mesaj te întreabă și despre reclame. Îți poți schimba sau retrage răspunsurile în <strong>Setări &gt; Setări de confidențialitate</strong>. Pe Android poți și să resetezi sau să ștergi ID-ul de publicitate din setările telefonului. Pe iPhone, mesajul Apple te întreabă înainte ca companiile de publicitate să primească ID-ul tău de publicitate; îți poți schimba răspunsul din setările iPhone-ului.</li>
+  <li><strong>App Set ID.</strong> Pe Android, software-ul de reclame poate folosi și App Set ID, un ID comun aplicațiilor de pe telefonul tău făcute de același dezvoltator. Regulile Google, pe care le respectăm, îl permit pentru scopuri precum analiza și prevenirea fraudei. Ele interzic folosirea lui pentru a personaliza sau a măsura reclame și legarea lui de ID-ul tău de publicitate sau de date personale în scopuri publicitare.</li>
+</ul>
+<p>Dacă refuzi, jocul merge la fel. Nicio lege nu te obligă să ne dai date, dar jocul online, clasamentele și cupele nu funcționează fără cont.</p>
+
+<h2 id="delete">Ștergerea datelor tale</h2>
+<p>În joc, deschide <strong>Setări &gt; Șterge-mi datele</strong>. Dacă nu poți folosi jocul, scrie la <strong><a href="mailto:contact@airplanesmultiplayer.com">contact@airplanesmultiplayer.com</a></strong> și spune-ne numele pe care ți l-a arătat jocul.</p>
+<p><em>Șterge-mi datele</em> îți șterge contul, progresul salvat și intrările din clasamentele curente, îți scoate numele și ID-ul din cupe, îi cere lui Unity să îți șteargă datele de analiză și îți șterge progresul și setările de pe telefon. Apoi jocul o ia de la capăt, așa că analiza este din nou pornită acolo unde nu ți se cere acordul pentru ea. Unele lucruri rămân:</p>
+<ul>
+  <li>rezultatele trecute, ca locurile celorlalți jucători să rămână valabile (interesul nostru legitim): intrările tale din clasamentele lunilor trecute, care pot fi șterse doar împreună cu tot clasamentul din luna respectivă; locul tău într-o cupă, fără numele sau ID-ul tău, până când cupa este ștearsă; și, în lista câștigătorilor de cupe, pe care o citește jocul fiecărui jucător, un cod făcut din ID-ul tău de jucător, timp de 16 zile și apoi până la următoarea schimbare a listei, ca nicio cupă câștigată de tine să nu fie numărată mai târziu;</li>
+  <li>ID-ul dat de Unity acestei instalări a jocului;</li>
+  <li>jurnalele Unity și rapoartele de blocări și performanță, pentru perioadele din tabel;</li>
+  <li>o copie de rezervă a telefonului tău, care poate aduce înapoi progresul vechi dacă reinstalezi jocul;</li>
+  <li>ce a trimis software-ul Unity pentru achiziții: scrie-ne și îi cerem lui Unity să șteargă ce păstrează pentru noi;</li>
+  <li>ce păstrează Unity, Google, Apple și companiile de publicitate pentru ele însele, cum sunt achizițiile tale, <a href="https://play.google.com/games/profile">profilul tău Play Games</a> sau <a href="https://privacy.apple.com/">contul tău Game Center</a>: adresează-te lor.</li>
+</ul>
+
+<h2 id="transfers">Unde ajung datele tale</h2>
+<p>Unity și Google prelucrează date în Statele Unite și în alte țări din afara Spațiului Economic European, a Regatului Unit și a Elveției. Se bazează pe Clauzele contractuale standard ale Comisiei Europene, cu versiunile lor pentru Regatul Unit și Elveția, sau pe o decizie că țara respectivă protejează datele suficient de bine, cum este Cadrul UE-SUA privind confidențialitatea datelor (EU–US Data Privacy Framework), la care a aderat Google. Ne poți cere o copie a acestor garanții.</p>
+
+<h2 id="security">Cum sunt protejate datele tale</h2>
+<p>Jocul trimite datele tale la Unity și la Google prin conexiuni criptate. Există două excepții: mesajele meciului pot circula necriptate dacă tu sau adversarul tău jucați pe unele telefoane Android, iar un joc în rețeaua locală nu este criptat.</p>
+
+<h2 id="rights">Drepturile tale</h2>
+<p>Conform GDPR și legilor asemănătoare, ne poți cere o copie a datelor tale, inclusiv ca fișier pe care îl poate citi un calculator, și ne poți cere să le corectăm, să le ștergem sau să le limităm folosirea. Îți poți retrage consimțământul oricând (vezi <a href="#consent">Alegerile tale</a>); asta nu afectează ce s-a făcut înainte. Scrie la <strong><a href="mailto:contact@airplanesmultiplayer.com">contact@airplanesmultiplayer.com</a></strong> și spune-ne numele pe care ți l-a arătat jocul. Poți depune și o plângere la autoritatea pentru protecția datelor din locul în care locuiești sau lucrezi ori la cea din România, <a href="https://www.dataprotection.ro/">ANSPDCP</a>.</p>
+<p><strong>Te poți opune</strong> oricând la ceea ce facem pe baza interesului legitim. Pentru analiză, oprește-o din Setări. Pentru orice altceva, scrie-ne.</p>
+
+<h2 id="children">Copiii</h2>
+<p>Jocul este pentru persoane de cel puțin 13 ani. Dacă în țara ta vârsta de la care poți fi de acord cu folosirea datelor este mai mare, roagă un părinte sau un tutore să te ajute cu alegerile de mai sus.</p>
+
+</main>
+</body>
+</html>
