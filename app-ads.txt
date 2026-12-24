@@ -1,5 +1,5 @@
 # app-ads.txt for 95eal studio (Airplanes Multiplayer, com.bsgames.airplanes).
-# Published at https://95eal.com/app-ads.txt. Updated 2026-11-07.
+# Published at https://95eal.com/app-ads.txt. Updated 2026-12-16.
 OWNERDOMAIN=95eal.com
 
 # Direct sellers
@@ -233,6 +233,7 @@ triplelift.com, 14716, RESELLER, 6c33edb13117fd86
 triplelift.com, 14798, RESELLER, 6c33edb13117fd86
 triplelift.com, 6998, RESELLER, 6c33edb13117fd86
 triplelift.com, 8614, RESELLER, 6c33edb13117fd86
+undertone.com, 4325, RESELLER
 vidazoo.com, 6a3384a48eca8f6ddad62520, RESELLER, b6ada874b4d7d0b2
 video.unrulymedia.com, 144138083, RESELLER
 video.unrulymedia.com, 201313863, RESELLER
