@@ -1,7 +1,8 @@
-/* The Airplanes page in winter: snow falls behind the page, settles on its boxes and buttons, and falls off what is clicked.
+/* The Airplanes page in winter: snow falls behind the page, settles on its boxes and buttons, and falls off what is clicked,
+   and now and then Santa flies by far behind it, with three of the game's planes.
    It dresses itself from 1 December to 6 January, both days whole, by the visitor's own calendar: the game's own dates.
-   Outside them, or if anything here fails, the page is as it is without this file. It loads nothing, stores nothing and
-   sends nothing, nothing it draws can be clicked, and it never holds a click up.
+   Outside them, or if anything here fails, the page is as it is without this file. It loads one picture from beside
+   it, stores nothing and sends nothing, nothing it draws can be clicked, and it never holds a click up.
    Its numbers are the game's: the flakes' three layers, the snow's shape and colours, 18 seconds to build up again. */
 (function () {
   'use strict';
@@ -111,6 +112,7 @@
   function snowfall() {
     ink.setTransform(1, 0, 0, 1, 0, 0);
     ink.clearRect(0, 0, sky.width, sky.height);
+    if (flyers) flyBy();
     for (var l = 0; l < LAYERS.length; l++) {
       var layer = LAYERS[l], u = layer.unit;
       for (var i = 0; i < layer.flakes.length; i++) {
@@ -130,6 +132,43 @@
         }
       }
     }
+  }
+
+  // ---- Far behind the snow, now and then: Santa, and three of the game's planes in Christmas colours ----
+
+  var AWAY_S = 25;                  // how long nobody flies by
+  var FRAME = [360, 144, 6], PLANE = [120, 95];   // the sleigh's picture, in six steps of the gallop; a plane's
+  // Each plane's place beside the sleigh and the flight's reach ahead and behind, in the picture's pixels, and how far down
+  // the window each flight in turn passes. A narrow window has them in single file between the header and the headline.
+  var BROAD = { planes: [[-125, -52], [205, 148], [-150, 78]], ahead: 365, behind: 155, lanes: [0.12, 0.17, 0.09], climb: 0.05 };
+  var NARROW = { planes: [[-132, 12], [370, 22], [-250, 36]], ahead: 495, behind: 255, lanes: [0], climb: 0 };
+  var flyers = null, asked = false, setOff = 0;
+
+  // Asked for only once the page itself has loaded, and only for a visitor who will see it move.
+  function callFlyers() {
+    if (asked || document.readyState !== 'complete') return;
+    asked = true;
+    var picture = new Image();
+    picture.onload = function () { flyers = picture; setOff = clock; };
+    picture.src = 'winter-santa.webp';
+  }
+
+  function flyBy() {
+    var narrow = wide < 860, group = narrow ? NARROW : BROAD, size = (narrow ? 106 : clamp(wide * 0.19, 170, 240)) / FRAME[0];
+    var speed = clamp(wide * 0.045, 24, 50), lasts = (wide + (group.ahead + group.behind) * size) / speed;
+    var since = clock - setOff, t = since % (lasts + AWAY_S);
+    if (t > lasts) return;
+    var lane = narrow ? 61 : high * (group.lanes[Math.floor(since / (lasts + AWAY_S)) % group.lanes.length] + group.climb * (0.4 - t / lasts));
+    var x = t * speed - group.ahead * size, y = lane - FRAME[1] * size / 2;
+    ink.globalAlpha = 0.9;
+    function put(sx, sy, w, h, dx, dy, phase, sway) {
+      var turn = -0.035 + sway * Math.sin(clock * 1.1 + phase), c = Math.cos(turn) * scale, n = Math.sin(turn) * scale;
+      ink.setTransform(c, n, -n, c, (x + (dx + w / 2) * size) * scale, (y + (dy + h / 2) * size + (narrow ? 1.5 : 3) * Math.sin(clock * 1.4 + phase)) * scale);
+      ink.drawImage(flyers, sx, sy, w, h, -w * size / 2, -h * size / 2, w * size, h * size);
+    }
+    group.planes.forEach(function (at, i) { put(i * PLANE[0], FRAME[1] * FRAME[2], PLANE[0] - 1, PLANE[1], at[0], at[1], 2 + i * 2.1, 0.05); });
+    put(0, FRAME[1] * (Math.floor(clock * 7) % FRAME[2]), FRAME[0], FRAME[1], 0, 0, 0, 0.015);
+    ink.setTransform(1, 0, 0, 1, 0, 0);
   }
 
   // ---- The snow that settles: a cap along the top edge of each box, on one sheet over the page ----
@@ -346,6 +385,7 @@
   function run() {
     var go = !document.hidden && !still.matches;
     sky.style.display = still.matches ? 'none' : '';
+    if (go) callFlyers();
     if (go && !running) { before = performance.now(); running = requestAnimationFrame(frame); }
     if (!go && running) { cancelAnimationFrame(running); running = 0; }
     if (still.matches) {
@@ -387,7 +427,7 @@
     place();
     listen();
     addEventListener('resize', changed);
-    addEventListener('load', changed);
+    addEventListener('load', function () { changed(); run(); });
     document.addEventListener('visibilitychange', run);
     if (still.addEventListener) still.addEventListener('change', run);
     if (window.ResizeObserver) {
