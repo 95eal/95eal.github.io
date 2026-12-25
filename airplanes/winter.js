@@ -20,7 +20,7 @@
   // What the snow lies on. rise: its lowest and highest mound; lip: how far it hangs over the edge; ends: clear at each end;
   // pad: the clear edge inside the picture itself, a share of its height; edged: a line along the top, for snow on white.
   var KINDS = [
-    { on: '.steps li, .panel', rise: [4, 10.5], lip: 6.5, shade: 3, ends: 5 },
+    { on: '.steps li, .panel', rise: [4, 10.5], lip: 6.5, shade: 4, ends: 5 },
     { on: '.phone', rise: [4, 12], lip: 8, shade: 0, ends: 5 },
     { on: '.badge.apple img', rise: [2, 6], lip: 2.5, shade: 0, ends: 4, round: 9 },
     { on: '.badge.play img', rise: [2, 6], lip: 2.5, shade: 0, ends: 4, round: 7, pad: 0.164 },
@@ -28,6 +28,9 @@
     { on: 'header > img', rise: [1.5, 4.5], lip: 2, shade: 1.5, ends: 2 },
     { on: '.steps img, .panel img', rise: [1.5, 4], lip: 2.8, shade: 1.5, ends: 3, edged: true }
   ];
+
+  // The soft shadow under the snow: how far down each of its steps reaches, and how strong it is.
+  var SHADES = [[1, 0.07], [0.75, 0.09], [0.5, 0.11], [0.25, 0.13]];
 
   var still = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var lazy = window.matchMedia && matchMedia('(pointer: coarse)').matches;
@@ -187,7 +190,7 @@
         caps.push({
           on: element, kind: kind, seed: 11 + caps.length * 18, root: root, x: 0, y: 0, w: 0, h: 0, round: 0,
           built: 0, drawn: -1, first: true, wait: 0, near: true,
-          shades: kind.shade ? [svg('path', { fill: '#4068a8', opacity: 0.16 }, root), svg('path', { fill: '#4068a8', opacity: 0.2 }, root)] : [],
+          shades: kind.shade ? SHADES.map(function (one) { return svg('path', { fill: '#4068a8', opacity: one[1] }, root); }) : [],
           snow: svg('path', { fill: 'url(#winter-snow-' + k + ')' }, root),
           line: svg('path', { fill: 'none', stroke: '#a0bee4', 'stroke-width': 1, 'stroke-linejoin': 'round' }, root),
           top: kind.edged ? svg('path', { fill: 'none', stroke: '#a8c2e6', 'stroke-width': 0.75 }, root) : null
@@ -254,7 +257,7 @@
   function low(cap, p, c) { return Math.min(p.edge + p.hang * Math.min(1, c * 1.6), cap.deepest); }
 
   function draw(cap) {
-    var c = cover(cap), points = cap.points, up = '', down = '', back = '', shade1 = '', shade2 = '';
+    var c = cover(cap), points = cap.points, up = '', down = '', back = '', shades = ['', '', '', ''];
     cap.drawn = c;
     cap.root.style.opacity = clamp(c * 10, 0, 1);
     for (var i = 0; i < points.length; i++) {
@@ -262,18 +265,12 @@
       up += (i ? 'L' : 'M') + x + ' ' + Math.min(p.edge - p.rise * c, y).toFixed(2);
       down += (i ? 'L' : 'M') + x + ' ' + y.toFixed(2);
       back = 'L' + x + ' ' + y.toFixed(2) + back;
-      if (k !== undefined && cap.shades.length) {
-        shade1 += (i ? 'L' : 'M') + x + ' ' + (y + k).toFixed(2);
-        shade2 += (i ? 'L' : 'M') + x + ' ' + (y + k * 0.55).toFixed(2);
-      }
+      for (var j = 0; j < cap.shades.length; j++) shades[j] += (i ? 'L' : 'M') + x + ' ' + (y + k * SHADES[j][0]).toFixed(2);
     }
     cap.snow.setAttribute('d', up && up + back + 'Z');
     cap.line.setAttribute('d', down);
     if (cap.top) cap.top.setAttribute('d', up);
-    if (cap.shades.length) {
-      cap.shades[0].setAttribute('d', shade1 && shade1 + back + 'Z');
-      cap.shades[1].setAttribute('d', shade2 && shade2 + back + 'Z');
-    }
+    cap.shades.forEach(function (path, n) { path.setAttribute('d', shades[n] && shades[n] + back + 'Z'); });
   }
 
   // The snow breaks where it lies and the pieces fall, each in its own time; then it builds up from nothing.
@@ -362,7 +359,7 @@
 
   // ---- One clock for both; it stops while the page is hidden, and for a visitor who asks for less motion ----
 
-  var running = 0, before = 0;
+  var running = 0, before = 0, scrolled = -999;
 
   function frame(now) {
     running = requestAnimationFrame(frame);
@@ -373,12 +370,15 @@
     if (stale) place();
     clock += ms / 1000;
     snowfall();
+    // Snow does not settle while the page is scrolled: drawing it then cost a slow phone one frame in eight.
+    if (now - scrolled < 150) return;
     for (var i = 0, drawn = 0; i < caps.length; i++) {
       var cap = caps[i];
       if (cap.wait > 0) { cap.wait -= ms; continue; }
       if (cap.built < 1) cap.built = Math.min(1, cap.built + ms / (cap.first ? FIRST_MS : AGAIN_MS));
       var c = cover(cap);
-      if (cap.near && drawn < 4 && c !== cap.drawn && (c === 1 || c - cap.drawn > 0.03)) { draw(cap); drawn++; }
+      // One out of sight is drawn in bigger steps, so that it is there when it is scrolled to.
+      if (drawn < 3 && c !== cap.drawn && (c === 1 || c - cap.drawn > (cap.near ? 0.03 : 0.2))) { draw(cap); drawn++; }
     }
   }
 
@@ -427,6 +427,7 @@
     place();
     listen();
     addEventListener('resize', changed);
+    addEventListener('scroll', function () { scrolled = performance.now(); }, { passive: true });
     addEventListener('load', function () { changed(); run(); });
     document.addEventListener('visibilitychange', run);
     if (still.addEventListener) still.addEventListener('change', run);
