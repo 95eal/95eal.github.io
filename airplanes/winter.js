@@ -154,11 +154,11 @@
   }
 
   function flyBy() {
-    var narrow = wide < 860, group = narrow ? NARROW : BROAD, size = (narrow ? 106 : clamp(wide * 0.19, 170, 240)) / FRAME[0];
+    var narrow = wide < 860, group = narrow ? NARROW : BROAD, size = (narrow ? 96 : clamp(wide * 0.19, 170, 240)) / FRAME[0];
     var speed = clamp(wide * 0.045, 24, 50), lasts = (wide + (group.ahead + group.behind) * size) / speed;
     var since = clock - setOff, t = since % (lasts + AWAY_S);
     if (t > lasts) return;
-    var lane = narrow ? 61 : high * (group.lanes[Math.floor(since / (lasts + AWAY_S)) % group.lanes.length] + group.climb * (0.4 - t / lasts));
+    var lane = narrow ? 58 : high * (group.lanes[Math.floor(since / (lasts + AWAY_S)) % group.lanes.length] + group.climb * (0.4 - t / lasts));
     var x = t * speed - group.ahead * size, y = lane - FRAME[1] * size / 2;
     ink.globalAlpha = 0.9;
     function put(sx, sy, w, h, dx, dy, phase, sway) {
